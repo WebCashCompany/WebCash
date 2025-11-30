@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram } from 'lucide-react';
 
 
 const Footer: React.FC = () => {
@@ -19,16 +19,12 @@ const Footer: React.FC = () => {
       links: [
         { name: 'Sobre Nós', href: '#sobre' },
         { name: 'Blog', href: '#blog' },
-        { name: 'Carreiras', href: '#carreiras' },
-        { name: 'Imprensa', href: '#imprensa' }
       ]
     },
     {
       title: 'Suporte',
       links: [
         { name: 'Central de Ajuda', href: '#ajuda' },
-        { name: 'Documentação', href: '#docs' },
-        { name: 'Status', href: '#status' },
         { name: 'Contato', href: '#contato' }
       ]
     },
@@ -37,7 +33,6 @@ const Footer: React.FC = () => {
       links: [
         { name: 'Termos de Uso', href: '#termos' },
         { name: 'Privacidade', href: '#privacidade' },
-        { name: 'Cookies', href: '#cookies' },
         { name: 'LGPD', href: '#lgpd' }
       ]
     }
@@ -47,7 +42,6 @@ const Footer: React.FC = () => {
     { icon: Facebook, href: '#', label: 'Facebook' },
     { icon: Twitter, href: '#', label: 'Twitter' },
     { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' }
   ];
 
   return (
@@ -175,9 +169,7 @@ const Footer: React.FC = () => {
             <a href="#" className="hover:text-[#02d900] transition-colors">
               Termos de Serviço
             </a>
-            <a href="#" className="hover:text-[#02d900] transition-colors">
-              Cookies
-            </a>
+            
           </div>
         </motion.div>
       </div>
