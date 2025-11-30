@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Smartphone, Monitor, Code, Star, MessageSquare, Eye, Loader, Share2, Check } from 'lucide-react';
+import { X, ExternalLink, Smartphone, Monitor, Code, Star, MessageSquare, Eye, Loader, Share2, Check, Lock, Copy } from 'lucide-react';
 import { Template } from '../types/template';
 
 interface TemplatePreviewProps {
@@ -19,6 +19,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
   const [isIframeLoading, setIsIframeLoading] = useState(true);
   const [iframeError, setIframeError] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedCredential, setCopiedCredential] = useState<'login' | 'password' | null>(null);
 
   useEffect(() => {
     if (template && showLiveDemo) {
@@ -51,6 +52,16 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Erro ao copiar:', err);
+    }
+  };
+
+  const copyToClipboard = async (text: string, type: 'login' | 'password') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCredential(type);
+      setTimeout(() => setCopiedCredential(null), 2000);
+    } catch (err) {
+      console.error('Erro ao copiar credencial:', err);
     }
   };
 
@@ -89,7 +100,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                 onClick={handleShare}
                 className={`flex items-center px-4 py-2 rounded-lg transition-all ${
                   copied
-                    ? 'bg-[#03af00] text-white' // Substituído bg-emerald-500
+                    ? 'bg-[#03af00] text-white' 
                     : 'bg-blue-500 text-white hover:bg-blue-600'
                 }`}
               >
@@ -114,7 +125,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                   onClick={toggleLiveDemo}
                   className={`flex items-center px-4 py-2 rounded-lg transition-all ${
                     showLiveDemo
-                      ? 'bg-[#03af00] text-white' // Substituído bg-emerald-500
+                      ? 'bg-[#03af00] text-white' 
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -130,7 +141,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                     onClick={() => setViewMode('desktop')}
                     className={`p-3 transition-colors ${
                       viewMode === 'desktop'
-                        ? 'bg-[#03af00] text-white' // Substituído bg-emerald-500
+                        ? 'bg-[#03af00] text-white' 
                         : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                     }`}
                   >
@@ -140,7 +151,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                     onClick={() => setViewMode('mobile')}
                     className={`p-3 transition-colors ${
                       viewMode === 'mobile'
-                        ? 'bg-[#03af00] text-white' // Substituído bg-emerald-500
+                        ? 'bg-[#03af00] text-white' 
                         : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                     }`}
                   >
@@ -178,7 +189,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                     {isIframeLoading && (
                       <div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 rounded-lg z-10">
                         <div className="text-center">
-                          <Loader className="w-12 h-12 text-[#03af00] animate-spin mx-auto mb-4" /> {/* Substituído text-emerald-500 */}
+                          <Loader className="w-12 h-12 text-[#03af00] animate-spin mx-auto mb-4" /> 
                           <p className="text-gray-600 dark:text-gray-400">Carregando demo...</p>
                         </div>
                       </div>
@@ -202,7 +213,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center px-6 py-3 bg-[#03af00] text-white rounded-lg font-semibold hover:bg-[#028f00] transition-colors" // Substituído bg-emerald-500 e hover:bg-emerald-600
+                            className="inline-flex items-center px-6 py-3 bg-[#03af00] text-white rounded-lg font-semibold hover:bg-[#028f00] transition-colors" 
                           >
                             <ExternalLink size={20} className="mr-2" />
                             Abrir Demo em Nova Aba
@@ -230,7 +241,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
-                      className="absolute top-6 right-6 p-3 bg-[#03af00] text-white rounded-full shadow-lg hover:bg-[#028f00] transition-colors z-20" // Substituído bg-emerald-500 e hover:bg-emerald-600
+                      className="absolute top-6 right-6 p-3 bg-[#03af00] text-white rounded-full shadow-lg hover:bg-[#028f00] transition-colors z-20" 
                       title="Abrir demo em nova aba"
                     >
                       <ExternalLink size={20} />
@@ -266,85 +277,51 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                   </p>
                 </div>
 
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    Categorias
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1 bg-[#e6ffe6] dark:bg-[#04d900]/30 text-[#028f00] dark:text-[#04d900] text-sm rounded-full"> {/* Substituído emerald-100, emerald-900/30, text-emerald-700, text-emerald-300 */}
-                      {template.category}
-                    </span>
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm rounded-full">
-                      {template.style}
-                    </span>
-                    <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm rounded-full">
-                      {template.audience}
-                    </span>
-                    <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm rounded-full">
-                      {template.function}
-                    </span>
-                  </div>
-                </div>
+                {/* Seção de Credenciais de Teste Adicionada */}
+                {template.credentials && (
+                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                      <Lock size={16} className="text-[#03af00]" />
+                      Credenciais de Teste
+                    </h3>
+                    
+                    <div className="space-y-3">
+                      <div>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 block mb-1">Login</span>
+                        <div className="flex items-center justify-between bg-white dark:bg-gray-900 p-2 rounded border border-gray-200 dark:border-gray-600">
+                          <code className="text-sm text-gray-800 dark:text-gray-200 font-mono truncate mr-2">
+                            {template.credentials.login}
+                          </code>
+                          <button 
+                            onClick={() => copyToClipboard(template.credentials.login, 'login')}
+                            className="text-gray-400 hover:text-[#03af00] transition-colors"
+                            title="Copiar login"
+                          >
+                            {copiedCredential === 'login' ? <Check size={14} /> : <Copy size={14} />}
+                          </button>
+                        </div>
+                      </div>
 
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    Stack Tecnológico
-                  </h3>
-                  <div className="flex items-center space-x-2 mb-3">
-                    <Code size={20} className="text-[#03af00]" /> {/* Substituído text-emerald-500 */}
-                    <span className="text-gray-700 dark:text-gray-300">Tecnologias usadas</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {template.techStack.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    Nível Responsivo
-                  </h3>
-                  <div className="flex items-center space-x-2">
-                    <div className="flex space-x-1">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <div
-                          key={i}
-                          className={`w-3 h-3 rounded-full ${
-                            i < template.responsiveLevel
-                              ? 'bg-[#03af00]' // Substituído bg-emerald-500
-                              : 'bg-gray-300 dark:bg-gray-600'
-                          }`}
-                        />
-                      ))}
+                      <div>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 block mb-1">Senha</span>
+                        <div className="flex items-center justify-between bg-white dark:bg-gray-900 p-2 rounded border border-gray-200 dark:border-gray-600">
+                          <code className="text-sm text-gray-800 dark:text-gray-200 font-mono truncate mr-2">
+                            {template.credentials.password}
+                          </code>
+                          <button 
+                            onClick={() => copyToClipboard(template.credentials.password, 'password')}
+                            className="text-gray-400 hover:text-[#03af00] transition-colors"
+                            title="Copiar senha"
+                          >
+                             {copiedCredential === 'password' ? <Check size={14} /> : <Copy size={14} />}
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {template.responsiveLevel}/5
-                    </span>
                   </div>
-                </div>
+                )}
 
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    Páginas Incluídas ({template.pages.length})
-                  </h3>
-                  <ul className="space-y-2">
-                    {template.pages.map((page, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
-                      >
-                        <div className="w-2 h-2 bg-[#03af00] rounded-full" /> {/* Substituído bg-emerald-500 */}
-                        <span>{page}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {/* Seções "Categorias", "Stack Tecnológico", "Nível Responsivo", "Páginas Incluídas" foram removidas aqui */}
 
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
@@ -356,7 +333,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                         key={index}
                         className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
                       >
-                        <div className="w-2 h-2 bg-[#03af00] rounded-full" /> {/* Substituído bg-emerald-500 */}
+                        <div className="w-2 h-2 bg-[#03af00] rounded-full" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -368,7 +345,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => onSelectTemplate(template)}
-                    className="w-full flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-lg font-semibold hover:from-[#028f00] hover:to-[#028f00] transition-all duration-200 shadow-lg hover:shadow-[#03af00]/25" // Substituído from-emerald-500, to-emerald-600, hover:from-emerald-600, hover:to-emerald-700, shadow-emerald-500/25
+                    className="w-full flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-lg font-semibold hover:from-[#028f00] hover:to-[#028f00] transition-all duration-200 shadow-lg hover:shadow-[#03af00]/25" 
                   >
                     <MessageSquare size={20} className="mr-2" />
                     Solicitar Este Template
@@ -381,7 +358,7 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full flex items-center justify-center px-6 py-3 border-2 border-[#03af00] text-[#03af00] dark:text-[#04d900] rounded-lg font-semibold hover:bg-[#f0fff0] dark:hover:bg-[#04d900]/20 transition-all duration-200" // Substituído border-emerald-500, text-emerald-600, dark:text-emerald-400, hover:bg-emerald-50, dark:hover:bg-emerald-900/20
+                      className="w-full flex items-center justify-center px-6 py-3 border-2 border-[#03af00] text-[#03af00] dark:text-[#04d900] rounded-lg font-semibold hover:bg-[#f0fff0] dark:hover:bg-[#04d900]/20 transition-all duration-200" 
                     >
                       <ExternalLink size={20} className="mr-2" />
                       Abrir Demo em Nova Aba
@@ -389,19 +366,8 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                   )}
                 </div>
 
-                <div className="bg-[#f0fff0] dark:bg-[#04d900]/20 border border-[#e6ffe6] dark:border-[#028f00] rounded-xl p-4"> {/* Substituído bg-emerald-50, dark:bg-emerald-900/20, border-emerald-200, dark:border-emerald-800 */}
-                  <h4 className="font-semibold text-[#028f00] dark:text-[#04d900] mb-2"> {/* Substituído text-emerald-800, dark:text-emerald-200 */}
-                    Interessado neste template?
-                  </h4>
-                  <p className="text-[#028f00] dark:text-[#04d900] text-sm mb-3"> {/* Substituído text-emerald-700, dark:text-emerald-300 */}
-                    Nossa equipe entrará em contato para apresentar uma proposta personalizada.
-                  </p>
-                  <div className="text-[#03af00] dark:text-[#04d900] text-sm"> {/* Substituído text-emerald-600, dark:text-emerald-400 */}
-                    ✓ Consultoria gratuita<br />
-                    ✓ Proposta sem compromisso<br />
-                    ✓ Suporte especializado
-                  </div>
-                </div>
+                
+                
               </div>
             </div>
           </div>

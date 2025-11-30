@@ -2,21 +2,16 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Filter, Search, Star, ArrowRight, X, TrendingUp } from 'lucide-react';
 import { Cpu } from 'lucide-react';
 
-
 const extractVideoId = (urlOrId) => {
   if (!urlOrId) return null;
-
   const urlRegex = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/;
   const match = urlOrId.match(urlRegex);
-
   if (match && match[1]) {
     return match[1];
   }
-
   if (urlOrId.length === 11 && /^[a-zA-Z0-9_-]+$/.test(urlOrId)) {
     return urlOrId;
   }
-
   return null;
 };
 
@@ -25,6 +20,7 @@ const styles = ['Minimalista', 'Moderno', 'Criativo', 'Elegante', 'Ousado', 'Cl�
 const audiences = ['Startups', 'Empresas', 'Freelancers', 'Agências', 'Pequenos Negócios'];
 const functions = ['Vendas', 'Portfólio', 'Institucional', 'Marketing', 'Educacional'];
 
+// AQUI VOCÊ PODE ALTERAR OS LOGINS E SENHAS DE CADA SISTEMA
 const templates = [
   {
     id: 'ecommerce-minimal',
@@ -41,7 +37,11 @@ const templates = [
     pages: ['Home', 'Produtos', 'Carrinho', 'Checkout', 'Conta'],
     features: ['Carrinho integrado', 'Pagamento Stripe', 'Gestão de estoque', 'SEO otimizado'],
     featured: true,
-    youtubeVideo: 'https://youtu.be/X_dg80QovFA'
+    youtubeVideo: 'https://youtu.be/X_dg80QovFA',
+    credentials: { // Credenciais adicionadas
+      login: 'admin@davidbarber.com',
+      password: 'password123'
+    }
   },
   {
     id: 'portfolio-creative',
@@ -58,7 +58,11 @@ const templates = [
     pages: ['Home', 'Portfólio', 'Sobre', 'Contato'],
     features: ['Galeria interativa', 'Animações suaves', 'Modo escuro', 'Formulário de contato'],
     featured: true,
-    youtubeVideo: 'https://youtu.be/I5HKCaMNmT8'
+    youtubeVideo: 'https://youtu.be/I5HKCaMNmT8',
+    credentials: {
+      login: 'demo@dashboard.com',
+      password: 'user2025'
+    }
   },
   {
     id: 'restaurant-modern',
@@ -75,7 +79,11 @@ const templates = [
     pages: ['Home', 'Menu', 'Reservas', 'Sobre', 'Contato'],
     features: ['Sistema de reservas', 'Menu digital', 'Integração com mapas', 'Reviews'],
     featured: true,
-    youtubeVideo: 'https://youtu.be/ZXOcyJeiE9E'
+    youtubeVideo: 'https://youtu.be/ZXOcyJeiE9E',
+    credentials: {
+      login: 'teste@promoforia.com',
+      password: 'promo#user'
+    }
   },
   {
     id: 'agency-corporate',
@@ -92,7 +100,11 @@ const templates = [
     pages: ['Home', 'Serviços', 'Cases', 'Equipe', 'Contato'],
     features: ['Cases de sucesso', 'Equipe dinâmica', 'Analytics integrado', 'CRM'],
     featured: false,
-    youtubeVideo: 'https://youtu.be/vrvd4c6wmXo'
+    youtubeVideo: 'https://youtu.be/vrvd4c6wmXo',
+    credentials: {
+      login: 'trainer@webgym.com',
+      password: 'gym123456'
+    }
   },
   {
     id: 'blog-personal',
@@ -109,7 +121,11 @@ const templates = [
     pages: ['Home', 'Posts', 'Categorias', 'Sobre', 'Contato'],
     features: ['Editor markdown', 'Sistema de comentários', 'Categorização', 'Newsletter'],
     featured: false,
-    youtubeVideo: 'https://youtu.be/XQDl3hjicGA'
+    youtubeVideo: 'https://youtu.be/XQDl3hjicGA',
+    credentials: {
+      login: 'writer@webnote.com',
+      password: 'write_safe'
+    }
   },
   {
     id: 'services-consultancy',
@@ -126,7 +142,11 @@ const templates = [
     pages: ['Home', 'Serviços', 'Agenda', 'Sobre', 'Contato'],
     features: ['Agendamento online', 'Pagamento integrado', 'Videoconferência', 'CRM'],
     featured: false,
-    youtubeVideo: "https://youtu.be/r3u2SRcnpmU"
+    youtubeVideo: "https://youtu.be/r3u2SRcnpmU",
+    credentials: {
+      login: 'admin@dpazz.com',
+      password: 'import@123'
+    }
   }
 ];
 
@@ -195,8 +215,7 @@ const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }) => {
         { x: rect1.right - containerRect.left, y: rect1.top + rect1.height * 0.7 - containerRect.top }
       ];
 
-      const points2 
-      = [
+      const points2 = [
         { x: rect2.left - containerRect.left, y: rect2.top + rect2.height / 2 - containerRect.top },
         { x: rect2.left - containerRect.left, y: rect2.top + rect2.height * 0.3 - containerRect.top },
         { x: rect2.left - containerRect.left, y: rect2.top + rect2.height * 0.7 - containerRect.top }
