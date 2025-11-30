@@ -8,10 +8,10 @@ const Footer: React.FC = () => {
     {
       title: 'Produto',
       links: [
-        { name: 'Templates', href: '#templates' },
+        { name: 'Sistemas', href: '#templates' },
         { name: 'Recursos', href: '#recursos' },
-        { name: 'Preços', href: '#precos' },
-        { name: 'Casos de Uso', href: '#casos' }
+        { name: 'Preços', href: '#precos' }
+        
       ]
     },
     {

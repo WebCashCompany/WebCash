@@ -24,7 +24,7 @@ const functions = ['Vendas', 'Portfólio', 'Institucional', 'Marketing', 'Educac
 const templates = [
   {
     id: 'ecommerce-minimal',
-    name: 'WebSystem (Landing Page)',
+    name: 'DavidBarber (Landing Page)',
     description: 'Template minimalista para e-commerce com foco na experiência do usuário',
     category: 'Loja Online',
     style: 'Minimal',
@@ -45,7 +45,7 @@ const templates = [
   },
   {
     id: 'portfolio-creative',
-    name: 'WebSystem (Dashboard)',
+    name: 'DavidBarber (Dashboard)',
     description: 'Análise e gestão financeira para empresas',
     category: 'Portfólio',
     style: 'Vibrante',
