@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Star, Zap, Crown, ArrowRight, ChevronDown, HelpCircle } from 'lucide-react';
+import { Check, Star, Zap, Crown, ArrowRight, ChevronDown, HelpCircle, Quote } from 'lucide-react';
 
 const Pricing: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'purchase'>('monthly');
@@ -133,7 +133,7 @@ const Pricing: React.FC = () => {
   };
 
   return (
-    <section id="precos" className="py-20 bg-gray-50 dark:bg-gray-900">
+    <section id="precos" className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -142,16 +142,16 @@ const Pricing: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
             Planos que Cabem no seu Orçamento
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
+          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8 leading-relaxed">
             Escolha o plano ideal para suas necessidades e comece a criar sites profissionais hoje mesmo
           </p>
 
           {/* Billing Toggle */}
           <div className="flex items-center justify-center space-x-4 mb-8">
-            <span className={`text-sm font-medium ${billingCycle === 'monthly' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
+            <span className={`text-sm font-medium transition-colors ${billingCycle === 'monthly' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
               Mensal
             </span>
             <motion.button
@@ -165,7 +165,7 @@ const Pricing: React.FC = () => {
                 className="absolute top-1 w-6 h-6 bg-white rounded-full shadow-md"
               />
             </motion.button>
-            <span className={`text-sm font-medium ${billingCycle === 'purchase' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
+            <span className={`text-sm font-medium transition-colors ${billingCycle === 'purchase' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
               Comprar
             </span>
           </div>
@@ -224,19 +224,19 @@ const Pricing: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden flex flex-col h-full ${
+                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden flex flex-col h-full border border-gray-100 dark:border-gray-700 ${
                   plan.popular ? 'ring-2 ring-[#03af00]' : ''
                 }`}
               >
                 <div className="p-8 flex flex-col flex-grow">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${plan.color} rounded-xl flex items-center justify-center mb-6`}>
+                  <div className={`w-16 h-16 bg-gradient-to-r ${plan.color} rounded-xl flex items-center justify-center mb-6 shadow-lg`}>
                     <plan.icon className="w-8 h-8 text-white" />
                   </div>
 
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                     {plan.name}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-6">
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm leading-relaxed">
                     {plan.description}
                   </p>
 
@@ -247,11 +247,11 @@ const Pricing: React.FC = () => {
                           <span className="text-4xl font-bold text-gray-900 dark:text-white">
                             R$ {plan.price.monthly}
                           </span>
-                          <span className="text-gray-500 dark:text-gray-400 line-through">
+                          <span className="text-gray-500 dark:text-gray-400 line-through text-lg">
                             R$ {plan.originalPrice.monthly}
                           </span>
                         </div>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">
+                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
                           por mês
                         </p>
                       </>
@@ -262,7 +262,7 @@ const Pricing: React.FC = () => {
                             Faça uma cotação!
                           </span>
                         </div>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">
+                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
                           Aquisição completa do sistema
                         </p>
                       </>
@@ -273,7 +273,7 @@ const Pricing: React.FC = () => {
                     {plan.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-center space-x-3">
                         <Check className="w-5 h-5 text-[#03af00] flex-shrink-0" />
-                        <span className="text-gray-700 dark:text-gray-300">{feature}</span>
+                        <span className="text-gray-700 dark:text-gray-300 text-sm">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -297,16 +297,24 @@ const Pricing: React.FC = () => {
           ))}
         </div>
 
-        {/* Testimonials */}
+        {/* Testimonials - Estilo Elegante e Profissional */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-20"
         >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-12">
-            O que Nossos Clientes Dizem
-          </h3>
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#03af00]/10 to-[#028f00]/20 dark:from-[#03af00]/20 dark:to-[#028f00]/30 rounded-full mb-4">
+              <Quote className="w-8 h-8 text-[#028f00] dark:text-[#02d900]" />
+            </div>
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              O que Nossos Clientes Dizem
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              Descubra como transformamos negócios com nossas soluções
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
@@ -316,24 +324,54 @@ const Pricing: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg"
+                whileHover={{ y: -5 }}
+                className="relative bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-800/50 rounded-2xl p-8 shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden group flex flex-col"
               >
-                <div className="flex items-center space-x-1 mb-4">
+                {/* Elemento decorativo de fundo */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#03af00]/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
+                
+                {/* Ícone de aspas */}
+                <div className="absolute top-6 right-6 opacity-10 dark:opacity-5">
+                  <Quote className="w-16 h-16 text-[#03af00]" />
+                </div>
+
+                {/* Estrelas */}
+                <div className="flex items-center space-x-1 mb-6 relative z-10">
                   {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-500 fill-current" />
+                    <motion.div
+                      key={i}
+                      initial={{ scale: 0, rotate: -180 }}
+                      whileInView={{ scale: 1, rotate: 0 }}
+                      transition={{ delay: index * 0.1 + i * 0.05 }}
+                      viewport={{ once: true }}
+                    >
+                      <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                    </motion.div>
                   ))}
                 </div>
-                <p className="text-gray-700 dark:text-gray-300 mb-4 italic">
+
+                {/* Depoimento */}
+                <p className="text-gray-700 dark:text-gray-300 mb-6 italic leading-relaxed relative z-10 text-base flex-grow">
                   "{testimonial.text}"
                 </p>
-                <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">
+
+                {/* Informações do cliente */}
+                <div className="relative z-10 pt-4 border-t border-gray-200 dark:border-gray-700 mt-auto">
+                  <p className="font-bold text-gray-900 dark:text-white text-lg mb-1">
                     {testimonial.name}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-[#03af00] dark:text-[#02d900] font-medium">
                     {testimonial.company}
                   </p>
                 </div>
+
+                {/* Borda animada no hover */}
+                <motion.div
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background: 'linear-gradient(90deg, transparent, rgba(3, 175, 0, 0.1), transparent)',
+                  }}
+                />
               </motion.div>
             ))}
           </div>
@@ -350,7 +388,7 @@ const Pricing: React.FC = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#03af00]/10 dark:bg-[#03af00]/20 rounded-full mb-4">
               <HelpCircle className="w-8 h-8 text-[#028f00] dark:text-[#02d900]" />
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
               Perguntas Frequentes
             </h3>
             <p className="text-gray-600 dark:text-gray-400">
@@ -370,7 +408,7 @@ const Pricing: React.FC = () => {
                 <motion.button
                   onClick={() => toggleFaq(index)}
                   whileHover={{ scale: 1.01 }}
-                  className={`w-full text-left bg-white dark:bg-gray-800 rounded-xl shadow-lg transition-all duration-300 ${
+                  className={`w-full text-left bg-white dark:bg-gray-800 rounded-xl shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-700 ${
                     openFaqIndex === index ? 'ring-2 ring-[#03af00]' : ''
                   }`}
                 >
@@ -416,7 +454,7 @@ const Pricing: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Guarantee */}
+        {/* Guarantee Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -425,13 +463,16 @@ const Pricing: React.FC = () => {
         >
           <a 
             href="#algum-destino" 
-            className="block"
+            className="block group"
           >
-            <img
-              src="https://i.postimg.cc/FHrDNCs6/task-01kawhfsrdef2txfjwqkv9hgxr-1764042029-img-0.webp"
-              alt="Banner Promocional"
-              className="w-full h-auto object-cover rounded-2xl shadow-xl transition-transform duration-300 hover:scale-[1.01]"
-            />
+            <div className="relative overflow-hidden rounded-2xl">
+              <img
+                src="https://i.postimg.cc/FHrDNCs6/task-01kawhfsrdef2txfjwqkv9hgxr-1764042029-img-0.webp"
+                alt="Banner Promocional"
+                className="w-full h-auto object-cover shadow-xl transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
           </a>
         </motion.div>
       </div>
