@@ -31,7 +31,6 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 
     // Rotação inicial para a imagem "ficar em pé" no modal
     const INITIAL_ROTATION_X = -15;
-    
     // Ajuste este valor para mais ou menos "em pé"
     const [rotation, setRotation] = useState({ x: INITIAL_ROTATION_X, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
@@ -40,7 +39,7 @@ const GalleryViewerModal = ({ banner, onClose }) => {
     // Resetar rotação e aplicar a rotação inicial ao abrir o modal
     useEffect(() => {
         setRotation({ x: INITIAL_ROTATION_X, y: 0 });
-    }, [banner]); 
+    }, [banner]);
 
     const handleMouseDown = useCallback((e) => {
         setIsDragging(true);
@@ -56,7 +55,8 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 
         setRotation(prev => ({
             x: prev.x - movementY * sensitivity, // Inverte o movimento Y para rotação X intuitiva
-            y: prev.y + movementX * sensitivity  // Movimento X para rotação Y intuitiva
+            y: prev.y + movementX * sensitivity 
+            // Movimento X para rotação Y intuitiva
         }));
     }, [isDragging]);
 
@@ -85,13 +85,17 @@ const GalleryViewerModal = ({ banner, onClose }) => {
     }, [isDragging, handleMouseMove, handleMouseUp]);
 
     // Calcula uma sombra dinâmica baseada na rotação
-    const shadowOffset = 50; // Tamanho base da sombra
-    const shadowIntensity = 0.5; // Opacidade base
+    const shadowOffset = 50;
+    // Tamanho base da sombra
+    const shadowIntensity = 0.5;
+    // Opacidade base
     
     // Ajustar o cálculo da sombra para corresponder à nova perspectiva
     const offsetX = Math.sin(rotation.y * Math.PI / 180) * shadowOffset;
-    const offsetY = Math.sin(rotation.x * Math.PI / 180) * shadowOffset * -1; // Ajuste para a sombra acompanhar a rotação X
-    const blur = 100; // Borrão da sombra
+    const offsetY = Math.sin(rotation.x * Math.PI / 180) * shadowOffset * -1;
+    // Ajuste para a sombra acompanhar a rotação X
+    const blur = 100;
+    // Borrão da sombra
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-80 backdrop-blur-md transition-opacity duration-300 animate-fadeIn">
@@ -134,13 +138,14 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                     <div 
                         className="absolute inset-0 transition-all duration-300"
                         style={{
-                            backgroundImage: banner.image,
+                            // ALTERAÇÃO AQUI: Usa modalImage se existir, senão usa image
+                            backgroundImage: banner.modalImage || banner.image,
                             backgroundSize: 'cover',
                             backgroundPosition: 'center',
                             backfaceVisibility: 'hidden',
                         }}
                     ></div>
-                     
+                      
                     {/* Indicador de Rotação 3D */}
                     <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <RotateCw className="w-12 h-12 text-white opacity-80 animate-spin-fast-modal" />
@@ -173,9 +178,9 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 const Features = () => {
     const [hoveredFeature, setHoveredFeature] = useState(null);
     const [selectedBanner, setSelectedBanner] = useState(null); 
-    const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null); // Para o hover no carrossel
+    const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null);
+    // Para o hover no carrossel
     const [hoveredTech, setHoveredTech] = useState(null);
-
     // ATUALIZADO: Cores do primeiro item para o verde do Header
     const features = [
         { icon: Zap, title: 'Templates Profissionais', description: 'Mais de 100 templates cuidadosamente projetados por designers especialistas', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: '100+ templates' },
@@ -185,7 +190,6 @@ const Features = () => {
         { icon: Shield, title: 'Segurança Garantida', description: 'Código limpo e seguro seguindo as melhores práticas do mercado', color: 'from-red-400 to-red-600', bgGradient: 'from-red-500/10 to-red-600/5', stats: 'SSL incluso' },
         { icon: Headphones, title: 'Suporte Premium', description: 'Suporte técnico especializado para todos os nossos clientes', color: 'from-teal-400 to-teal-600', bgGradient: 'from-teal-500/10 to-teal-600/5', stats: '24/7 disponível' }
     ];
-
     // ATUALIZADO: Cor do último item para o verde do Header
     const stats = [
         { icon: Users, value: '10.000+', label: 'Clientes Satisfeitos', description: 'Em todo o mundo', color: { bg: 'from-blue-500 to-cyan-600' } },
@@ -193,7 +197,6 @@ const Features = () => {
         { icon: Award, value: '99%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
         { icon: Clock, value: '24/7', label: 'Suporte Disponível', description: 'Sempre que precisar', color: { bg: 'from-[#03af00] to-[#028f00]' } }
     ];
-
     const technologies = [
         { name: 'React', description: 'Framework moderno para interfaces dinâmicas', color: 'from-cyan-400 to-blue-500', gradient: 'from-cyan-500/10 to-blue-500/10', icon: '⚛️' },
         { name: 'TypeScript', description: 'Código mais seguro e manutenível', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
@@ -202,54 +205,54 @@ const Features = () => {
         { name: 'Framer Motion', description: 'Animações suaves e profissionais', color: 'from-pink-400 to-purple-500', gradient: 'from-pink-500/10 to-purple-500/10', icon: '✨' },
         { name: 'Vercel', description: 'Hospedagem rápida e confiável', color: 'from-slate-700 to-slate-900', gradient: 'from-slate-500/10 to-slate-800/10', icon: '▲' }
     ];
-
+    
     // Dados para a Galeria Digital (5 itens)
-    // ATUALIZADO: Item 5 (Performance) para usar o verde do Header
+    // ATUALIZADO: Adicionada propriedade 'modalImage' para a imagem do preview
     const galleryItems = [
-        {
+        {   
             id: 1,
             icon: LayoutGrid,
-            title: "Banners de Alta Conversão",
-            description: "Designs focados em performance, prontos para suas campanhas de tráfego.",
-            image: "url('https://preview.redd.it/mande-a-imagem-mais-aleat%C3%B3ria-e-estranha-da-sua-galeria-v0-8z8331adjekd1.jpeg?auto=webp&s=e5f02499f0e9102b6ff3ca0ac9a8fdc62f5c2149')", 
+            description: "Designs focados em performance, prontos para suas campanhas de marketing.",
+            image: "url('https://i.ibb.co/j9snSDc2/logo-webgym.jpg')", // IMAGEM DO CARD (MOVIMENTO)
+            modalImage: "url('https://i.ibb.co/1Y5spHqv/webgym-banner.png')", // SUBSTITUA PELA IMAGEM DO PREVIEW
             color: 'from-red-500 to-pink-500',
-            tag: 'Mais Vistos'
+            tag: 'Saúde'
         },
         {
             id: 2,
             icon: Monitor,
-            title: "Formatos Verticais Otimizados",
             description: "Perfeitos para Instagram Stories, Reels e TikTok, com design responsivo.",
-            image: "url('https://source.unsplash.com/random/600x800?banner,mobile,ads')",
+            image: "url('https://i.ibb.co/YFNMd89T/logo-promoforia.png')", // IMAGEM DO CARD (MOVIMENTO)
+            modalImage: "url('https://i.ibb.co/N6FmTLFW/promoforia.png')", // SUBSTITUA PELA IMAGEM DO PREVIEW
             color: 'from-blue-500 to-cyan-500',
-            tag: 'Mobile Pro'
+            tag: 'Promoções'
         },
         {
             id: 3,
             icon: Settings,
-            title: "Personalização Imediata",
             description: "Edite textos e cores diretamente no editor e publique em minutos.",
-            image: "url('https://source.unsplash.com/random/600x800?banner,editor,custom')",
+            image: "url('https://i.ibb.co/HT8ThSYr/logo-david-barber.jpg')", // IMAGEM DO CARD
+            modalImage: "url('https://i.ibb.co/R4ycfKhb/david-barber-banner.png')", // IMAGEM DO PREVIEW
             color: 'from-purple-500 to-indigo-500',
-            tag: 'Easy Edit'
+            tag: 'Estética'
         },
         {
             id: 4,
             icon: Heart,
-            title: "Design de Lançamento",
             description: "Modelos limpos e modernos, inspirados nas melhores tendências visuais.",
-            image: "url('https://source.unsplash.com/random/600x800?banner,launch,trendy')",
+            image: "url('https://i.ibb.co/7tWpxHw9/Whats-App-Image-2025-11-30-at-16-59-24.jpg')", // IMAGEM DO CARD
+            modalImage: "url('https://i.ibb.co/XfkYxksW/d-pazz-banner.png')", // IMAGEM DO PREVIEW
             color: 'from-yellow-500 to-amber-500',
-            tag: 'Novo'
+            tag: 'E-commerce'
         },
         {
             id: 5,
             icon: TrendingUp,
-            title: "Analytics Integrado",
             description: "Saiba quais banners convertem mais com integração direta de rastreamento.",
-            image: "url('https://source.unsplash.com/random/600x800?banner,analytics,data')",
+            image: "url('https://i.ibb.co/9j8XDBC/logo-webnote.png')", // IMAGEM DO CARD
+            modalImage: "url('https://source.unsplash.com/random/1200x800?banner,analytics,data')", // IMAGEM DO PREVIEW
             color: 'from-[#03af00] to-[#02d900]',
-            tag: 'Performance'
+            tag: 'Utilidade'
         },
     ];
 
@@ -495,8 +498,7 @@ const Features = () => {
                                     onClick={() => setSelectedBanner(item)}
                                     className={`relative flex-shrink-0 w-72 h-[420px] bg-white dark:bg-gray-800 rounded-3xl 
                                     border-2 border-gray-200 dark:border-gray-700 cursor-pointer shadow-xl transition-all duration-300 ease-in-out perspective-1000 transform 
-                                    ${hoveredGalleryItem === item.id ?
-                                        'scale-[1.03] shadow-2xl border-[#03af00] dark:border-[#03af00]' : 'rotate-y-1 rotate-x-1'}`
+                                    ${hoveredGalleryItem === item.id ? 'scale-[1.03] shadow-2xl border-[#03af00] dark:border-[#03af00]' : 'rotate-y-1 rotate-x-1'}`
                                     }
                                     style={{
                                         transformStyle: 'preserve-3d',
@@ -548,7 +550,6 @@ const Features = () => {
                             href="#acesso-galeria"
                             className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-2xl font-bold text-xl hover:from-[#028f00] hover:to-[#027000] transition-all duration-300 shadow-2xl hover:shadow-[#03af00]/50 hover:scale-[1.02]"
                         >
-                            <Sparkles className="w-6 h-6 mr-3" />
                             Começar a Criar Banners Agora
                             <ArrowRight className="w-5 h-5 ml-3" />
                         </a>
