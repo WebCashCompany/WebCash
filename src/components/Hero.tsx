@@ -1,14 +1,33 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Star, Users, Zap, Sparkles, TrendingUp, Award, Code } from 'lucide-react';
-// Certifique-se de que o caminho do import esteja correto para o seu projeto
+// Certifique-se de que o caminho esteja correto
 import TemplatePreview from './TemplatePreview'; 
 
 // =======================================================
-// DADOS DE TEMPLATES
+// TIPAGEM (Para evitar ts-ignore e erros)
 // =======================================================
+export interface TemplateProps {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  style: string;
+  audience: string;
+  function: string;
+  image: string;
+  demoUrl: string;
+  techStack: string[];
+  responsiveLevel: number;
+  pages: string[];
+  features: string[];
+  featured: boolean;
+}
 
-const templatesData = [
+// =======================================================
+// DADOS (Idealmente, mova isso para um arquivo data.ts)
+// =======================================================
+const templatesData: TemplateProps[] = [
     {
       id: 'ecommerce-minimal',
       name: 'WebSystem (Landing Page)',
@@ -115,8 +134,8 @@ const Hero: React.FC = () => {
   const [direction, setDirection] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   
-  // ESTADO NOVO: Para controlar qual template está aberto no preview
-  const [selectedTemplate, setSelectedTemplate] = useState<typeof templatesData[0] | null>(null);
+  // Controle do Modal
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateProps | null>(null);
    
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -148,12 +167,10 @@ const Hero: React.FC = () => {
     setCurrentTemplate(index);
   };
 
-  // FUNÇÃO NOVA: Abre o modal com o template atual
   const handleOpenPreview = () => {
     const currentItem = featuredTemplates[currentTemplate];
     if (currentItem) {
-        // @ts-ignore - Ignorando erro de tipagem se a interface não bater exatamente, mas os dados batem
-        setSelectedTemplate(currentItem);
+       setSelectedTemplate(currentItem);
     }
   };
 
@@ -227,9 +244,7 @@ const Hero: React.FC = () => {
           className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-to-r from-purple-200 to-pink-200 dark:from-purple-900 dark:to-pink-900 rounded-full blur-3xl"
         />
         <motion.div 
-          animate={{ 
-            rotate: 360
-          }}
+          animate={{ rotate: 360 }}
           transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           className="absolute top-1/2 left-1/2 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2"
         >
@@ -294,16 +309,11 @@ const Hero: React.FC = () => {
                 className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.1]"
               >
                 O Sistema que Você 
-                
                 <motion.span
-                  animate={{
-                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-                  }}
+                  animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
                   transition={{ duration: 5, repeat: Infinity }}
                   className="bg-clip-text text-transparent bg-[length:200%_auto]"
-                  style={{
-                    backgroundImage: 'linear-gradient(to right, #03af00, #02d900, #03af00)'
-                  }}
+                  style={{ backgroundImage: 'linear-gradient(to right, #03af00, #02d900, #03af00)' }}
                 >
                   &nbsp;Deseja!
                 </motion.span>
@@ -326,10 +336,16 @@ const Hero: React.FC = () => {
               transition={{ delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <motion.button
+              {/* ======================================================= */}
+              {/* BOTÃO CORRIGIDO: Agora é um 'motion.a' completo         */}
+              {/* ======================================================= */}
+              <motion.a
+                href="https://wa.me/5511999999999"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 text-white rounded-2xl font-bold text-lg overflow-hidden shadow-2xl transition-all duration-300"
+                className="group relative px-8 py-4 text-white rounded-2xl font-bold text-lg overflow-hidden shadow-2xl transition-all duration-300 inline-flex items-center justify-center cursor-pointer"
                 style={{
                   backgroundImage: 'linear-gradient(to right, #03af00, #02d900, #028f00)',
                   boxShadow: '0 25px 50px -12px rgba(3, 175, 0, 0.3)'
@@ -342,21 +358,18 @@ const Hero: React.FC = () => {
                   whileHover={{ x: '0%' }}
                   transition={{ duration: 0.3 }}
                 />
-                <span className="relative flex items-center justify-center">
+                <span className="relative flex items-center justify-center z-10">
                   Começar Agora
                   <ArrowRight size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </span>
-              </motion.button>
+              </motion.a>
 
               <motion.button
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                // ADICIONADO: O evento onClick aqui abre o modal
                 onClick={handleOpenPreview}
                 className="group relative px-8 py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl overflow-hidden"
-                style={{
-                  borderColor: '#03af00'
-                }}
+                style={{ borderColor: '#03af00' }}
               >
                 <motion.div
                   className="absolute inset-0"
@@ -541,9 +554,7 @@ const Hero: React.FC = () => {
                 }}
                 transition={{ duration: 5, repeat: Infinity, delay: 1 }}
                 className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl shadow-2xl shadow-purple-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
-                style={{ 
-                  zIndex: 50
-                }}
+                style={{ zIndex: 50 }}
               >
                 <Star className="w-8 h-8 text-white" />
               </motion.div>
@@ -555,9 +566,7 @@ const Hero: React.FC = () => {
                 }}
                 transition={{ duration: 6, repeat: Infinity, delay: 2 }}
                 className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl shadow-yellow-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
-                style={{ 
-                  zIndex: 50
-                }}
+                style={{ zIndex: 50 }}
               >
                 <Sparkles className="w-6 h-6 text-white" />
               </motion.div>
@@ -596,15 +605,12 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* RENDERIZAÇÃO DO MODAL DE PREVIEW */}
+
       <TemplatePreview
-        // @ts-ignore - Ignorando erro de tipagem estrita aqui para facilitar a integração, mas os dados estão corretos
         template={selectedTemplate}
         onClose={() => setSelectedTemplate(null)}
-        onSelectTemplate={(template) => {
+        onSelectTemplate={(template: TemplateProps) => {
           console.log("Template selecionado para compra/solicitação:", template.name);
-          // Aqui você pode redirecionar o usuário para o WhatsApp ou página de contato
-          // window.open(`https://wa.me/seunumero?text=Tenho interesse no template ${template.name}`, '_blank');
           setSelectedTemplate(null);
         }}
       />
