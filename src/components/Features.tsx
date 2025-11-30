@@ -177,7 +177,7 @@ const Features = () => {
     const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null); // Para o hover no carrossel
     const [hoveredTech, setHoveredTech] = useState(null);
 
-    // ATUALIZADO: Cores do primeiro item para o verde do Header
+    
     const features = [
         { icon: Zap, title: 'Templates Profissionais', description: 'Mais de 100 templates cuidadosamente projetados por designers especialistas', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: '100+ templates' },
         { icon: Palette, title: 'Personalização Total', description: 'Cores, fontes, layouts e conteúdo totalmente personalizáveis', color: 'from-blue-400 to-blue-600', bgGradient: 'from-blue-500/10 to-blue-600/5', stats: 'Ilimitado' },
@@ -187,7 +187,7 @@ const Features = () => {
         { icon: Headphones, title: 'Suporte Premium', description: 'Suporte técnico especializado para todos os nossos clientes', color: 'from-teal-400 to-teal-600', bgGradient: 'from-teal-500/10 to-teal-600/5', stats: '24/7 disponível' }
     ];
 
-    // ATUALIZADO: Cor do último item para o verde do Header
+   
     const stats = [
         { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
         { icon: Globe, value: '50+', label: 'Países Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
