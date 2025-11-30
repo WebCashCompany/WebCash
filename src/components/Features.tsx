@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Rocket } from 'lucide-react';
 import {
     Zap,
     Palette,
@@ -21,7 +20,10 @@ import {
     Settings,
     RotateCw,
     X,
-    MoveRight
+    MoveRight,
+    Rocket,
+    ChevronLeft,
+    ChevronRight
 } from 'lucide-react';
 
 // =========================================================================
@@ -32,7 +34,6 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 
     // Rotação inicial para a imagem "ficar em pé" no modal
     const INITIAL_ROTATION_X = -15;
-    // Ajuste este valor para mais ou menos "em pé"
     const [rotation, setRotation] = useState({ x: INITIAL_ROTATION_X, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
     const modalImageRef = useRef(null);
@@ -55,13 +56,12 @@ const GalleryViewerModal = ({ banner, onClose }) => {
         const sensitivity = 0.2; // Sensibilidade para arrastar
 
         setRotation(prev => ({
-            x: prev.x - movementY * sensitivity, // Inverte o movimento Y para rotação X intuitiva
+            x: prev.x - movementY * sensitivity,
             y: prev.y + movementX * sensitivity 
-            // Movimento X para rotação Y intuitiva
         }));
     }, [isDragging]);
 
-    const handleMouseUp = useCallback(() => {
+    const handleMouseUp = useCallback((e) => {
         setIsDragging(false);
         if (modalImageRef.current) {
             modalImageRef.current.style.userSelect = 'auto';
@@ -85,18 +85,25 @@ const GalleryViewerModal = ({ banner, onClose }) => {
         };
     }, [isDragging, handleMouseMove, handleMouseUp]);
 
+    // Função para scroll suave no Modal também
+    const handleModalContactClick = (e) => {
+        e.preventDefault();
+        onClose(); // Fecha o modal primeiro
+        const contactSection = document.getElementById('contato');
+        if (contactSection) {
+            // Pequeno delay para garantir que o modal feche antes de rolar
+            setTimeout(() => {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+    };
+
     // Calcula uma sombra dinâmica baseada na rotação
     const shadowOffset = 50;
-    // Tamanho base da sombra
     const shadowIntensity = 0.5;
-    // Opacidade base
-    
-    // Ajustar o cálculo da sombra para corresponder à nova perspectiva
     const offsetX = Math.sin(rotation.y * Math.PI / 180) * shadowOffset;
     const offsetY = Math.sin(rotation.x * Math.PI / 180) * shadowOffset * -1;
-    // Ajuste para a sombra acompanhar a rotação X
     const blur = 100;
-    // Borrão da sombra
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-80 backdrop-blur-md transition-opacity duration-300 animate-fadeIn">
@@ -139,7 +146,6 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                     <div 
                         className="absolute inset-0 transition-all duration-300"
                         style={{
-                            // ALTERAÇÃO AQUI: Usa modalImage se existir, senão usa image
                             backgroundImage: banner.modalImage || banner.image,
                             backgroundSize: 'cover',
                             backgroundPosition: 'center',
@@ -155,11 +161,12 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 
                 <div className="mt-8 flex justify-center space-x-4">
                     <a
-                        href="#download"
+                        href="#contato" 
+                        onClick={handleModalContactClick}
                         className={`inline-flex items-center px-6 py-3 bg-gradient-to-r ${banner.color} text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-md text-lg`}
                     >
                         <Sparkles className="w-5 h-5 mr-2" />
-                        Baixar Template
+                        Criar o meu Banner
                     </a>
                     <button
                         onClick={onClose}
@@ -180,10 +187,79 @@ const Features = () => {
     const [hoveredFeature, setHoveredFeature] = useState(null);
     const [selectedBanner, setSelectedBanner] = useState(null); 
     const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null);
-    // Para o hover no carrossel
     const [hoveredTech, setHoveredTech] = useState(null);
+    
+    // Referência para o container de scroll do carrossel
+    const carouselRef = useRef(null);
+    // Estado para controlar o auto-scroll
+    const [isAutoScrolling, setIsAutoScrolling] = useState(true);
+    // Referência para o intervalo de auto-scroll
+    const autoScrollInterval = useRef(null);
+    // Referência para o timeout de retomada do auto-scroll
+    const resumeTimeout = useRef(null);
 
-    // ATUALIZADO: Cores do primeiro item para o verde do Header
+    // EFEITO CORRIGIDO: Inicia e mantém o auto-scroll
+    useEffect(() => {
+        if (!carouselRef.current || !isAutoScrolling) {
+            clearInterval(autoScrollInterval.current);
+            return;
+        }
+
+        const current = carouselRef.current;
+        // Velocidade ajustada: 1px a cada 10ms (100 pixels por segundo)
+        const scrollAmount = 1; 
+        
+        // Limpa qualquer intervalo anterior
+        clearInterval(autoScrollInterval.current);
+
+        // Inicia o auto-scroll 
+        autoScrollInterval.current = setInterval(() => {
+            const halfWidth = current.scrollWidth / 2;
+            
+            // Lógica de loop infinito: quando chega no final da primeira metade (duplicata)
+            if (current.scrollLeft >= halfWidth) { 
+                // "Teleporta" instantaneamente para o início da primeira metade, simulando o loop
+                current.scrollLeft -= halfWidth; 
+            }
+            // Move o scroll
+            current.scrollLeft += scrollAmount;
+        }, 10); // Intervalo de 10ms para movimento suave e visível
+
+        // Limpeza do intervalo ao desmontar o componente ou mudar o estado
+        return () => clearInterval(autoScrollInterval.current);
+    }, [isAutoScrolling]);
+
+
+    // Função para rolar o carrossel manualmente (mantém os botões)
+    const scrollCarousel = (direction) => {
+        if (carouselRef.current) {
+            // 1. Pausa o auto-scroll (e limpa o timeout de retomada, se houver)
+            clearTimeout(resumeTimeout.current);
+            setIsAutoScrolling(false);
+
+            // 2. Executa a rolagem manual suave
+            const scrollAmount = 320; // Largura de um card + gap
+            carouselRef.current.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth' // Usa a suavidade apenas para o clique manual
+            });
+
+            // 3. Agenda a retomada do auto-scroll (5 segundos após a última ação manual)
+            resumeTimeout.current = setTimeout(() => {
+                setIsAutoScrolling(true);
+            }, 5000); 
+        }
+    };
+
+    // Função para scroll suave até o contato
+    const handleScrollToContact = (e) => {
+        e.preventDefault();
+        const contactSection = document.getElementById('contato');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     const features = [
         { icon: Zap, title: 'Templates Profissionais', description: 'Mais de 100 templates cuidadosamente projetados por designers especialistas', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: '100+ templates' },
         { icon: Palette, title: 'Personalização Total', description: 'Cores, fontes, layouts e conteúdo totalmente personalizáveis', color: 'from-blue-400 to-blue-600', bgGradient: 'from-blue-500/10 to-blue-600/5', stats: 'Ilimitado' },
@@ -192,8 +268,6 @@ const Features = () => {
         { icon: Shield, title: 'Segurança Garantida', description: 'Código limpo e seguro seguindo as melhores práticas do mercado', color: 'from-red-400 to-red-600', bgGradient: 'from-red-500/10 to-red-600/5', stats: 'SSL incluso' },
         { icon: Headphones, title: 'Suporte Premium', description: 'Suporte técnico especializado para todos os nossos clientes', color: 'from-teal-400 to-teal-600', bgGradient: 'from-teal-500/10 to-teal-600/5', stats: '24/7 disponível' }
     ];
-
-    // ATUALIZADO: Cor do último item para o verde do Header
     const stats = [
         { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
         { icon: Globe, value: '50+', label: 'Países Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
@@ -209,51 +283,55 @@ const Features = () => {
         { name: 'SQL', description: 'Linguagem padrão para gerenciar bancos de dados relacionais', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '💾' }
     ];
     
-    // Dados para a Galeria Digital (5 itens)
-    // ATUALIZADO: Adicionada propriedade 'modalImage' para a imagem do preview
+    // Dados para a Galeria Digital
     const galleryItems = [
         {   
             id: 1,
             icon: LayoutGrid,
-            description: "Designs focados em performance, prontos para suas campanhas de marketing.",
-            image: "url('https://i.ibb.co/j9snSDc2/logo-webgym.jpg')", // IMAGEM DO CARD (MOVIMENTO)
-            modalImage: "url('https://i.ibb.co/1Y5spHqv/webgym-banner.png')", // SUBSTITUA PELA IMAGEM DO PREVIEW
+            title: "Banners de Saúde", 
+            description: "Templates ideais para academias e nutrição.", 
+            image: "url('https://i.ibb.co/j9snSDc2/logo-webgym.jpg')", 
+            modalImage: "url('https://i.ibb.co/1Y5spHqv/webgym-banner.png')", 
             color: 'from-red-500 to-pink-500',
             tag: 'Saúde'
         },
         {
             id: 2,
             icon: Monitor,
-            description: "Perfeitos para Instagram Stories, Reels e TikTok, com design responsivo.",
-            image: "url('https://i.ibb.co/YFNMd89T/logo-promoforia.png')", // IMAGEM DO CARD (MOVIMENTO)
-            modalImage: "url('https://i.ibb.co/N6FmTLFW/promoforia.png')", // SUBSTITUA PELA IMAGEM DO PREVIEW
+            title: "Promoções Relâmpago",
+            description: "Destaque suas ofertas com cores vibrantes.",
+            image: "url('https://i.ibb.co/YFNMd89T/logo-promoforia.png')",
+            modalImage: "url('https://i.ibb.co/N6FmTLFW/promoforia.png')", 
             color: 'from-blue-500 to-cyan-500',
             tag: 'Promoções'
         },
         {
             id: 3,
             icon: Settings,
-            description: "Edite textos e cores diretamente no editor e publique em minutos.",
-            image: "url('https://i.ibb.co/HT8ThSYr/logo-david-barber.jpg')", // IMAGEM DO CARD
-            modalImage: "url('https://i.ibb.co/R4ycfKhb/david-barber-banner.png')", // IMAGEM DO PREVIEW
+            title: "Estética e Beleza",
+            description: "Elegância e sofisticação para sua marca.",
+            image: "url('https://i.ibb.co/HT8ThSYr/logo-david-barber.jpg')", 
+            modalImage: "url('https://i.ibb.co/R4ycfKhb/david-barber-banner.png')",
             color: 'from-purple-500 to-indigo-500',
             tag: 'Estética'
         },
         {
             id: 4,
             icon: Heart,
-            description: "Modelos limpos e modernos, inspirados nas melhores tendências visuais.",
-            image: "url('https://i.ibb.co/7tWpxHw9/Whats-App-Image-2025-11-30-at-16-59-24.jpg')", // IMAGEM DO CARD
-            modalImage: "url('https://i.ibb.co/XfkYxksW/d-pazz-banner.png')", // IMAGEM DO PREVIEW
+            title: "E-commerce Moderno",
+            description: "Maximize suas conversões com layouts limpos.",
+            image: "url('https://i.ibb.co/7tWpxHw9/Whats-App-Image-2025-11-30-at-16-59-24.jpg')",
+            modalImage: "url('https://i.ibb.co/XfkYxksW/d-pazz-banner.png')",
             color: 'from-yellow-500 to-amber-500',
             tag: 'E-commerce'
         },
         {
             id: 5,
             icon: TrendingUp,
-            description: "Saiba quais banners convertem mais com integração direta de rastreamento.",
-            image: "url('https://i.ibb.co/9j8XDBC/logo-webnote.png')", // IMAGEM DO CARD
-            modalImage: "url('https://source.unsplash.com/random/1200x800?banner,analytics,data')", // IMAGEM DO PREVIEW
+            title: "Dashboards e Dados",
+            description: "Visualização de dados clara e objetiva.",
+            image: "url('https://i.ibb.co/9j8XDBC/logo-webnote.png')",
+            modalImage: "url('https://i.ibb.co/qwGFHqq/webnote-banner.png')",
             color: 'from-[#03af00] to-[#02d900]',
             tag: 'Utilidade'
         },
@@ -300,17 +378,15 @@ const Features = () => {
                 .glass-effect { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
                 .dark .glass-effect { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.05); }
 
-                /* CSS para Carrossel Simulado (MAIS RÁPIDO: 40s) */
-                @keyframes scroll-x {
-                    from { transform: translateX(0); }
-                    to { transform: translateX(calc(-50% - 1rem)); } 
+                /* Esconde a barra de rolagem mas mantém a funcionalidade */
+                .scrollbar-hide::-webkit-scrollbar {
+                    display: none;
                 }
-                .animate-scroll-slow {
-                    animation: scroll-x 40s linear infinite;
+                .scrollbar-hide {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
                 }
-                .group:hover .animate-scroll-slow {
-                    animation-play-state: paused;
-                }
+
                 /* Animação mais rápida para o ícone de rotação no modal */
                 .animate-spin-fast-modal { 
                     animation: rotate 5s linear infinite;
@@ -471,28 +547,57 @@ const Features = () => {
                     </div>
                 </div>
 
-                {/* NOVA SEÇÃO: GALERIA DIGITAL com Carrossel Simulado e Interatividade 3D */}
-                <div id="galeria-digital" className="mb-24">
+                {/* NOVA SEÇÃO: GALERIA DIGITAL com Controle Manual e Interatividade 3D */}
+                <div id="galeria-digital" className="mb-24 relative">
                     <div className="text-center mb-12">
                         {/* Badge Galeria Atualizado */}
                         <div className="inline-flex items-center px-4 py-2 bg-[#03af00] bg-opacity-10 rounded-full mb-6">
                             <LayoutGrid className="w-5 h-5 text-[#03af00] mr-2" />
-                            <span className="text-[#03af00] dark:text-[#02d900] font-semibold">Banners para Marketing</span>
+                            <span className="text-[#03af00] dark:text-[#02d900] font-semibold">Banners para Marketing Digital</span>
                         </div>
 
                         <h3 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight max-w-4xl mx-auto">
                             Explore a <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#03af00] to-[#02d900]">Galeria Digital</span>
                         </h3>
                         <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
-                            Coleção de banners em rotação infinita.
-                            Clique para uma visualização **3D interativa** e profissional.
+                            Coleção de banners.
+                            Clique para uma visualização <strong>3D interativa</strong> e profissional.
                         </p>
                     </div>
 
-                    {/* Contêiner do Carrossel Simulado */}
-                    <div className="relative overflow-hidden group">
-                        <div className="flex whitespace-nowrap space-x-8 animate-scroll-slow">
-                            {/* Duplica os itens para criar o efeito de loop infinito */}
+                    {/* Contêiner do Carrossel com Controle Manual */}
+                    <div className="relative group px-4 md:px-12">
+                        
+                        {/* Botão Esquerdo - Visível ao passar o mouse ou ao focar */}
+                        <button 
+                            onClick={() => scrollCarousel('left')}
+                            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/80 dark:bg-gray-800/80 rounded-full shadow-lg backdrop-blur-sm opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300 hover:bg-[#03af00] hover:text-white"
+                            aria-label="Rolar para a esquerda"
+                        >
+                            <ChevronLeft className="w-6 h-6" />
+                        </button>
+
+                        {/* Botão Direito - Visível ao passar o mouse ou ao focar */}
+                        <button 
+                            onClick={() => scrollCarousel('right')}
+                            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/80 dark:bg-gray-800/80 rounded-full shadow-lg backdrop-blur-sm opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300 hover:bg-[#03af00] hover:text-white"
+                            aria-label="Rolar para a direita"
+                        >
+                            <ChevronRight className="w-6 h-6" />
+                        </button>
+
+                        {/* Removido 'scroll-smooth' daqui para permitir o loop automático instantâneo */}
+                        <div 
+                            ref={carouselRef}
+                            className="flex space-x-8 overflow-x-auto pb-12 pt-4 px-4 scrollbar-hide"
+                            style={{ scrollSnapType: 'x mandatory' }}
+                            // Pausa o auto-scroll quando o usuário interage
+                            onMouseEnter={() => { clearTimeout(resumeTimeout.current); setIsAutoScrolling(false); }}
+                            onMouseLeave={() => { resumeTimeout.current = setTimeout(() => setIsAutoScrolling(true), 1000); }}
+                            onTouchStart={() => { clearTimeout(resumeTimeout.current); setIsAutoScrolling(false); }}
+                            onTouchEnd={() => { resumeTimeout.current = setTimeout(() => setIsAutoScrolling(true), 5000); }}
+                        >
+                            {/* Mantido duplicidade para efeito de continuidade no loop infinito */}
                             {[...galleryItems, ...galleryItems].map((item, index) => (
                                 <div
                                     key={`${item.id}-${index}`}
@@ -504,6 +609,7 @@ const Features = () => {
                                     ${hoveredGalleryItem === item.id ? 'scale-[1.03] shadow-2xl border-[#03af00] dark:border-[#03af00]' : 'rotate-y-1 rotate-x-1'}`
                                     }
                                     style={{
+                                        scrollSnapAlign: 'center',
                                         transformStyle: 'preserve-3d',
                                         zIndex: hoveredGalleryItem === item.id ? 20 : 10,
                                         transform: hoveredGalleryItem === item.id 
@@ -545,15 +651,16 @@ const Features = () => {
                             ))}
                         </div>
                     </div>
-                    {/* Fim do Contêiner do Carrossel Simulado */}
+                    {/* Fim do Contêiner do Carrossel */}
 
                     {/* CTA Final para a Galeria - Atualizado para o Verde do Header */}
                     <div className="mt-16 text-center">
                         <a
-                            href="#acesso-galeria"
+                            href="#contato"
+                            onClick={handleScrollToContact}
                             className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-2xl font-bold text-xl hover:from-[#028f00] hover:to-[#027000] transition-all duration-300 shadow-2xl hover:shadow-[#03af00]/50 hover:scale-[1.02]"
                         >
-                            Começar a Criar Banners Agora
+                            Criar o meu Banner
                             <ArrowRight className="w-5 h-5 ml-3" />
                         </a>
                     </div>
