@@ -102,8 +102,8 @@ const templates = [
     featured: false,
     youtubeVideo: 'https://youtu.be/vrvd4c6wmXo',
     credentials: {
-      login: 'trainer@webgym.com',
-      password: 'gym123456'
+      login: 'teste@gmail.com',
+      password: '12345678'
     }
   },
   {
