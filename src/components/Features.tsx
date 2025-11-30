@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Rocket } from 'lucide-react';
 import {
     Zap,
     Palette,
@@ -188,9 +189,9 @@ const Features = () => {
 
     // ATUALIZADO: Cor do último item para o verde do Header
     const stats = [
-        { icon: Users, value: '10.000+', label: 'Clientes Satisfeitos', description: 'Em todo o mundo', color: { bg: 'from-blue-500 to-cyan-600' } },
+        { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
         { icon: Globe, value: '50+', label: 'Países Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
-        { icon: Award, value: '99%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
+        { icon: Award, value: '100%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
         { icon: Clock, value: '24/7', label: 'Suporte Disponível', description: 'Sempre que precisar', color: { bg: 'from-[#03af00] to-[#028f00]' } }
     ];
 
