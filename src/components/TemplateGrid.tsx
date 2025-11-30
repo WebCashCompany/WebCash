@@ -103,13 +103,13 @@ const templates = [
     audience: 'Freelancers',
     function: 'Blog',
     image: 'https://i.postimg.cc/HxHzxSTt/task-01kawgfrerfcxtrjwmrj4h4xe9-1764041011-img-0.webp',
-    demoUrl: 'https://preview.themeforest.net/item/rogan-personal-blog-template/full_screen_preview/25944118',
+    demoUrl: 'https://webnotesp.vercel.app',
     techStack: ['React', 'Markdown', 'Comments API'],
     responsiveLevel: 5,
     pages: ['Home', 'Posts', 'Categorias', 'Sobre', 'Contato'],
     features: ['Editor markdown', 'Sistema de comentários', 'Categorização', 'Newsletter'],
     featured: false,
-    youtubeVideo: null
+    youtubeVideo: 'https://youtu.be/XQDl3hjicGA'
   },
   {
     id: 'services-consultancy',
