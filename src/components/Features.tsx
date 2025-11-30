@@ -199,7 +199,7 @@ const Features = () => {
         { name: 'TypeScript', description: 'Código mais seguro e manutenível', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
         { name: 'Tailwind CSS', description: 'Design system profissional', color: 'from-teal-400 to-cyan-500', gradient: 'from-teal-500/10 to-cyan-500/10', icon: '🎨' },
         { name: 'Next.js', description: 'Performance e SEO otimizados', color: 'from-slate-600 to-slate-800', gradient: 'from-slate-500/10 to-slate-700/10', icon: '▲' },
-        { name: 'Framer Motion', description: 'Animações suaves e profissionais', color: 'from-pink-400 to-purple-500', gradient: 'from-pink-500/10 to-purple-500/10', icon: '✨' },
+        { name: 'Python', description: 'Linguagem versátil e poderosa', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '🐍' },
         { name: 'Vercel', description: 'Hospedagem rápida e confiável', color: 'from-slate-700 to-slate-900', gradient: 'from-slate-500/10 to-slate-800/10', icon: '▲' }
     ];
 
