@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Rocket } from 'lucide-react';
 import {
     Zap,
     Palette,
@@ -181,6 +182,7 @@ const Features = () => {
     const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null);
     // Para o hover no carrossel
     const [hoveredTech, setHoveredTech] = useState(null);
+
     // ATUALIZADO: Cores do primeiro item para o verde do Header
     const features = [
         { icon: Zap, title: 'Templates Profissionais', description: 'Mais de 100 templates cuidadosamente projetados por designers especialistas', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: '100+ templates' },
@@ -190,20 +192,21 @@ const Features = () => {
         { icon: Shield, title: 'Segurança Garantida', description: 'Código limpo e seguro seguindo as melhores práticas do mercado', color: 'from-red-400 to-red-600', bgGradient: 'from-red-500/10 to-red-600/5', stats: 'SSL incluso' },
         { icon: Headphones, title: 'Suporte Premium', description: 'Suporte técnico especializado para todos os nossos clientes', color: 'from-teal-400 to-teal-600', bgGradient: 'from-teal-500/10 to-teal-600/5', stats: '24/7 disponível' }
     ];
+
     // ATUALIZADO: Cor do último item para o verde do Header
     const stats = [
-        { icon: Users, value: '10.000+', label: 'Clientes Satisfeitos', description: 'Em todo o mundo', color: { bg: 'from-blue-500 to-cyan-600' } },
+        { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
         { icon: Globe, value: '50+', label: 'Países Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
-        { icon: Award, value: '99%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
+        { icon: Award, value: '100%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
         { icon: Clock, value: '24/7', label: 'Suporte Disponível', description: 'Sempre que precisar', color: { bg: 'from-[#03af00] to-[#028f00]' } }
     ];
     const technologies = [
-        { name: 'React', description: 'Framework moderno para interfaces dinâmicas', color: 'from-cyan-400 to-blue-500', gradient: 'from-cyan-500/10 to-blue-500/10', icon: '⚛️' },
+        { name: 'React', description: 'Framework moderno para interfaces dinâmicas', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '⚛️' },
         { name: 'TypeScript', description: 'Código mais seguro e manutenível', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
-        { name: 'Tailwind CSS', description: 'Design system profissional', color: 'from-teal-400 to-cyan-500', gradient: 'from-teal-500/10 to-cyan-500/10', icon: '🎨' },
-        { name: 'Next.js', description: 'Performance e SEO otimizados', color: 'from-slate-600 to-slate-800', gradient: 'from-slate-500/10 to-slate-700/10', icon: '▲' },
-        { name: 'Framer Motion', description: 'Animações suaves e profissionais', color: 'from-pink-400 to-purple-500', gradient: 'from-pink-500/10 to-purple-500/10', icon: '✨' },
-        { name: 'Vercel', description: 'Hospedagem rápida e confiável', color: 'from-slate-700 to-slate-900', gradient: 'from-slate-500/10 to-slate-800/10', icon: '▲' }
+        { name: 'Tailwind CSS', description: 'Design system profissional', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '🎨' },
+        { name: 'Next.js', description: 'Performance e SEO otimizados', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '▲' },
+        { name: 'Python', description: 'Linguagem versátil e poderosa', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '🐍' },
+        { name: 'SQL', description: 'Linguagem padrão para gerenciar bancos de dados relacionais', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '💾' }
     ];
     
     // Dados para a Galeria Digital (5 itens)
