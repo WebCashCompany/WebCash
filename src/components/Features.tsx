@@ -111,8 +111,7 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                         href="#contato" 
                         onClick={handleModalContactClick}
                         className={`inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r ${banner.color} text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-md text-lg`}
-                    >
-                        <Sparkles className="w-5 h-5 mr-2" /> Criar o meu Banner
+                    >Criar o meu Banner
                     </a>
                     <button
                         onClick={onClose}
@@ -173,12 +172,12 @@ const Features = () => {
     ];
 
     const technologies = [
-        { name: 'React', description: 'Framework moderno para interfaces dinâmicas', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '⚛️' },
-        { name: 'TypeScript', description: 'Código mais seguro e manutenível', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
-        { name: 'Tailwind CSS', description: 'Design system profissional', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '🎨' },
-        { name: 'Next.js', description: 'Performance e SEO otimizados', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '▲' },
-        { name: 'Python', description: 'Linguagem versátil e poderosa', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '🐍' },
-        { name: 'SQL', description: 'Linguagem padrão para gerenciar bancos de dados relacionais', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '💾' }
+        { name: 'React', description: 'Interfaces responsivas que seus usuários vão adorar', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '⚛️' },
+{ name: 'TypeScript', description: 'Menos bugs, mais confiabilidade no seu código', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
+{ name: 'Tailwind CSS', description: 'Design impecável sem comprometer a performance', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '🎨' },
+{ name: 'Next.js', description: 'Carregamento ultrarrápido e topo do Google', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '▲' },
+{ name: 'Python', description: 'Backend robusto para aplicações complexas', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '🐍' },
+{ name: 'SQL', description: 'Dados organizados e consultas em milissegundos', color: 'from-blue-900 to-black-400', gradient: 'from-blue-500/10 to-cyan-500/10', icon: '💾' }
     ];
     
     const galleryItems = [
