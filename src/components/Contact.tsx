@@ -45,18 +45,16 @@ const Contact: React.FC = () => {
 
     if (!form.current) return;
 
-    // CONFIGURAÇÃO JÁ APLICADA AQUI:
     emailjs.sendForm(
-      'service_kyl0wf3',      // Seu Service ID
-      'template_20zrq0c',     // Seu Template ID
+      'service_kyl0wf3',
+      'template_20zrq0c',
       form.current,
-      'fwfwS490wTVvizCSr'     // Sua Public Key
+      'fwfwS490wTVvizCSr'
     )
     .then((result) => {
         console.log('Email enviado:', result.text);
         setIsSubmitting(false);
         setIsSubmitted(true);
-        // Limpar o formulário após o sucesso (opcional, mas recomendado)
         setFormData({
           name: '',
           email: '',
@@ -218,7 +216,7 @@ const Contact: React.FC = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-white"
                     placeholder="Seu nome completo"
                   />
                 </div>
@@ -233,7 +231,7 @@ const Contact: React.FC = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-white"
                     placeholder="seu@email.com"
                   />
                 </div>
@@ -249,7 +247,7 @@ const Contact: React.FC = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-white"
                     placeholder="Nome da sua empresa"
                   />
                 </div>
@@ -263,7 +261,7 @@ const Contact: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-white"
                     placeholder="(11) 99999-9999"
                   />
                 </div>
@@ -277,7 +275,7 @@ const Contact: React.FC = () => {
                   name="plan"
                   value={formData.plan}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-gray-300"
+                  className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all text-gray-900 dark:text-white"
                 >
                   {plans.map((plan) => (
                     <option key={plan.value} value={plan.value}>
@@ -297,8 +295,8 @@ const Contact: React.FC = () => {
                   onChange={handleInputChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all resize-none"
-                  placeholder="Conte-nos sobre seu projeto..."
+                  className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all resize-none text-gray-900 dark:text-white"
+                  placeholder="Conte-nos sobre seu projeto, necessidades específicas e objetivos..."
                 />
               </div>
 
