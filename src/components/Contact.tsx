@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
   Mail,
   Phone,
@@ -16,6 +17,8 @@ import {
 } from 'lucide-react';
 
 const Contact: React.FC = () => {
+  const form = useRef<HTMLFormElement>(null);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -26,6 +29,7 @@ const Contact: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -34,15 +38,38 @@ const Contact: React.FC = () => {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 2000);
+    if (!form.current) return;
+
+    // CONFIGURAÇÃO JÁ APLICADA AQUI:
+    emailjs.sendForm(
+      'service_kyl0wf3',      // Seu Service ID
+      'template_20zrq0c',     // Seu Template ID
+      form.current,
+      'fwfwS490wTVvizCSr'     // Sua Public Key
+    )
+    .then((result) => {
+        console.log('Email enviado:', result.text);
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+        // Limpar o formulário após o sucesso (opcional, mas recomendado)
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          phone: '',
+          plan: '',
+          message: ''
+        });
+    }, (error) => {
+        console.log('Erro:', error.text);
+        setErrorMessage('Houve um erro ao enviar. Verifique se o serviço está conectado corretamente no painel do EmailJS.');
+        setIsSubmitting(false);
+    });
   };
 
   const contactInfo = [
@@ -74,9 +101,9 @@ const Contact: React.FC = () => {
 
   const plans = [
     { value: '', label: 'Selecione um plano' },
-    { value: 'starter', label: 'Gerenciamentos' },
-    { value: 'professional', label: 'E-commerce' },
-    { value: 'enterprise', label: 'Automações e IA' }
+    { value: 'starter', label: 'Gerenciamentos - R$ 97/mês' },
+    { value: 'professional', label: 'E-commerce - R$ 197/mês' },
+    { value: 'enterprise', label: 'Automações e IA - R$ 497/mês' }
   ];
 
   const benefits = [
@@ -137,17 +164,7 @@ const Contact: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                setIsSubmitted(false);
-                setFormData({
-                  name: '',
-                  email: '',
-                  company: '',
-                  phone: '',
-                  plan: '',
-                  message: ''
-                });
-              }}
+              onClick={() => setIsSubmitted(false)}
               className="px-8 py-3 bg-[#03af00] text-white rounded-lg font-semibold hover:bg-[#028f00] transition-colors"
             >
               Enviar Nova Mensagem
@@ -161,7 +178,6 @@ const Contact: React.FC = () => {
   return (
     <section id="contato" className="py-20 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (MANTIDO) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -176,15 +192,11 @@ const Contact: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* CONTÊINER PRINCIPAL: Alinhar Colunas */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch"> 
-          {/* Coluna 1: Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            // ADICIONADO: h-full para garantir que o formulário ocupe toda a altura da célula do grid
-            // REMOVIDO: h-fit para permitir que ele se estique.
             className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 h-full" 
           >
             <div className="flex items-center space-x-3 mb-6">
@@ -194,8 +206,7 @@ const Contact: React.FC = () => {
               </h3>
             </div>
 
-            <div className="space-y-6">
-              {/* Campos do Formulário (MANTIDO) */}
+            <form ref={form} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -287,14 +298,18 @@ const Contact: React.FC = () => {
                   required
                   rows={4}
                   className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#03af00] focus:border-transparent transition-all resize-none"
-                  placeholder="Conte-nos sobre seu projeto, necessidades específicas e objetivos..."
+                  placeholder="Conte-nos sobre seu projeto..."
                 />
               </div>
 
-              {/* Botão de Envio (MANTIDO) */}
+              {errorMessage && (
+                <div className="text-red-500 text-sm text-center font-medium bg-red-100 dark:bg-red-900/20 p-3 rounded-lg border border-red-200 dark:border-red-800">
+                  {errorMessage}
+                </div>
+              )}
+
               <motion.button
-                type="button"
-                onClick={handleSubmit}
+                type="submit"
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -311,128 +326,122 @@ const Contact: React.FC = () => {
                 )}
                 {isSubmitting ? 'Enviando...' : 'Enviar Solicitação'}
               </motion.button>
+            </form>
 
-              {/* Animated Process Steps (MANTIDO) */}
-              <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-                <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-6 text-center">
-                  Como Funciona
-                </h4>
-                <div className="space-y-4">
-                  {[
-                    { step: '01', title: 'Análise', desc: 'Estudamos suas necessidades' },
-                    { step: '02', title: 'Proposta', desc: 'Criamos solução personalizada' },
-                    { step: '03', title: 'Desenvolvimento', desc: 'Implementação profissional' },
-                    { step: '04', title: 'Lançamento', desc: 'Seu projeto no ar!' }
-                  ].map((item, index) => (
+            <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-6 text-center">
+                Como Funciona
+              </h4>
+              <div className="space-y-4">
+                {[
+                  { step: '01', title: 'Análise', desc: 'Estudamos suas necessidades' },
+                  { step: '02', title: 'Proposta', desc: 'Criamos solução personalizada' },
+                  { step: '03', title: 'Desenvolvimento', desc: 'Implementação profissional' },
+                  { step: '04', title: 'Lançamento', desc: 'Seu projeto no ar!' }
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex items-center space-x-4 group"
+                  >
                     <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-center space-x-4 group"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="relative w-14 h-14 bg-white dark:bg-gray-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg border-2 border-gray-200 dark:border-gray-600 group-hover:border-[#03af00] transition-colors"
                     >
+                      <span className="text-[#03af00] font-bold text-lg">{item.step}</span>
                       <motion.div
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="relative w-14 h-14 bg-white dark:bg-gray-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg border-2 border-gray-200 dark:border-gray-600 group-hover:border-[#03af00] transition-colors"
-                      >
-                        <span className="text-[#03af00] font-bold text-lg">{item.step}</span>
-                        <motion.div
-                          className="absolute inset-0 bg-[#03af00]/5 rounded-xl"
-                          whileHover={{ scale: 1.1 }}
-                          transition={{ duration: 0.3 }}
-                        />
-                      </motion.div>
-                      <div className="flex-1">
-                        <h5 className="font-semibold text-gray-900 dark:text-white group-hover:text-[#03af00] transition-colors">
-                          {item.title}
-                        </h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {item.desc}
-                        </p>
-                      </div>
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 + 0.3 }}
-                        className="w-2 h-2 bg-[#03af00] rounded-full"
+                        className="absolute inset-0 bg-[#03af00]/5 rounded-xl"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.3 }}
                       />
                     </motion.div>
-                  ))}
-                </div>
+                    <div className="flex-1">
+                      <h5 className="font-semibold text-gray-900 dark:text-white group-hover:text-[#03af00] transition-colors">
+                        {item.title}
+                      </h5>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {item.desc}
+                      </p>
+                    </div>
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 + 0.3 }}
+                      className="w-2 h-2 bg-[#03af00] rounded-full"
+                    />
+                  </motion.div>
+                ))}
               </div>
-
-              {/* Trust Indicators (MANTIDO) */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mt-6 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-xl border border-gray-200 dark:border-gray-600"
-              >
-                <div className="flex items-center justify-center space-x-6">
-                  <motion.div
-                    whileHover={{ y: -8 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="text-center group cursor-pointer"
-                  >
-                    <motion.div 
-                      className="w-16 h-16 bg-gradient-to-br from-[#03af00] to-[#02d900] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-[#03af00]/50 transition-shadow"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Shield className="w-8 h-8 text-white" />
-                    </motion.div>
-                    <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Seguro</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">100% Protegido</p>
-                  </motion.div>
-                  
-                  <motion.div
-                    whileHover={{ y: -8 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="text-center group cursor-pointer"
-                  >
-                    <motion.div 
-                      className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-orange-500/50 transition-shadow"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Zap className="w-8 h-8 text-white" />
-                    </motion.div>
-                    <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Rápido</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Resposta em 2h</p>
-                  </motion.div>
-                  
-                  <motion.div
-                    whileHover={{ y: -8 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="text-center group cursor-pointer"
-                  >
-                    <motion.div 
-                      className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-purple-600/50 transition-shadow"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Award className="w-8 h-8 text-white" />
-                    </motion.div>
-                    <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Premiado</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Top Qualidade</p>
-                  </motion.div>
-                </div>
-              </motion.div>
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mt-6 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-xl border border-gray-200 dark:border-gray-600"
+            >
+              <div className="flex items-center justify-center space-x-6">
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="text-center group cursor-pointer"
+                >
+                  <motion.div 
+                    className="w-16 h-16 bg-gradient-to-br from-[#03af00] to-[#02d900] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-[#03af00]/50 transition-shadow"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Shield className="w-8 h-8 text-white" />
+                  </motion.div>
+                  <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Seguro</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">100% Protegido</p>
+                </motion.div>
+                
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="text-center group cursor-pointer"
+                >
+                  <motion.div 
+                    className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-orange-500/50 transition-shadow"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Zap className="w-8 h-8 text-white" />
+                  </motion.div>
+                  <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Rápido</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Resposta em 2h</p>
+                </motion.div>
+                
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="text-center group cursor-pointer"
+                >
+                  <motion.div 
+                    className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-purple-600/50 transition-shadow"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Award className="w-8 h-8 text-white" />
+                  </motion.div>
+                  <p className="text-sm font-bold text-gray-700 dark:text-gray-300">Premiado</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Top Qualidade</p>
+                </motion.div>
+              </div>
+            </motion.div>
           </motion.div>
 
-          {/* Coluna 2: Contact Info & Benefits & CTA */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            // ADICIONADO: flex flex-col justify-between para forçar os elementos a preencherem a altura total
-            // e alinhar o último elemento (CTA Banner) à parte inferior.
             className="space-y-8 flex flex-col" 
           >
-            {/* Contact Details */}
             <div className="flex-grow space-y-8">
               <div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
@@ -467,7 +476,6 @@ const Contact: React.FC = () => {
                 </div>
               </div>
 
-              {/* Benefits */}
               <div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                   Por que Escolher a WebCash?
@@ -496,12 +504,12 @@ const Contact: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* CTA Banner: Empurrado para baixo pelo flex-grow acima */}
+            
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="relative w-full min-h-[200px] rounded-2xl overflow-hidden mt-8" // Adicionado mt-8 para espaçamento
+              className="relative w-full min-h-[200px] rounded-2xl overflow-hidden mt-8"
             >
               <img 
                 src="https://i.postimg.cc/rszg5K7c/task-01kawk32mrfj589mh6kpvdnn3y-1764043707-img-0.webp" 
