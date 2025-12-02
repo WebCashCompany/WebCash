@@ -270,7 +270,7 @@ const Features = () => {
     ];
     const stats = [
         { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
-        { icon: Globe, value: '50+', label: 'Países Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
+        { icon: Globe, value: '7', label: 'Continentes Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
         { icon: Award, value: '100%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
         { icon: Clock, value: '24/7', label: 'Suporte Disponível', description: 'Sempre que precisar', color: { bg: 'from-[#03af00] to-[#028f00]' } }
     ];
