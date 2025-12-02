@@ -299,7 +299,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle, isMenuOpen }) => {
             }}
             className="w-full mt-4 px-6 py-3 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-xl font-semibold hover:from-[#028f00] hover:to-[#027000] transition-all duration-300 shadow-lg hover:shadow-[#03af00]/30"
           >
-            Começar Grátis
+            Começar Agora!
           </motion.button>
         </motion.div>
       </motion.div>
