@@ -36,19 +36,16 @@ const GalleryViewerModal = ({ banner, onClose }) => {
     const [isDragging, setIsDragging] = useState(false);
     const modalImageRef = useRef(null);
 
-    useEffect(() => { setRotation({ x: -15, y: 0 }); }, [banner]);
-
-    const handleMouseMove = (e) => {
-        if (!isDragging) {
-            const { clientX, clientY, currentTarget } = e;
-            const { width, height, left, top } = currentTarget.getBoundingClientRect();
-            const x = clientX - left;
-            const y = clientY - top;
-            const xPct = x / width - 0.5;
-            const yPct = y / height - 0.5;
-            setRotation({ x: -yPct * 20, y: xPct * 20 });
-        }
-    };
+    useEffect(() => { 
+        setRotation({ x: -15, y: 0 });
+        // Scroll para o topo quando o modal abrir
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Previne scroll do body quando modal está aberto
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = 'unset';
+        };
+    }, [banner]);
 
     const handleMouseLeave = () => {
         if (!isDragging) setRotation({ x: -15, y: 0 });

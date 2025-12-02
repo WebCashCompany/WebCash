@@ -103,7 +103,7 @@ export const templates: Template[] = [
     audience: 'Pequenos Negócios',
     function: 'eCommerce',
     image: 'https://i.ibb.co/wF8jPHmZ/carrossel-landing-page.png',
-    demoUrl: 'https://davidbarbersystem.netlify.app',
+    demoUrl: 'https://davidbarber.netlify.app',
     techStack: ['React', 'Tailwind CSS', 'Stripe'],
     responsiveLevel: 5,
     pages: ['Home', 'Produtos', 'Carrinho', 'Checkout', 'Conta'],
