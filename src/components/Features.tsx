@@ -111,8 +111,7 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                         href="#contato" 
                         onClick={handleModalContactClick}
                         className={`inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r ${banner.color} text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-md text-lg`}
-                    >
-                        <Sparkles className="w-5 h-5 mr-2" /> Criar o meu Banner
+                    >Criar o meu Banner
                     </a>
                     <button
                         onClick={onClose}
