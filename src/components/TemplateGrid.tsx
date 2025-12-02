@@ -1,8 +1,10 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Filter, Search, Star, ArrowRight, X, TrendingUp } from 'lucide-react';
 import { Cpu } from 'lucide-react';
+// Importando do arquivo externo
+import { templates } from '../data/templates';
 
-const extractVideoId = (urlOrId) => {
+const extractVideoId = (urlOrId: string | undefined) => {
   if (!urlOrId) return null;
   const urlRegex = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/;
   const match = urlOrId.match(urlRegex);
@@ -15,142 +17,12 @@ const extractVideoId = (urlOrId) => {
   return null;
 };
 
-const categories = ['E-commerce', 'Portfólio', 'Corporativo', 'Blog', 'Landing Page', 'Dashboard'];
-const styles = ['Minimalista', 'Moderno', 'Criativo', 'Elegante', 'Ousado', 'Clássico'];
-const audiences = ['Startups', 'Empresas', 'Freelancers', 'Agências', 'Pequenos Negócios'];
-const functions = ['Vendas', 'Portfólio', 'Institucional', 'Marketing', 'Educacional'];
+const categories = ['E-commerce', 'Portfólio', 'Corporativo', 'Blog', 'Landing Page', 'Dashboard', 'Saúde & Fitness', 'Gestão SaaS', 'Marketing', 'I.A', 'Núvem'];
+const styles = ['Minimalista', 'Moderno', 'Criativo', 'Elegante', 'Ousado', 'Clássico', 'Profissional', 'Gerador', 'Automação'];
+const audiences = ['Startups', 'Empresas', 'Freelancers', 'Agências', 'Pequenos Negócios', 'Pessoal', 'Barbearias', 'Consumidores'];
+const functions = ['Vendas', 'Portfólio', 'Institucional', 'Marketing', 'Educacional', 'Personal AI', 'Administrativo', 'Ofertas', 'Agendamento', 'Blog', 'eCommerce'];
 
-// AQUI VOCÊ PODE ALTERAR OS LOGINS E SENHAS DE CADA SISTEMA
-const templates = [
-  {
-    id: 'ecommerce-minimal',
-    name: 'David Barber (Landing Page)',
-    description: 'Website para o cliente agendar um horário com o profissional.',
-    category: 'Landing Page',
-    style: 'Portfólio',
-    audience: 'Pequenos Negócios',
-    function: 'eCommerce',
-    image: 'https://i.ibb.co/wF8jPHmZ/carrossel-landing-page.png',
-    demoUrl: 'https://davidbarber.netlify.app',
-    techStack: ['React', 'Tailwind CSS', 'Stripe'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Produtos', 'Carrinho', 'Checkout', 'Conta'],
-    features: ['Real-time', 'Agendamento facilitado', 'Portfólio', 'SEO otimizado'],
-    featured: true,
-    youtubeVideo: 'https://youtu.be/X_dg80QovFA',
-    credentials: { // Credenciais adicionadas
-      login: 'admin@davidbarber.com',
-      password: 'password123'
-    }
-  },
-  {
-    id: 'portfolio-creative',
-    name: 'David Barber (WebSystem)',
-    description: 'Dashboard para administrar agendamentos, financeiro e etc',
-    category: 'Dashboard',
-    style: 'Financeiro',
-    audience: 'Freelancers',
-    function: 'Portfólio',
-    image: 'https://i.ibb.co/wF0Txw3R/carrossel.png',
-    demoUrl: 'https://davidbarbersystem.netlify.app/',
-    techStack: ['React', 'Framer Motion', 'CSS Grid'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Portfólio', 'Sobre', 'Contato'],
-    features: ['Gestão financeira', 'Controle de agendamentos', 'Interações com cliente', 'Sistemas de recompensa'],
-    featured: true,
-    youtubeVideo: 'https://youtu.be/I5HKCaMNmT8',
-    credentials: {
-      login: 'teste@websystem.com',
-      password: '12345678'
-    }
-  },
-  {
-    id: 'restaurant-modern',
-    name: 'Promoforia',
-    description: 'Automação para vendas afiliadas e dropshipping',
-    category: 'E-commerce',
-    style: 'Automação',
-    audience: 'Pequenos Negócios',
-    function: 'Agendamento',
-    image: 'https://i.ibb.co/G4mKJzDR/carrossel-1.png',
-    demoUrl: 'https://promoforia.netlify.app',
-    techStack: ['React', 'Calendar API', 'Maps'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Menu', 'Reservas', 'Sobre', 'Contato'],
-    features: ['Automação', 'Lucro por comissão', 'Lucro por venda', 'API Whatsapp'],
-    featured: true,
-    youtubeVideo: 'https://youtu.be/ZXOcyJeiE9E',
-    credentials: {
-      login: 'teste@promoforia.com',
-      password: 'promo#user'
-    }
-  },
-  {
-    id: 'agency-corporate',
-    name: 'WebGym',
-    description: 'Personal trainer online',
-    category: 'I.A',
-    style: 'Gerador',
-    audience: 'Agências',
-    function: 'Portfólio',
-    image: 'https://i.ibb.co/qF4YrmvZ/carrossel-2.png',
-    demoUrl: 'https://webgymbeta.netlify.app/login',
-    techStack: ['React', 'TypeScript', 'Analytics'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Serviços', 'Cases', 'Equipe', 'Contato'],
-    features: ['Integração I.A', 'Gerador de treinos', 'Gerador de dietas', 'Conexão com amigos'],
-    featured: false,
-    youtubeVideo: 'https://youtu.be/vrvd4c6wmXo',
-    credentials: {
-      login: 'teste@webgym.com',
-      password: '12345678'
-    }
-  },
-  {
-    id: 'blog-personal',
-    name: 'WebNote',
-    description: 'Comunicação entre setores',
-    category: 'Núvem',
-    style: 'Corporativo',
-    audience: 'Freelancers',
-    function: 'Blog',
-    image: 'https://i.ibb.co/H9yc64r/carrossel-4.png',
-    demoUrl: 'https://webnotesp.vercel.app',
-    techStack: ['React', 'Markdown', 'Comments API'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Posts', 'Categorias', 'Sobre', 'Contato'],
-    features: ['Conexão entre funcionários', 'Lembrete de tarefas', 'Agilidade nos relatórios', 'Escalável'],
-    featured: false,
-    youtubeVideo: 'https://youtu.be/XQDl3hjicGA',
-    credentials: {
-      login: 'writer@webnote.com',
-      password: 'write_safe'
-    }
-  },
-  {
-    id: 'services-consultancy',
-    name: "D'pazz Imports",
-    description: 'E-comerce completo',
-    category: 'E-commerce',
-    style: 'Vendas',
-    audience: 'Freelancers',
-    function: 'Agendamento',
-    image: 'https://i.ibb.co/C35fr2qw/carrossel-3.png',
-    demoUrl: 'https://preview.themeforest.net/item/consoel-business-consulting-html-template/full_screen_preview/49147260',
-    techStack: ['React', 'Calendar', 'Payment'],
-    responsiveLevel: 5,
-    pages: ['Home', 'Serviços', 'Agenda', 'Sobre', 'Contato'],
-    features: ['Compra online', 'Pagamento integrado', 'Controle de estoque', 'API Correios e WhatsApp'],
-    featured: false,
-    youtubeVideo: "https://youtu.be/r3u2SRcnpmU",
-    credentials: {
-      login: 'admin@dpazz.com',
-      password: 'import@123'
-    }
-  }
-];
-
-const MovingStar = ({ delay, speed, layer, index }) => {
+const MovingStar = ({ delay, speed, layer, index }: any) => {
   const [position, setPosition] = useState(() => ({
     x: (index * 13.37) % 100,
     y: (index * 17.89) % 100
@@ -162,7 +34,6 @@ const MovingStar = ({ delay, speed, layer, index }) => {
         y: Math.random() * 100
       });
     }, speed);
-
     return () => clearInterval(interval);
   }, [speed]);
   const size = layer === 1 ? 1 : layer === 2 ? 2 : 3;
@@ -184,91 +55,157 @@ const MovingStar = ({ delay, speed, layer, index }) => {
   );
 };
 
-const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }) => {
-  const canvasRef = useRef(null);
-  const animationRef = useRef();
+// --- COMPONENTE DE LINHAS OTIMIZADO PARA MOBILE E SCROLL ---
+const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }: any) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationRef = useRef<number>();
 
   const PRIMARY_COLOR = color === 'blue' ? '#06b6d4' : '#03af00';
-  const SHADOW_COLOR = color === 'blue' ? 'rgba(6, 182, 212, 0.8)' : 'rgba(4, 217, 0, 0.8)';
-  const SECONDARY_COLOR = color === 'blue' ? 'rgba(6, 182, 212, 0.6)' : 'rgba(3, 175, 0, 0.6)';
+  const GLOW_COLOR = color === 'blue' ? 'rgba(6, 182, 212, 0.6)' : 'rgba(3, 175, 0, 0.6)';
 
   useEffect(() => {
     if (!isActive || !card1Ref.current || !card2Ref.current || !canvasRef.current) {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
-        animationRef.current = null;
+        animationRef.current = undefined;
       }
       return;
     }
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const containerRect = canvas.parentElement.getBoundingClientRect();
-    
-    const getCardPositions = () => {
-      const rect1 = card1Ref.current.getBoundingClientRect();
-      const rect2 = card2Ref.current.getBoundingClientRect();
-      
-      const points1 = [
-        { x: rect1.right - containerRect.left, y: rect1.top + rect1.height / 2 - containerRect.top },
-        { x: rect1.right - containerRect.left, y: rect1.top + rect1.height * 0.3 - containerRect.top },
-        { x: rect1.right - containerRect.left, y: rect1.top + rect1.height * 0.7 - containerRect.top }
-      ];
-
-      const points2 = [
-        { x: rect2.left - containerRect.left, y: rect2.top + rect2.height / 2 - containerRect.top },
-        { x: rect2.left - containerRect.left, y: rect2.top + rect2.height * 0.3 - containerRect.top },
-        { x: rect2.left - containerRect.left, y: rect2.top + rect2.height * 0.7 - containerRect.top }
-      ];
-      return { points1, points2 };
-    };
-
-    const resizeCanvas = () => {
-      canvas.width = containerRect.width;
-      canvas.height = containerRect.height;
-    };
-    
-    resizeCanvas();
+    if (!ctx) return;
 
     let frame = 0;
+
     const animate = () => {
-      resizeCanvas();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // 1. Redimensionar e Limpar Canvas a cada frame para garantir sincronia com scroll
+      const containerRect = canvas.parentElement?.getBoundingClientRect();
+      if (!containerRect) return;
+
+      // Importante: Ajustar o tamanho do canvas para o container atual
+      if (canvas.width !== containerRect.width || canvas.height !== containerRect.height) {
+        canvas.width = containerRect.width;
+        canvas.height = containerRect.height;
+      }
       
-      const { points1, points2 } = getCardPositions();
-      points1.forEach((p1, i) => {
-        points2.forEach((p2, j) => {
-          const gradient = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-          gradient.addColorStop(0, SECONDARY_COLOR);
-          gradient.addColorStop(0.5, PRIMARY_COLOR);
-          gradient.addColorStop(1, SECONDARY_COLOR);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-          ctx.strokeStyle = gradient;
-          ctx.lineWidth = 1.5;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = SHADOW_COLOR;
-          
-          const offset = Math.sin((frame + i * 15 + j * 20) / 60) * 20;
-          const midX = (p1.x + p2.x) / 2;
-          const midY = (p1.y + p2.y) / 2 + offset;
+      // 2. Calcular posições relativas ao container (dentro do loop para pegar scroll atualizado)
+      const rect1 = card1Ref.current.getBoundingClientRect();
+      const rect2 = card2Ref.current.getBoundingClientRect();
 
+      // Detecção de Mobile (Empilhado verticalmente)
+      // Se a diferença horizontal for pequena (< 100px), assume-se que estão um sobre o outro
+      const isMobileStack = Math.abs(rect1.left - rect2.left) < 100;
+
+      let p1, p2, cp1, cp2; // Pontos e Control Points para Bezier
+
+      if (isMobileStack) {
+        // --- LÓGICA MOBILE (Vertical "S" Curve) ---
+        // Ponto 1: Fundo do Card 1 (Centro)
+        p1 = { 
+          x: rect1.left + rect1.width / 2 - containerRect.left, 
+          y: rect1.bottom - containerRect.top 
+        };
+        // Ponto 2: Topo do Card 2 (Centro)
+        p2 = { 
+          x: rect2.left + rect2.width / 2 - containerRect.left, 
+          y: rect2.top - containerRect.top 
+        };
+
+        // Curvatura Suave Vertical
+        const verticalGap = p2.y - p1.y;
+        cp1 = { x: p1.x, y: p1.y + verticalGap * 0.5 };
+        cp2 = { x: p2.x, y: p2.y - verticalGap * 0.5 };
+
+      } else {
+        // --- LÓGICA DESKTOP (Horizontal Curve) ---
+        // Ponto 1: Direita do Card 1 (Meio)
+        p1 = { 
+            x: rect1.right - containerRect.left, 
+            y: rect1.top + rect1.height / 2 - containerRect.top 
+        };
+        // Ponto 2: Esquerda do Card 2 (Meio)
+        p2 = { 
+            x: rect2.left - containerRect.left, 
+            y: rect2.top + rect2.height / 2 - containerRect.top 
+        };
+
+        // Adiciona um leve movimento senoidal no desktop
+        const offset = Math.sin(frame / 60) * 10;
+        
+        const midX = (p1.x + p2.x) / 2;
+        // Ajuste dos control points para curva horizontal
+        cp1 = { x: midX, y: p1.y };
+        cp2 = { x: midX, y: p2.y + offset }; // Pequeno balanço
+      }
+
+      // 3. Desenhar a Linha (Cabo de Energia)
+      // Gradiente da linha
+      const gradient = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+      gradient.addColorStop(0, GLOW_COLOR); // Transparente nas pontas
+      gradient.addColorStop(0.5, PRIMARY_COLOR); // Forte no meio
+      gradient.addColorStop(1, GLOW_COLOR);
+
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, p2.x, p2.y);
+      
+      ctx.strokeStyle = gradient;
+      // Linha mais grossa no mobile para melhor visualização
+      ctx.lineWidth = isMobileStack ? 3 : 2; 
+      ctx.lineCap = 'round';
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = PRIMARY_COLOR;
+      ctx.stroke();
+
+      // 4. Efeitos de Conexão (Pontos nas extremidades)
+      const drawEndpoint = (x: number, y: number) => {
           ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.quadraticCurveTo(midX, midY, p2.x, p2.y);
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = PRIMARY_COLOR;
+          ctx.fill();
+          
+          // Onda de pulso
+          const pulseSize = (Math.sin(frame / 10) + 1) * 4; // 0 a 8
+          ctx.beginPath();
+          ctx.arc(x, y, 4 + pulseSize, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${color === 'blue' ? '6, 182, 212' : '3, 175, 0'}, ${1 - pulseSize/8})`;
+          ctx.lineWidth = 1;
           ctx.stroke();
+      };
+      
+      drawEndpoint(p1.x, p1.y);
+      drawEndpoint(p2.x, p2.y);
 
-          if ((i + j) % 2 === 0) {
-            const t = ((frame * 0.5) % 100) / 100;
-            const x = Math.pow(1 - t, 2) * p1.x + 2 * (1 - t) * t * midX + Math.pow(t, 2) * p2.x;
-            const y = Math.pow(1 - t, 2) * p1.y + 2 * (1 - t) * t * midY + Math.pow(t, 2) * p2.y;
-            ctx.beginPath();
-            ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = PRIMARY_COLOR;
-            ctx.shadowBlur = 10;
-            ctx.fill();
-          }
-        });
-      });
+      // 5. Partículas de Dados Viajando (Fluxo)
+      // Cria várias partículas viajando ao longo da curva
+      const particleCount = isMobileStack ? 2 : 3; // Menos partículas no mobile para limpar visual
+      
+      for(let i = 0; i < particleCount; i++) {
+        // Offset de tempo para cada partícula
+        const t = ((frame * 0.005 + (i / particleCount)) % 1); 
+        
+        // Calcular posição na curva Bezier Cubic
+        // Formula: B(t) = (1-t)^3 P0 + 3(1-t)^2 t P1 + 3(1-t) t^2 P2 + t^3 P3
+        // Aqui simplificado para usar os pontos que temos (cp1 e cp2)
+        const mt = 1 - t;
+        const mt2 = mt * mt;
+        const mt3 = mt2 * mt;
+        const t2 = t * t;
+        const t3 = t2 * t;
+
+        const x = mt3 * p1.x + 3 * mt2 * t * cp1.x + 3 * mt * t2 * cp2.x + t3 * p2.x;
+        const y = mt3 * p1.y + 3 * mt2 * t * cp1.y + 3 * mt * t2 * cp2.y + t3 * p2.y;
+
+        ctx.beginPath();
+        ctx.arc(x, y, isMobileStack ? 4 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff'; // Núcleo branco
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = PRIMARY_COLOR;
+        ctx.fill();
+      }
 
       frame++;
       animationRef.current = requestAnimationFrame(animate);
@@ -280,19 +217,19 @@ const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }) => {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [isActive, card1Ref, card2Ref, PRIMARY_COLOR, SHADOW_COLOR, SECONDARY_COLOR]);
+  }, [isActive, card1Ref, card2Ref, PRIMARY_COLOR, GLOW_COLOR, color]);
 
   if (!isActive) return null;
   return (
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ zIndex: 5 }}
+      style={{ zIndex: 10 }} // Aumentado Z-Index para garantir visualização
     />
   );
 };
 
-const YouTubePreview = ({ videoId, isHovered }) => {
+const YouTubePreview = ({ videoId, isHovered }: any) => {
   const [key, setKey] = useState(0);
 
   useEffect(() => {
@@ -303,16 +240,15 @@ const YouTubePreview = ({ videoId, isHovered }) => {
 
   if (!videoId) return null;
 
-  const youtubeUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playlist=${videoId}`;
+  const youtubeUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&playlist=${videoId}`;
   
   return (
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+    <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}>
       <iframe
         key={key}
-        src={youtubeUrl}
+        src={isHovered ? youtubeUrl : ''} 
         className="w-full h-full border-0"
         title="Preview de vídeo"
-        loading="lazy"
         allow="autoplay; encrypted-media"
         style={{
           pointerEvents: 'none'
@@ -323,22 +259,25 @@ const YouTubePreview = ({ videoId, isHovered }) => {
   );
 };
 
-const TemplateGrid = ({ onTemplateSelect }) => {
+const TemplateGrid = ({ onTemplateSelect }: any) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [sortPopular, setSortPopular] = useState(false);
   const [sortAlphabetical, setSortAlphabetical] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  
   const [filters, setFilters] = useState({
     category: 'Todos',
     style: 'Todos',
     audience: 'Todos',
     function: 'Todos'
   });
-  const card1Ref = useRef(null);
-  const card2Ref = useRef(null);
-  const isClientCard = 'ecommerce-minimal';
-  const isAdminCard = 'portfolio-creative';
+  
+  const card1Ref = useRef<HTMLDivElement>(null);
+  const card2Ref = useRef<HTMLDivElement>(null);
+  
+  const isClientCard = 'ecommerce-minimal'; 
+  const isAdminCard = 'david-barber';
 
   const filteredTemplates = useMemo(() => {
     let result = templates.filter(template => {
@@ -347,12 +286,21 @@ const TemplateGrid = ({ onTemplateSelect }) => {
       
       const matchesCategory = filters.category === 'Todos' || template.category === filters.category;
       const matchesStyle = filters.style === 'Todos' || template.style === filters.style;
-      const matchesAudience = filters.audience === 'Todos' 
-      || template.audience === filters.audience;
+      const matchesAudience = filters.audience === 'Todos' || template.audience === filters.audience;
       const matchesFunction = filters.function === 'Todos' || template.function === filters.function;
 
       return matchesSearch && matchesCategory && matchesStyle && matchesAudience && matchesFunction;
     });
+
+    if (!searchTerm && !sortPopular && !sortAlphabetical && filters.category === 'Todos') {
+        result.sort((a, b) => {
+            if (a.id === isClientCard) return -1;
+            if (b.id === isClientCard) return 1;
+            if (a.id === isAdminCard) return -1;
+            if (b.id === isAdminCard) return 1;
+            return 0;
+        });
+    }
 
     if (sortPopular) {
       result = [...result].sort((a, b) => {
@@ -369,7 +317,7 @@ const TemplateGrid = ({ onTemplateSelect }) => {
     return result;
   }, [searchTerm, filters, sortPopular, sortAlphabetical]);
 
-  const handleFilterChange = (key, value) => {
+  const handleFilterChange = (key: string, value: string) => {
     setFilters(prev => ({ ...prev, [key]: value }));
   };
 
@@ -386,7 +334,9 @@ const TemplateGrid = ({ onTemplateSelect }) => {
   };
 
   const hasActiveFilters = Object.values(filters).some(v => v !== 'Todos') || searchTerm !== '' || sortPopular || sortAlphabetical;
-  const isWebSystemCard = (id) => id === isClientCard || id === isAdminCard;
+  const isWebSystemCard = (id: string | null) => id === isClientCard || id === isAdminCard;
+  
+  // Lógica de Ativação Mobile: Se clicar em UM, ativa a conexão para AMBOS visualmente
   const showConnection = isWebSystemCard(hoveredCard);
   const connectionColor = hoveredCard === isAdminCard ? 'blue' : 'green';
 
@@ -398,29 +348,24 @@ const TemplateGrid = ({ onTemplateSelect }) => {
             <MovingStar key={`layer1-${i}`} index={i} delay={Math.random() * 3} speed={5000 + Math.random() * 3000} layer={1} />
           ))}
         </div>
-
         <div className="absolute inset-0 opacity-50">
           {[...Array(30)].map((_, i) => (
             <MovingStar key={`layer2-${i}`} index={i + 60} delay={Math.random() * 2} speed={4000 + Math.random() * 2000} layer={2} />
           ))}
         </div>
-
         <div className="absolute inset-0 opacity-70">
           {[...Array(15)].map((_, i) => (
             <MovingStar key={`layer3-${i}`} index={i + 90} delay={Math.random() * 1} speed={3000 + Math.random() * 1500} layer={3} />
           ))}
         </div>
-
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full blur-[120px] animate-pulse" style={{ backgroundColor: 'rgba(3, 175, 0, 0.05)', animationDuration: '8s' }} />
         <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] rounded-full blur-[120px] animate-pulse" style={{ backgroundColor: 'rgba(4, 217, 0, 0.05)', animationDuration: '10s', animationDelay: '2s' }} />
       </div>
 
       <style>{`
         @keyframes twinkle {
-          0%, 100% { opacity: 0.3;
-            transform: scale(0.8); }
-          50% { opacity: 1; transform: scale(1.4);
-          }
+          0%, 100% { opacity: 0.3; transform: scale(0.8); }
+          50% { opacity: 1; transform: scale(1.4); }
         }
       `}</style>
 
@@ -469,16 +414,9 @@ const TemplateGrid = ({ onTemplateSelect }) => {
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className={`px-5 py-3.5 rounded-lg font-medium transition-all flex items-center gap-2 ${
-                  showFilters
-                    ?
-                    'text-white shadow-lg'
-                    : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300'
+                  showFilters ? 'text-white shadow-lg' : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300'
                 }`}
-                style={showFilters ?
-                { 
-                  backgroundColor: '#03af00',
-                  boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)'
-                } : {}}
+                style={showFilters ? { backgroundColor: '#03af00', boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)' } : {}}
               >
                 <Filter className="w-5 h-5" />
                 <span className="hidden sm:inline">Filtros</span>
@@ -487,16 +425,9 @@ const TemplateGrid = ({ onTemplateSelect }) => {
               <button
                 onClick={() => setSortPopular(!sortPopular)}
                 className={`px-5 py-3.5 rounded-lg font-medium transition-all flex items-center gap-2 ${
-                  sortPopular
-                    ?
-                    'text-white shadow-lg'
-                    : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300'
+                  sortPopular ? 'text-white shadow-lg' : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300'
                 }`}
-                style={sortPopular ?
-                { 
-                  backgroundColor: '#06b6d4',
-                  boxShadow: '0 10px 15px -3px rgba(6, 182, 212, 0.25)'
-                } : {}}
+                style={sortPopular ? { backgroundColor: '#06b6d4', boxShadow: '0 10px 15px -3px rgba(6, 182, 212, 0.25)' } : {}}
               >
                 <TrendingUp className="w-5 h-5" />
                 <span className="hidden sm:inline">Popular</span>
@@ -505,10 +436,7 @@ const TemplateGrid = ({ onTemplateSelect }) => {
               <button
                 onClick={() => setSortAlphabetical(!sortAlphabetical)}
                 className={`px-5 py-3.5 rounded-lg font-medium transition-all flex items-center gap-2 ${
-                  sortAlphabetical
-                    ?
-                    'bg-purple-500 text-white shadow-lg shadow-purple-500/25'
-                    : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300 hover:border-purple-500/50'
+                  sortAlphabetical ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/25' : 'bg-[#1a1f2e] border border-gray-700/50 text-gray-300 hover:border-purple-500/50'
                 }`}
                 title="Ordenar alfabeticamente"
               >
@@ -520,86 +448,40 @@ const TemplateGrid = ({ onTemplateSelect }) => {
           {showFilters && (
             <div className="bg-[#1a1f2e] border border-gray-700/50 rounded-lg p-6 backdrop-blur-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Categoria</label>
-                  <select
-                    value={filters.category}
-                    onChange={(e) => handleFilterChange('category', e.target.value)}
-                    className="w-full px-3 
-                    py-2 bg-[#0f1419] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 transition-all"
-                    style={{ borderColor: 'rgba(3, 175, 0, 0.5)' }}
-                  >
-                    <option value="Todos">Todas</option>
-                    {categories.map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Estilo</label>
-                  <select
-                    value={filters.style}
-                    onChange={(e) => handleFilterChange('style', e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0f1419] border border-gray-700 rounded-lg 
-                    text-white focus:outline-none focus:ring-2 transition-all"
-                    style={{ borderColor: 'rgba(3, 175, 0, 0.5)' }}
-                  >
-                    <option value="Todos">Todos</option>
-                    {styles.map(style => (
-                      <option key={style} value={style}>{style}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Público</label>
-                  <select
-                    value={filters.audience}
-                    onChange={(e) => handleFilterChange('audience', e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0f1419] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 transition-all"
-                    style={{ borderColor: 'rgba(3, 175, 0, 0.5)' }}
-                  >
-                    <option value="Todos">Todos</option>
-                    {audiences.map(aud => (
-                      <option key={aud} value={aud}>{aud}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm 
-                  font-medium text-gray-300 mb-2">Função</label>
-                  <select
-                    value={filters.function}
-                    onChange={(e) => handleFilterChange('function', e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0f1419] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 transition-all"
-                    style={{ borderColor: 'rgba(3, 175, 0, 0.5)' }}
-                  >
-                    <option value="Todos">Todas</option>
-                    {functions.map(func => (
-                      <option key={func} value={func}>{func}</option>
-                    ))}
-                  </select>
-                </div>
+                {[
+                    { label: 'Categoria', val: filters.category, key: 'category', opts: categories },
+                    { label: 'Estilo', val: filters.style, key: 'style', opts: styles },
+                    { label: 'Público', val: filters.audience, key: 'audience', opts: audiences },
+                    { label: 'Função', val: filters.function, key: 'function', opts: functions }
+                ].map((f) => (
+                    <div key={f.key}>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">{f.label}</label>
+                        <select
+                            value={f.val}
+                            onChange={(e) => handleFilterChange(f.key, e.target.value)}
+                            className="w-full px-3 py-2 bg-[#0f1419] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 transition-all"
+                            style={{ borderColor: 'rgba(3, 175, 0, 0.5)' }}
+                        >
+                            <option value="Todos">Todas</option>
+                            {f.opts.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                        </select>
+                    </div>
+                ))}
               </div>
-
               {hasActiveFilters && (
                 <button
                   onClick={clearAllFilters}
                   className="mt-4 text-sm transition-colors flex items-center gap-2"
                   style={{ color: '#04d900' }}
                 >
-                  <X className="w-4 h-4" />
-                  Limpar filtros
+                  <X className="w-4 h-4" /> Limpar filtros
                 </button>
               )}
             </div>
           )}
 
           <div className="flex items-center justify-between">
-            <p 
-            className="text-gray-400 text-sm">
+            <p className="text-gray-400 text-sm">
               <span className="text-white font-semibold">{filteredTemplates.length}</span> templates encontrados
             </p>
           </div>
@@ -620,58 +502,46 @@ const TemplateGrid = ({ onTemplateSelect }) => {
             const isActive = showConnection && isWebSystem;
             
             const videoId = extractVideoId(template.youtubeVideo); 
-            
             const isCurrentHovered = hoveredCard === template.id;
-            const cardBorderColor = 
-              isActive 
-                ?
-                (isClient ? '#03af00' : '#06b6d4')
+            
+            // Definição de Cores Dinâmicas
+            const cardBorderColor = isActive 
+                ? (isClient ? '#03af00' : '#06b6d4')
                 : 'rgba(3, 175, 0, 0.5)';
-            const cardShadowColor = 
-              isActive 
-                ?
-                `0 30px 60px -15px ${isClient ? 'rgba(3, 175, 0, 0.4)' : 'rgba(6, 182, 212, 0.4)'}`
+            const cardShadowColor = isActive 
+                ? `0 30px 60px -15px ${isClient ? 'rgba(3, 175, 0, 0.4)' : 'rgba(6, 182, 212, 0.4)'}`
                 : '0 25px 50px -12px rgba(3, 175, 0, 0.1)';
-            const cardBlurColor = 
-              isActive 
-                ?
-                (isClient ? 'rgba(3, 175, 0, 0.3)' : 'rgba(6, 182, 212, 0.3)')
+            const cardBlurColor = isActive 
+                ? (isClient ? 'rgba(3, 175, 0, 0.3)' : 'rgba(6, 182, 212, 0.3)')
                 : 'rgba(3, 175, 0, 0)';
+
             return (
               <div
                 key={template.id}
                 ref={isClient ? card1Ref : isAdmin ? card2Ref : null}
                 onClick={() => onTemplateSelect && onTemplateSelect(template)}
-                onMouseEnter={() => {
-                  if (isWebSystem) setHoveredCard(template.id);
-                }}
-                onMouseLeave={() => {
-                  if (isWebSystem) setHoveredCard(null);
-                }}
-                className="group 
-                cursor-pointer relative"
+                onMouseEnter={() => isWebSystem ? setHoveredCard(template.id) : setHoveredCard(template.id)}
+                onMouseLeave={() => setHoveredCard(null)}
+                // Eventos de Toque (Mobile)
+                onTouchStart={() => setHoveredCard(template.id)}
+                className="group cursor-pointer relative"
                 style={{
                   transform: isActive ? 'translateZ(50px) scale(1.02)' : 'translateZ(0) scale(1)',
                   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                  transformStyle: 'preserve-3d'
+                  transformStyle: 'preserve-3d',
+                  zIndex: isActive ? 20 : 1 // Garante que o card ativo fique acima
                 }}
               >
-                <div className="absolute inset-0 rounded-xl blur-xl transition-all duration-500" style={{ 
-                  backgroundColor: cardBlurColor
-                }} />
+                <div className="absolute inset-0 rounded-xl blur-xl transition-all duration-500" style={{ backgroundColor: cardBlurColor }} />
                 
-                <div className="relative bg-[#1a1f2e] border border-gray-700/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col h-full hover:shadow-2xl" style={{ 
-                  borderColor: cardBorderColor, 
-                  boxShadow: cardShadowColor
-                }}>
+                <div className="relative bg-[#1a1f2e] border border-gray-700/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col h-full hover:shadow-2xl" 
+                     style={{ borderColor: cardBorderColor, boxShadow: cardShadowColor }}>
+                  
                   <div className="relative overflow-hidden aspect-video bg-[#0f1419]">
                     <img
                       src={template.image}
                       alt={template.name}
-                      className={`w-full h-full object-cover transition-opacity duration-300 ${
-                        videoId ?
-                        'group-hover:opacity-0' : 'opacity-100'
-                      }`}
+                      className={`w-full h-full object-cover transition-opacity duration-300 ${videoId && isCurrentHovered ? 'opacity-0' : 'opacity-100'}`}
                     />
                     
                     {videoId && (
@@ -682,25 +552,15 @@ const TemplateGrid = ({ onTemplateSelect }) => {
                     )}
 
                     {!videoId && template.demoUrl && (
-                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <iframe
-                          src={template.demoUrl}
-                          className="w-full h-full border-0"
-                          title={`Preview de ${template.name}`}
-                          loading="lazy"
-                          sandbox="allow-scripts allow-same-origin"
-                          style={{
-                            pointerEvents: 'none'
-                          }}
-                        />
-                        <div className="absolute inset-0 bg-black/5 pointer-events-none" 
-                        />
+                      <div className={`absolute inset-0 transition-opacity duration-300 ${isCurrentHovered ? 'opacity-100' : 'opacity-0'}`}>
+                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                            <span className="text-white font-medium">Visualizar Demo</span>
+                        </div>
                       </div>
                     )}
                     
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f2e] via-transparent to-transparent pointer-events-none" />
           
-                    
                     {template.featured && (
                       <div className="absolute top-3 right-3 z-10">
                         <div className="flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded-md shadow-lg">
@@ -712,14 +572,9 @@ const TemplateGrid = ({ onTemplateSelect }) => {
 
                     {isWebSystem && isActive && (
                       <div className="absolute top-3 left-3 z-10">
-                        <div className="px-3 py-1.5 rounded-lg font-bold text-xs text-white shadow-lg 
-                        animate-pulse" style={{ 
-                          backgroundColor: isClient ?
-                          '#03af00' : '#06b6d4',
-                          animationDuration: '2s'
-                        }}>
-                          {isClient ?
-                          '📱 CLIENTE' : '⚙️ ADMIN'}
+                        <div className="px-3 py-1.5 rounded-lg font-bold text-xs text-white shadow-lg animate-pulse" 
+                             style={{ backgroundColor: isClient ? '#03af00' : '#06b6d4' }}>
+                          {isClient ? '📱 CLIENTE' : '⚙️ ADMIN'}
                         </div>
                       </div>
                     )}
@@ -743,15 +598,10 @@ const TemplateGrid = ({ onTemplateSelect }) => {
                           {template.style}
                         </span>
                       </div>
-
-                      <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
-                       
-                       
-                      </div>
                     </div>
 
-                    <button className="w-full px-4 py-2.5 
-                    text-white rounded-lg font-medium transition-all flex items-center justify-center gap-2 group/btn shadow-lg mt-auto" style={{ backgroundColor: '#03af00', boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)' }}>
+                    <button className="w-full px-4 py-2.5 text-white rounded-lg font-medium transition-all flex items-center justify-center gap-2 group/btn shadow-lg mt-auto" 
+                            style={{ backgroundColor: '#03af00', boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)' }}>
                       Testar Sistema
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
