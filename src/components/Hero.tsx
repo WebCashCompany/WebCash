@@ -1,113 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Star, Users, Zap, Cpu, TrendingUp, Award, Code } from 'lucide-react';
-// Certifique-se de que o caminho esteja correto
 import TemplatePreview from './TemplatePreview';
 
-// =======================================================
-// TIPAGEM (Atualizada com credentials)
-// =======================================================
-export interface TemplateProps {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  style: string;
-  audience: string;
-  function: string;
-  image: string;
-  demoUrl: string;
-  techStack: string[];
-  responsiveLevel: number;
-  pages: string[];
-  features: string[];
-  featured: boolean;
-  // ADICIONADO: Campo opcional para credenciais
-  credentials?: {
-    login: string;
-    password: string;
-  };
-}
-
-// =======================================================
-// DADOS ATUALIZADOS (Com Login e Senha adicionados)
-// =======================================================
-const templatesData: TemplateProps[] = [
-    {
-      id: 'webgym-ai',
-      name: 'WebGym',
-      description: 'Seu Treinador de Fitness Digital Pessoal powered by AI e Google Gemini',
-      category: 'Saúde & Fitness',
-      style: 'Moderno',
-      audience: 'Pessoal',
-      function: 'Personal AI',
-      image: 'https://i.ibb.co/ccHpcVxz/carrossel-webgym.png',
-      demoUrl: 'https://webgymbeta.netlify.app/login',
-      techStack: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'Gemini AI'],
-      responsiveLevel: 5,
-      pages: ['Login', 'Dashboard', 'Treinos', 'Dieta', 'Perfil'],
-      features: ['IA Gemini Personalizada', 'Tracking de Progresso', 'Modo Escuro', 'Auth Seguro'],
-      featured: true,
-      // CREDENCIAIS ADICIONADAS
-      credentials: {
-        login: 'admin@webgym.com',
-        password: '123'
-      }
-    },
-    {
-      id: 'david-barber',
-      name: 'David Barber (WebSystem)',
-      description: 'Sistema administrativo completo para gestão de barbearias',
-      category: 'Gestão SaaS',
-      style: 'Profissional',
-      audience: 'Barbearias',
-      function: 'Administrativo',
-      image: 'https://i.ibb.co/sJDzxJ6x/carrossel-david-barber.png',
-      demoUrl: 'https://davidbarbersystem.netlify.app/login',
-      techStack: ['React', 'Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
-      responsiveLevel: 5,
-      pages: ['Dashboard', 'Agenda', 'Gestão Financeira', 'Serviços'],
-      features: ['Agendamento Real-time', 'Painel Administrativo', 'Gestão de Clientes', 'Dashboard Financeiro'],
-      featured: true,
-      // CREDENCIAIS ADICIONADAS
-      credentials: {
-        login: 'barber@david.com',
-        password: '123'
-      }
-    },
-    {
-      id: 'promoforia',
-      name: 'Promoforia',
-      description: 'Divulgação das melhores ofertas de grandes empresas, responsivo e seguro',
-      category: 'Marketing',
-      style: 'Elegante',
-      audience: 'Consumidores',
-      function: 'Ofertas',
-      image: 'https://i.ibb.co/qFRsF4qT/carrossel-promoforia.png',
-      demoUrl: 'https://promoforia.netlify.app/',
-      techStack: ['React', 'TypeScript', 'Node.js', 'Python', 'MongoDB'],
-      responsiveLevel: 5,
-      pages: ['Home', 'Ofertas', 'Categorias', 'Detalhes'],
-      features: ['Busca Inteligente', 'Segurança Avançada', 'Integração Multi-lojas', 'Alta Performance'],
-      featured: true,
-      // CREDENCIAIS ADICIONADAS (Se não houver login, pode remover ou deixar vazio)
-      credentials: {
-        login: 'user@teste.com',
-        password: '123'
-      }
-    }
-];
+// IMPORTA OS DADOS CENTRALIZADOS (Certifique-se que o caminho está correto)
+import { templates, Template } from '../data/templates';
 
 const Hero: React.FC = () => {
-  // Filtra apenas templates marcados como featured: true
-  const featuredTemplates = useMemo(() => templatesData.filter(t => t.featured), []);
+  // Filtra APENAS templates marcados como featured: true do arquivo de dados
+  const featuredTemplates = useMemo(() => templates.filter(t => t.featured), []);
   
   const [currentTemplate, setCurrentTemplate] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   
   // Controle do Modal
-  const [selectedTemplate, setSelectedTemplate] = useState<TemplateProps | null>(null);
+  const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
    
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -115,7 +23,6 @@ const Hero: React.FC = () => {
   const rotateY = useTransform(mouseX, [-300, 300], [-5, 5]);
 
   useEffect(() => {
-    // Pausa o carrossel se o mouse estiver em cima OU se o modal estiver aberto
     if (!isHovering && !selectedTemplate && featuredTemplates.length > 0) {
       const timer = setInterval(() => {
         setDirection(1);
@@ -536,7 +443,6 @@ const Hero: React.FC = () => {
                 className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl shadow-yellow-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
                 style={{ zIndex: 50 }}
               >
-                {/* SUBSTITUÍDO: Sparkles por Cpu para remeter a sistemas */}
                 <Cpu className="w-6 h-6 text-white" />
               </motion.div>
 
@@ -577,7 +483,7 @@ const Hero: React.FC = () => {
       <TemplatePreview
         template={selectedTemplate}
         onClose={() => setSelectedTemplate(null)}
-        onSelectTemplate={(template: TemplateProps) => {
+        onSelectTemplate={(template: Template) => {
           console.log("Template selecionado para compra/solicitação:", template.name);
           setSelectedTemplate(null);
         }}
