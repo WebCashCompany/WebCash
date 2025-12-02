@@ -74,9 +74,9 @@ const Contact: React.FC = () => {
 
   const plans = [
     { value: '', label: 'Selecione um plano' },
-    { value: 'starter', label: 'Gerenciamentos - R$ 97/mês' },
-    { value: 'professional', label: 'E-commerce - R$ 197/mês' },
-    { value: 'enterprise', label: 'Automações e IA - R$ 497/mês' }
+    { value: 'starter', label: 'Gerenciamentos' },
+    { value: 'professional', label: 'E-commerce' },
+    { value: 'enterprise', label: 'Automações e IA' }
   ];
 
   const benefits = [

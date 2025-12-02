@@ -17,8 +17,7 @@ const Footer: React.FC = () => {
     {
       title: 'Empresa',
       links: [
-        { name: 'Sobre Nós', href: '#sobre' },
-        { name: 'Blog', href: '#blog' },
+        { name: 'Sobre Nós', href: '#sobre' }
       ]
     },
     {

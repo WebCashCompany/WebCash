@@ -6,6 +6,15 @@ const Pricing: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'purchase'>('monthly');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
+  // Função para lidar com a rolagem suave
+  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault(); // Impede o salto instantâneo padrão do link
+    const contactSection = document.getElementById('contato');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const plans = [
     {
       name: 'Gerenciamentos',
@@ -280,6 +289,7 @@ const Pricing: React.FC = () => {
 
                   <motion.a
                     href="#contato"
+                    onClick={handleScrollToContact}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className={`w-full flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-200 mt-auto ${
