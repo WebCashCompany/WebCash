@@ -149,7 +149,7 @@ const Features = () => {
 
     // Dados originais restaurados
     const features = [
-        { icon: Zap, title: 'Templates Profissionais', description: 'Mais de 100 templates cuidadosamente projetados por designers especialistas', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: '100+ templates' },
+        { icon: Zap, title: 'Rápida Implementação', description: 'Utilize seu sistema personalizado em até 1 dia ! ', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: 'Agilidade' },
         { icon: Palette, title: 'Personalização Total', description: 'Cores, fontes, layouts e conteúdo totalmente personalizáveis', color: 'from-blue-400 to-blue-600', bgGradient: 'from-blue-500/10 to-blue-600/5', stats: 'Ilimitado' },
         { icon: Smartphone, title: '100% Responsivo', description: 'Todos os templates funcionam perfeitamente em qualquer dispositivo', color: 'from-purple-400 to-purple-600', bgGradient: 'from-purple-500/10 to-purple-600/5', stats: 'Mobile-first' },
         { icon: Search, title: 'SEO Otimizado', description: 'Estrutura otimizada para mecanismos de busca desde o primeiro dia', color: 'from-amber-400 to-yellow-500', bgGradient: 'from-amber-500/10 to-yellow-500/5', stats: 'Top rankings' },
