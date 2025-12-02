@@ -82,7 +82,7 @@ const Contact: React.FC = () => {
     {
       icon: Phone,
       title: 'Telefone',
-      value: '+55 (11) 9999-9999',
+      value: '+55 (11) 95843-1653  |  +55 (11) 92202-5491',
       description: 'Seg-Sex: 9h às 18h'
     },
     {
