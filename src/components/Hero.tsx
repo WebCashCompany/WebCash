@@ -2,25 +2,20 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Star, Users, Zap, Cpu, TrendingUp, Award, Code } from 'lucide-react';
 import TemplatePreview from './TemplatePreview';
-
-// IMPORTA OS DADOS CENTRALIZADOS (Certifique-se que o caminho está correto)
 import { templates, Template } from '../data/templates';
 
 const Hero: React.FC = () => {
-  // Filtra APENAS templates marcados como featured: true do arquivo de dados
   const featuredTemplates = useMemo(() => templates.filter(t => t.featured), []);
   
   const [currentTemplate, setCurrentTemplate] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
-  
-  // Controle do Modal
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
    
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const rotateX = useTransform(mouseY, [-300, 300], [5, -5]);
-  const rotateY = useTransform(mouseX, [-300, 300], [-5, 5]);
+  const rotateX = useTransform(mouseY, [-300, 300], [3, -3]); // Reduzido de 5 para 3
+  const rotateY = useTransform(mouseX, [-300, 300], [-3, 3]);
 
   useEffect(() => {
     if (!isHovering && !selectedTemplate && featuredTemplates.length > 0) {
@@ -60,33 +55,21 @@ const Hero: React.FC = () => {
 
   const variants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 800 : -800,
+      x: direction > 0 ? 600 : -600,
       opacity: 0,
-      scale: 0.85,
-      rotateY: direction > 0 ? 20 : -20,
-      filter: 'blur(6px)'
+      scale: 0.9
     }),
     center: {
       x: 0,
       opacity: 1,
       scale: 1,
-      rotateY: 0,
-      filter: 'blur(0px)',
-      transition: {
-        duration: 0.9,
-        ease: [0.25, 0.46, 0.45, 0.94]
-      }
+      transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
     },
     exit: (direction: number) => ({
-      x: direction > 0 ? -800 : 800,
+      x: direction > 0 ? -600 : 600,
       opacity: 0,
-      scale: 0.85,
-      rotateY: direction > 0 ? -20 : 20,
-      filter: 'blur(6px)',
-      transition: {
-        duration: 0.9,
-        ease: [0.25, 0.46, 0.45, 0.94]
-      }
+      scale: 0.9,
+      transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
     })
   };
 
@@ -102,36 +85,29 @@ const Hero: React.FC = () => {
 
   return (
     <section id="inicio" className="relative min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Background Effects - OTIMIZADO */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
           animate={{ 
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3]
+            scale: [1, 1.1, 1],
+            opacity: [0.3, 0.4, 0.3]
           }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl"
+          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute top-1/4 left-1/4 w-80 h-80 sm:w-96 sm:h-96 rounded-full blur-3xl"
           style={{ background: 'linear-gradient(to right, #03af0033, #02d90033)' }}
         />
         <motion.div 
           animate={{ 
-            scale: [1.2, 1, 1.2],
-            opacity: [0.2, 0.4, 0.2]
+            scale: [1.1, 1, 1.1],
+            opacity: [0.2, 0.3, 0.2]
           }}
-          transition={{ duration: 10, repeat: Infinity, delay: 1 }}
-          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-to-r from-purple-200 to-pink-200 dark:from-purple-900 dark:to-pink-900 rounded-full blur-3xl"
+          transition={{ duration: 12, repeat: Infinity, delay: 1 }}
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 sm:w-[500px] sm:h-[500px] bg-gradient-to-r from-purple-200 to-pink-200 dark:from-purple-900 dark:to-pink-900 rounded-full blur-3xl"
         />
-        <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-200/20 to-transparent rounded-full blur-2xl" />
-        </motion.div>
       </div>
 
-      {/* Floating particles */}
-      {[...Array(20)].map((_, i) => (
+      {/* Floating Particles - REDUZIDO DE 20 PARA 5 */}
+      {[...Array(5)].map((_, i) => (
         <motion.div
           key={i}
           className="absolute w-2 h-2 rounded-full"
@@ -154,21 +130,21 @@ const Hero: React.FC = () => {
       ))}
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[80vh]">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-8 z-10"
+            className="space-y-6 lg:space-y-8 z-10"
           >
-            <div className="space-y-6">
+            <div className="space-y-4 lg:space-y-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
                 whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg border"
+                className="inline-flex items-center px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold shadow-lg border"
                 style={{
                   background: 'linear-gradient(to right, #03af0020, #02d90020)',
                   color: '#03af00',
@@ -177,14 +153,14 @@ const Hero: React.FC = () => {
                 }}
               >
                 <Code size={16} className="mr-2" />
-                 Personalizado para você!
+                Personalizado para você!
               </motion.div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.1]"
+                className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1]"
               >
                 Sistemas que geram
                 <motion.span
@@ -201,7 +177,7 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed"
+                className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed"
               >
                 Da ideia ao lançamento com a agilidade que seu negócio merece.
                 <span className="font-semibold" style={{ color: '#03af00' }}> Tecnologia de ponta</span>, design profissional e a segurança de quem entrega excelência.
@@ -212,15 +188,15 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 lg:gap-4"
             >
               <motion.a
-                href="https://wa.me/5511999999999"
+                href="https://wa.me/5511958431653"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 text-white rounded-2xl font-bold text-lg overflow-hidden shadow-2xl transition-all duration-300 inline-flex items-center justify-center cursor-pointer"
+                className="group relative px-6 lg:px-8 py-3 lg:py-4 text-white rounded-2xl font-bold text-base lg:text-lg overflow-hidden shadow-2xl transition-all duration-300 inline-flex items-center justify-center cursor-pointer"
                 style={{
                   backgroundImage: 'linear-gradient(to right, #03af00, #02d900, #028f00)',
                   boxShadow: '0 25px 50px -12px rgba(3, 175, 0, 0.3)'
@@ -243,7 +219,7 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleOpenPreview}
-                className="group relative px-8 py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl overflow-hidden"
+                className="group relative px-6 lg:px-8 py-3 lg:py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-2xl font-bold text-base lg:text-lg transition-all duration-300 shadow-xl hover:shadow-2xl overflow-hidden"
                 style={{ borderColor: '#03af00' }}
               >
                 <motion.div
@@ -265,7 +241,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200 dark:border-gray-700"
+              className="grid grid-cols-3 gap-4 lg:gap-6 pt-6 lg:pt-8 border-t border-gray-200 dark:border-gray-700"
             >
               {stats.map((stat, index) => (
                 <motion.div
@@ -274,25 +250,25 @@ const Hero: React.FC = () => {
                   className="text-center group cursor-pointer"
                 >
                   <motion.div 
-                    className="flex justify-center mb-3"
+                    className="flex justify-center mb-2 lg:mb-3"
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
                   >
                     <div 
-                      className="p-3 rounded-2xl group-hover:shadow-lg transition-all duration-300"
+                      className="p-2 lg:p-3 rounded-2xl group-hover:shadow-lg transition-all duration-300"
                       style={{
                         background: index === 0 
                           ? 'linear-gradient(to bottom right, #03af0020, #02d90020)'
                           : 'linear-gradient(to bottom right, rgb(254 249 195), rgb(254 240 138))'
                       }}
                     >
-                      <stat.icon className={`w-6 h-6 ${stat.color}`} />
+                      <stat.icon className={`w-5 h-5 lg:w-6 lg:h-6 ${stat.color}`} />
                     </div>
                   </motion.div>
-                  <div className="text-3xl font-black text-gray-900 dark:text-white mb-1">
+                  <div className="text-2xl lg:text-3xl font-black text-gray-900 dark:text-white mb-1">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                  <div className="text-xs lg:text-sm font-medium text-gray-600 dark:text-gray-400">
                     {stat.label}
                   </div>
                 </motion.div>
@@ -309,7 +285,7 @@ const Hero: React.FC = () => {
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
           >
-            <div className="relative w-full h-96 lg:h-[550px]">
+            <div className="relative w-full h-80 sm:h-96 lg:h-[550px]">
               <motion.div
                 style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
                 onMouseMove={handleMouseMove}
@@ -323,7 +299,7 @@ const Hero: React.FC = () => {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="absolute inset-0 bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden"
+                    className="absolute inset-0 bg-white dark:bg-gray-800 rounded-2xl lg:rounded-3xl shadow-2xl overflow-hidden"
                     style={{
                       transformStyle: 'preserve-3d',
                       backfaceVisibility: 'hidden',
@@ -333,16 +309,8 @@ const Hero: React.FC = () => {
                     <motion.div
                       className="relative w-full h-full overflow-hidden"
                       initial={{ scale: 1 }}
-                      animate={{ 
-                        scale: 1.05,
-                        x: [0, -5, 5, -3, 3, 0],
-                        y: [0, -3, 3, -5, 5, 0]
-                      }}
-                      transition={{ 
-                        scale: { duration: 20, repeat: Infinity, repeatType: 'reverse' },
-                        x: { duration: 15, repeat: Infinity, ease: 'easeInOut' },
-                        y: { duration: 18, repeat: Infinity, ease: 'easeInOut' }
-                      }}
+                      animate={{ scale: 1.03 }}
+                      transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse' }}
                     >
                       <img
                         src={currentItem.image}
@@ -361,7 +329,7 @@ const Hero: React.FC = () => {
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.3 }}
-                      className="absolute bottom-0 left-0 right-0 p-8 text-white"
+                      className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 lg:p-8 text-white"
                     >
                         <div className="p-3 -m-3 rounded-lg backdrop-blur-sm bg-black/30 transition-all duration-300"> 
                           <motion.div
@@ -369,30 +337,30 @@ const Hero: React.FC = () => {
                             animate={{ x: 0, opacity: 1 }}
                             transition={{ delay: 0.4 }}
                           >
-                            <h3 className="text-2xl font-black mb-2 flex items-center">
+                            <h3 className="text-xl sm:text-2xl font-black mb-2 flex items-center">
                               {currentItem.name}
-                              <Award className="ml-2 w-5 h-5 text-yellow-400" />
+                              <Award className="ml-2 w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" />
                             </h3>
-                            <p className="text-base opacity-90 mb-4 font-medium">
+                            <p className="text-sm sm:text-base opacity-90 mb-3 sm:mb-4 font-medium">
                               {currentItem.description}
                             </p>
                             <div className="flex items-center gap-2 flex-wrap">
                               <motion.span 
                                 whileHover={{ scale: 1.1 }}
-                                className="px-4 py-1.5 text-xs font-bold rounded-full shadow-lg"
+                                className="px-3 sm:px-4 py-1 sm:py-1.5 text-xs font-bold rounded-full shadow-lg"
                                 style={{ backgroundImage: 'linear-gradient(to right, #03af00, #02d900)' }}
                               >
                                 {currentItem.category}
                               </motion.span>
                               <motion.span 
                                 whileHover={{ scale: 1.1 }}
-                                className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30"
+                                className="px-3 sm:px-4 py-1 sm:py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30"
                               >
                                 {currentItem.style}
                               </motion.span>
                               <motion.span 
                                 whileHover={{ scale: 1.1 }}
-                                className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30 flex items-center"
+                                className="px-3 sm:px-4 py-1 sm:py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30 flex items-center"
                               >
                                 <TrendingUp className="w-3 h-3 mr-1" />
                                 Inovador
@@ -405,59 +373,50 @@ const Hero: React.FC = () => {
                 </AnimatePresence>
               </motion.div>
 
-              {/* Floating Elements */}
+              {/* Floating Elements - OTIMIZADOS */}
               <motion.div
-                animate={{ 
-                  y: [0, -20, 0],
-                  rotate: [0, 10, 0]
-                }}
+                animate={{ y: [0, -15, 0], rotate: [0, 8, 0] }}
                 transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -top-6 -right-6 w-20 h-20 rounded-2xl shadow-2xl flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
+                className="absolute -top-4 -right-4 lg:-top-6 lg:-right-6 w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-2xl shadow-2xl flex items-center justify-center backdrop-blur-sm border-2 sm:border-4 border-white dark:border-gray-800 pointer-events-none"
                 style={{ 
                   backgroundImage: 'linear-gradient(to bottom right, #03af00, #02d900)',
                   boxShadow: '0 25px 50px -12px rgba(3, 175, 0, 0.4)',
                   zIndex: 50
                 }}
               >
-                <Zap className="w-10 h-10 text-white" />
+                <Zap className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" />
               </motion.div>
 
               <motion.div
-                animate={{ 
-                  y: [0, 15, 0],
-                  rotate: [0, -10, 0]
-                }}
+                animate={{ y: [0, 12, 0], rotate: [0, -8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-                className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl shadow-2xl shadow-purple-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
+                className="absolute -bottom-4 -left-4 lg:-bottom-6 lg:-left-6 w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl shadow-2xl shadow-purple-500/40 flex items-center justify-center backdrop-blur-sm border-2 sm:border-4 border-white dark:border-gray-800 pointer-events-none"
                 style={{ zIndex: 50 }}
               >
-                <Star className="w-8 h-8 text-white" />
+                <Star className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-white" />
               </motion.div>
 
               <motion.div
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                  rotate: 360
-                }}
+                animate={{ scale: [1, 1.15, 1], rotate: 360 }}
                 transition={{ duration: 6, repeat: Infinity, delay: 2 }}
-                className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl shadow-yellow-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
+                className="absolute top-1/2 -right-6 lg:-right-8 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl shadow-yellow-500/40 flex items-center justify-center backdrop-blur-sm border-2 sm:border-4 border-white dark:border-gray-800 pointer-events-none"
                 style={{ zIndex: 50 }}
               >
-                <Cpu className="w-6 h-6 text-white" />
+                <Cpu className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" />
               </motion.div>
 
               {/* Template Indicators */}
-              <div className="flex justify-center gap-3 mt-8">
+              <div className="flex justify-center gap-2 lg:gap-3 mt-6 lg:mt-8">
                 {featuredTemplates.map((template, index) => (
                   <motion.button
                     key={index}
                     onClick={() => handleTemplateChange(index)}
                     whileHover={{ scale: 1.2 }}
                     whileTap={{ scale: 0.9 }}
-                    className={`relative h-3 rounded-full transition-all duration-500 overflow-hidden ${
+                    className={`relative h-2 lg:h-3 rounded-full transition-all duration-500 overflow-hidden ${
                       index === currentTemplate
-                        ? 'w-12'
-                        : 'w-3 bg-gray-300 dark:bg-gray-600'
+                        ? 'w-8 lg:w-12'
+                        : 'w-2 lg:w-3 bg-gray-300 dark:bg-gray-600'
                     }`}
                     style={index === currentTemplate ? {
                       backgroundImage: 'linear-gradient(to right, #03af00, #02d900)'

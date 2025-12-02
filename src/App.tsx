@@ -11,74 +11,52 @@ import Footer from './components/Footer';
 import { Template } from './types/template';
 import { templates } from './data/templates';
 
-// --- CONFIGURAÇÃO DE ANIMAÇÕES ULTRA-LEVES (GPU) ---
-const variants = {
-  // 1. GRID (Otimizado): Em vez de 3D pesado, usamos Scale + Fade.
-  // É visualmente "rico" mas computacionalmente barato.
-  "grid-entry": {
-    hidden: { opacity: 0, scale: 0.95, y: 30 },
-    visible: { 
-      opacity: 1, 
-      scale: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.6, 
-        ease: [0.25, 0.1, 0.25, 1.0] // Curva Cubic-Bezier (sensação premium sem peso)
-      }
-    }
-  },
-  // 2. SLIDE LATERAL: Suave para Features
-  "slide-in": {
-    hidden: { opacity: 0, x: -30 }, // Movimento menor para evitar repintura de pixels
-    visible: { 
-      opacity: 1, 
-      x: 0,
-      transition: { duration: 0.7, ease: "easeOut" }
-    }
-  },
-  // 3. POP UP: Para preços (chama atenção)
-  "pop-up": {
-    hidden: { opacity: 0, scale: 0.9, y: 20 },
-    visible: { 
-      opacity: 1, 
-      scale: 1, 
-      y: 0,
-      transition: { type: "spring", stiffness: 200, damping: 20 } // Spring leve apenas aqui
-    }
-  },
-  // 4. FADE SIMPLES: Para contato (leveza total)
-  "fade-simple": {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.8 }
-    }
+// ============================================
+// ANIMAÇÕES ULTRA-LEVES (GPU-ACCELERATED)
+// ============================================
+// Apenas Opacity + Transform (translateY/scale)
+// Evita repaint pesado, usa camadas de composição do browser
+const fadeIn = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" }
   }
 };
 
-type AnimationType = keyof typeof variants;
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { 
+    opacity: 1, 
+    scale: 1,
+    transition: { duration: 0.4, ease: "easeOut" }
+  }
+};
 
-// Wrapper Otimizado para Performance
+// Wrapper Otimizado para Scroll Reveal
 const ScrollReveal = ({ 
   children, 
-  animation = "fade-simple", 
+  animation = "fade",
   delay = 0 
 }: { 
   children: React.ReactNode; 
-  animation?: AnimationType;
+  animation?: "fade" | "scale";
   delay?: number;
 }) => {
+  const variants = animation === "fade" ? fadeIn : scaleIn;
+
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px", amount: 0.1 }} // Margem segura para disparar
-      variants={variants[animation]}
-      transition={{ delay: delay }}
-      className="w-full"
-      // O segredo da performance: will-change e translateZ forçam o uso da Placa de Vídeo
-      style={{ willChange: 'opacity, transform', transform: 'translateZ(0)' }} 
+      viewport={{ once: true, amount: 0.1, margin: "-50px" }}
+      variants={variants}
+      transition={{ delay }}
+      style={{ 
+        willChange: 'opacity, transform',
+        transform: 'translateZ(0)' // Force GPU
+      }}
     >
       {children}
     </motion.div>
@@ -89,6 +67,7 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
 
+  // Detecta template via URL (compartilhamento)
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const templateId = urlParams.get('template');
@@ -117,51 +96,48 @@ function App() {
         isMenuOpen={isMenuOpen}
       />
       
-      <main className="flex flex-col gap-12 md:gap-20 overflow-hidden">
-        
-        {/* HERO: Entrada imediata */}
+      <main className="flex flex-col">
+        {/* HERO - Entrada suave */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <Hero />
         </motion.div>
 
-        {/* --- GRID DE TEMPLATES (AQUI ESTAVA O LAG) --- */}
-        {/* Mudamos para 'grid-entry' que é Scale+Fade (MUITO mais leve que 3D Rotate) */}
-        <ScrollReveal animation="grid-entry">
+        {/* TEMPLATE GRID - Scale suave */}
+        <ScrollReveal animation="scale">
           <TemplateGrid onTemplateSelect={handleTemplateSelect} />
         </ScrollReveal>
 
-        {/* FEATURES: Slide lateral elegante */}
-        <ScrollReveal animation="slide-in" delay={0.1}>
+        {/* FEATURES - Fade simples */}
+        <ScrollReveal animation="fade" delay={0.1}>
           <Features />
         </ScrollReveal>
 
-        {/* PRICING: Pop Up para destaque */}
-        <ScrollReveal animation="pop-up">
+        {/* PRICING - Scale com destaque */}
+        <ScrollReveal animation="scale" delay={0.05}>
           <Pricing />
         </ScrollReveal>
 
-        {/* CONTACT: Fade simples e profissional */}
-        <ScrollReveal animation="fade-simple">
+        {/* CONTACT - Fade profissional */}
+        <ScrollReveal animation="fade">
           <Contact />
         </ScrollReveal>
-
       </main>
 
       <Footer />
 
-      {/* WhatsApp Button Otimizado */}
+      {/* WhatsApp Button - Otimizado */}
       <motion.a
-        href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20templates%20de%20sites."
+        href="https://wa.me/5511958431653?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20sistemas."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg transition-colors duration-300"
-        initial={{ scale: 0, rotate: 90 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 120, damping: 12, delay: 1 }}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 1, type: "spring", stiffness: 200, damping: 15 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
@@ -170,6 +146,7 @@ function App() {
         </svg>
       </motion.a>
 
+      {/* Template Preview Modal */}
       <TemplatePreview
         template={selectedTemplate}
         onClose={handleTemplatePreviewClose}
@@ -179,6 +156,7 @@ function App() {
         }}
       />
 
+      {/* Menu Mobile Overlay */}
       {isMenuOpen && (
         <motion.div
           initial={{ opacity: 0 }}

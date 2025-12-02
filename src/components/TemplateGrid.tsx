@@ -1,10 +1,8 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Filter, Search, Star, ArrowRight, X, TrendingUp, Cpu, User, Lock } from 'lucide-react';
+import { Filter, Search, Star, ArrowRight, X, TrendingUp } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 
-// IMPORTA OS DADOS E CONSTANTES CENTRALIZADOS
-import { templates, categories, styles, audiences, functions, Template } from '../data/templates';
-
-const extractVideoId = (urlOrId: string | undefined | null) => {
+const extractVideoId = (urlOrId) => {
   if (!urlOrId) return null;
   const urlRegex = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/;
   const match = urlOrId.match(urlRegex);
@@ -17,7 +15,142 @@ const extractVideoId = (urlOrId: string | undefined | null) => {
   return null;
 };
 
-const MovingStar = ({ delay, speed, layer, index }: any) => {
+const categories = ['E-commerce', 'Portfólio', 'Corporativo', 'Blog', 'Landing Page', 'Dashboard'];
+const styles = ['Minimalista', 'Moderno', 'Criativo', 'Elegante', 'Ousado', 'Clássico'];
+const audiences = ['Startups', 'Empresas', 'Freelancers', 'Agências', 'Pequenos Negócios'];
+const functions = ['Vendas', 'Portfólio', 'Institucional', 'Marketing', 'Educacional'];
+
+// AQUI VOCÊ PODE ALTERAR OS LOGINS E SENHAS DE CADA SISTEMA
+const templates = [
+  {
+    id: 'ecommerce-minimal',
+    name: 'David Barber (Landing Page)',
+    description: 'Website para o cliente agendar um horário com o profissional.',
+    category: 'Landing Page',
+    style: 'Portfólio',
+    audience: 'Pequenos Negócios',
+    function: 'eCommerce',
+    image: 'https://i.ibb.co/wF8jPHmZ/carrossel-landing-page.png',
+    demoUrl: 'https://davidbarber.netlify.app',
+    techStack: ['React', 'Tailwind CSS', 'Stripe'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Produtos', 'Carrinho', 'Checkout', 'Conta'],
+    features: ['Real-time', 'Agendamento facilitado', 'Portfólio', 'SEO otimizado'],
+    featured: true,
+    youtubeVideo: 'https://youtu.be/X_dg80QovFA',
+    credentials: { // Credenciais adicionadas
+      login: 'admin@davidbarber.com',
+      password: 'password123'
+    }
+  },
+  {
+    id: 'portfolio-creative',
+    name: 'David Barber (WebSystem)',
+    description: 'Dashboard para administrar agendamentos, financeiro e etc',
+    category: 'Dashboard',
+    style: 'Financeiro',
+    audience: 'Freelancers',
+    function: 'Portfólio',
+    image: 'https://i.ibb.co/wF0Txw3R/carrossel.png',
+    demoUrl: 'https://davidbarbersystem.netlify.app/',
+    techStack: ['React', 'Framer Motion', 'CSS Grid'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Portfólio', 'Sobre', 'Contato'],
+    features: ['Gestão financeira', 'Controle de agendamentos', 'Interações com cliente', 'Sistemas de recompensa'],
+    featured: true,
+    youtubeVideo: 'https://youtu.be/I5HKCaMNmT8',
+    credentials: {
+      login: 'teste@websystem.com',
+      password: '12345678'
+    }
+  },
+  {
+    id: 'restaurant-modern',
+    name: 'Promoforia',
+    description: 'Automação para vendas afiliadas e dropshipping',
+    category: 'E-commerce',
+    style: 'Automação',
+    audience: 'Pequenos Negócios',
+    function: 'Agendamento',
+    image: 'https://i.ibb.co/G4mKJzDR/carrossel-1.png',
+    demoUrl: 'https://promoforia.netlify.app',
+    techStack: ['React', 'Calendar API', 'Maps'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Menu', 'Reservas', 'Sobre', 'Contato'],
+    features: ['Automação', 'Lucro por comissão', 'Lucro por venda', 'API Whatsapp'],
+    featured: true,
+    youtubeVideo: 'https://youtu.be/ZXOcyJeiE9E',
+    credentials: {
+      login: 'teste@promoforia.com',
+      password: 'promo#user'
+    }
+  },
+  {
+    id: 'agency-corporate',
+    name: 'WebGym',
+    description: 'Personal trainer online',
+    category: 'I.A',
+    style: 'Gerador',
+    audience: 'Agências',
+    function: 'Portfólio',
+    image: 'https://i.ibb.co/qF4YrmvZ/carrossel-2.png',
+    demoUrl: 'https://webgymbeta.netlify.app/login',
+    techStack: ['React', 'TypeScript', 'Analytics'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Serviços', 'Cases', 'Equipe', 'Contato'],
+    features: ['Integração I.A', 'Gerador de treinos', 'Gerador de dietas', 'Conexão com amigos'],
+    featured: false,
+    youtubeVideo: 'https://youtu.be/vrvd4c6wmXo',
+    credentials: {
+      login: 'teste@webgym.com',
+      password: '12345678'
+    }
+  },
+  {
+    id: 'blog-personal',
+    name: 'WebNote',
+    description: 'Comunicação entre setores',
+    category: 'Núvem',
+    style: 'Corporativo',
+    audience: 'Freelancers',
+    function: 'Blog',
+    image: 'https://i.ibb.co/H9yc64r/carrossel-4.png',
+    demoUrl: 'https://webnotesp.vercel.app',
+    techStack: ['React', 'Markdown', 'Comments API'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Posts', 'Categorias', 'Sobre', 'Contato'],
+    features: ['Conexão entre funcionários', 'Lembrete de tarefas', 'Agilidade nos relatórios', 'Escalável'],
+    featured: false,
+    youtubeVideo: 'https://youtu.be/XQDl3hjicGA',
+    credentials: {
+      login: 'writer@webnote.com',
+      password: 'write_safe'
+    }
+  },
+  {
+    id: 'services-consultancy',
+    name: "D'pazz Imports",
+    description: 'E-comerce completo',
+    category: 'E-commerce',
+    style: 'Vendas',
+    audience: 'Freelancers',
+    function: 'Agendamento',
+    image: 'https://i.ibb.co/C35fr2qw/carrossel-3.png',
+    demoUrl: 'https://preview.themeforest.net/item/consoel-business-consulting-html-template/full_screen_preview/49147260',
+    techStack: ['React', 'Calendar', 'Payment'],
+    responsiveLevel: 5,
+    pages: ['Home', 'Serviços', 'Agenda', 'Sobre', 'Contato'],
+    features: ['Compra online', 'Pagamento integrado', 'Controle de estoque', 'API Correios e WhatsApp'],
+    featured: false,
+    youtubeVideo: "https://youtu.be/r3u2SRcnpmU",
+    credentials: {
+      login: 'admin@dpazz.com',
+      password: 'import@123'
+    }
+  }
+];
+
+const MovingStar = ({ delay, speed, layer, index }) => {
   const [position, setPosition] = useState(() => ({
     x: (index * 13.37) % 100,
     y: (index * 17.89) % 100
@@ -51,9 +184,9 @@ const MovingStar = ({ delay, speed, layer, index }: any) => {
   );
 };
 
-const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }: any) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }) => {
+  const canvasRef = useRef(null);
+  const animationRef = useRef();
 
   const PRIMARY_COLOR = color === 'blue' ? '#06b6d4' : '#03af00';
   const SHADOW_COLOR = color === 'blue' ? 'rgba(6, 182, 212, 0.8)' : 'rgba(4, 217, 0, 0.8)';
@@ -63,15 +196,14 @@ const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }: any) => {
     if (!isActive || !card1Ref.current || !card2Ref.current || !canvasRef.current) {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
-        animationRef.current = undefined;
+        animationRef.current = null;
       }
       return;
     }
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const containerRect = canvas.parentElement!.getBoundingClientRect();
+    const containerRect = canvas.parentElement.getBoundingClientRect();
     
     const getCardPositions = () => {
       const rect1 = card1Ref.current.getBoundingClientRect();
@@ -160,7 +292,7 @@ const ConnectionLines = ({ card1Ref, card2Ref, isActive, color }: any) => {
   );
 };
 
-const YouTubePreview = ({ videoId, isHovered }: { videoId: string | null, isHovered: boolean }) => {
+const YouTubePreview = ({ videoId, isHovered }) => {
   const [key, setKey] = useState(0);
 
   useEffect(() => {
@@ -191,24 +323,20 @@ const YouTubePreview = ({ videoId, isHovered }: { videoId: string | null, isHove
   );
 };
 
-interface TemplateGridProps {
-  onTemplateSelect?: (template: Template) => void;
-}
-
-const TemplateGrid: React.FC<TemplateGridProps> = ({ onTemplateSelect }) => {
+const TemplateGrid = ({ onTemplateSelect }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [sortPopular, setSortPopular] = useState(false);
   const [sortAlphabetical, setSortAlphabetical] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const [hoveredCard, setHoveredCard] = useState(null);
   const [filters, setFilters] = useState({
     category: 'Todos',
     style: 'Todos',
     audience: 'Todos',
     function: 'Todos'
   });
-  const card1Ref = useRef<HTMLDivElement>(null);
-  const card2Ref = useRef<HTMLDivElement>(null);
+  const card1Ref = useRef(null);
+  const card2Ref = useRef(null);
   const isClientCard = 'ecommerce-minimal';
   const isAdminCard = 'portfolio-creative';
 
@@ -241,7 +369,7 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ onTemplateSelect }) => {
     return result;
   }, [searchTerm, filters, sortPopular, sortAlphabetical]);
 
-  const handleFilterChange = (key: string, value: string) => {
+  const handleFilterChange = (key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));
   };
 
@@ -258,7 +386,7 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ onTemplateSelect }) => {
   };
 
   const hasActiveFilters = Object.values(filters).some(v => v !== 'Todos') || searchTerm !== '' || sortPopular || sortAlphabetical;
-  const isWebSystemCard = (id: string | null) => id === isClientCard || id === isAdminCard;
+  const isWebSystemCard = (id) => id === isClientCard || id === isAdminCard;
   const showConnection = isWebSystemCard(hoveredCard);
   const connectionColor = hoveredCard === isAdminCard ? 'blue' : 'green';
 
@@ -607,8 +735,6 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ onTemplateSelect }) => {
                         {template.description}
                       </p>
 
-                      {/* CREDENCIAIS REMOVIDAS DAQUI */}
-
                       <div className="flex flex-wrap gap-2 mb-4">
                         <span className="px-2.5 py-1 border text-xs rounded-md font-medium" style={{ backgroundColor: 'rgba(3, 175, 0, 0.1)', borderColor: 'rgba(3, 175, 0, 0.3)', color: '#04d900' }}>
                           {template.category}
@@ -617,11 +743,16 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ onTemplateSelect }) => {
                           {template.style}
                         </span>
                       </div>
+
+                      <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
+                       
+                       
+                      </div>
                     </div>
 
                     <button className="w-full px-4 py-2.5 
                     text-white rounded-lg font-medium transition-all flex items-center justify-center gap-2 group/btn shadow-lg mt-auto" style={{ backgroundColor: '#03af00', boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)' }}>
-                      Ver Template
+                      Testar Sistema
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
                   </div>
