@@ -1,7 +1,5 @@
-import React, { useState } from "react"; // Importamos 'useState' para controlar o estado do modal
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-// Importamos 'AnimatePresence' para animação de montagem/desmontagem
-// Adicionamos Youtube e Github para as novas redes sociais
 import {
   Mail,
   Phone,
@@ -24,37 +22,24 @@ const ModalContent: React.FC<ModalContentProps> = ({
   content,
   onClose,
 }) => {
-  // Configurações de animação para o backdrop
   const backdrop = {
     visible: { opacity: 1 },
     hidden: { opacity: 0 },
   };
 
-  // Configurações de animação para o modal em si (zoom e fade-in)
   const modal = {
-    hidden: {
-      y: "-100vh",
-      opacity: 0,
-      scale: 0.8,
-    },
+    hidden: { y: "-100vh", opacity: 0, scale: 0.8 },
     visible: {
       y: "0",
       opacity: 1,
       scale: 1,
-      transition: {
-        duration: 0.1,
-        type: "spring",
-        damping: 25,
-        stiffness: 500,
-      },
+      transition: { duration: 0.1, type: "spring", damping: 25, stiffness: 500 },
     },
     exit: {
       y: "100vh",
       opacity: 0,
       scale: 0.8,
-      transition: {
-        duration: 0.1,
-      },
+      transition: { duration: 0.1 },
     },
   };
 
@@ -65,19 +50,16 @@ const ModalContent: React.FC<ModalContentProps> = ({
       initial="hidden"
       animate="visible"
       exit="hidden"
-      onClick={onClose} // Fecha o modal ao clicar fora
+      onClick={onClose}
     >
       <motion.div
         className="w-full max-w-xl bg-gray-900 rounded-xl shadow-2xl overflow-hidden"
         variants={modal}
-        onClick={(e) => e.stopPropagation()} // Impede o fechamento ao clicar dentro
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabeçalho do Modal com gradiente VERDE */}
         <div
           className="p-4 flex justify-between items-center text-white font-bold text-xl"
-          style={{
-            background: "linear-gradient(90deg, #04d900 0%, #03af00 100%)",
-          }}
+          style={{ background: "linear-gradient(90deg, #04d900 0%, #03af00 100%)" }}
         >
           {title}
           <button
@@ -89,19 +71,15 @@ const ModalContent: React.FC<ModalContentProps> = ({
           </button>
         </div>
 
-        {/* Corpo do Conteúdo do Modal */}
         <div className="p-6 max-h-[80vh] overflow-y-auto text-gray-300 space-y-4">
           {content}
         </div>
 
-        {/* Rodapé de Ação do Modal */}
         <div className="p-4">
           <button
             onClick={onClose}
             className="w-full py-3 rounded-lg text-white font-bold transition-colors"
-            style={{
-              background: "linear-gradient(90deg, #04d900 0%, #03af00 100%)",
-            }}
+            style={{ background: "linear-gradient(90deg, #04d900 0%, #03af00 100%)" }}
           >
             Entendi e Concordo
           </button>
@@ -113,7 +91,6 @@ const ModalContent: React.FC<ModalContentProps> = ({
 // --- Fim Componente Modal Genérico ---
 
 const Footer: React.FC = () => {
-  // --- Estados para o Modal ---
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalData, setModalData] = useState({
     title: "",
@@ -128,13 +105,32 @@ const Footer: React.FC = () => {
   const closeModal = () => {
     setIsModalOpen(false);
   };
-  // -----------------------------
 
-  // --- FUNÇÃO AUXILIAR PARA CORRIGIR O BOLD (MARKDOWN EM JSX) ---
+  // --- Função para Scroll Suave no Footer (Corrigida) ---
+  const handleFooterScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      // Offset de 100px para igualar o Header
+      const headerOffset = 100;
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    } else {
+      console.warn(`Elemento com id "${targetId}" não encontrado.`);
+    }
+  };
+  // ----------------------------------------------------
+
   const formatTextWithBold = (text: string) => {
     if (!text) return null;
     const parts = text.split(/(\*\*.*?\*\*)/g).filter((p) => p.length > 0);
-
     return parts.map((part, index) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         const content = part.slice(2, -2);
@@ -143,42 +139,19 @@ const Footer: React.FC = () => {
       return part;
     });
   };
-  // -------------------------------------------------------------
 
-  // --- Conteúdo Padrão para os Modals ---
+  // --- Conteúdos dos Modals ---
   const SobreNosContent = (
     <div className="space-y-4">
       <h4 className="text-lg font-semibold text-[#04d900]">Nossa Missão</h4>
-      <p>
-        A WebCash nasceu com a missão de transformar a gestão de pequenos e
-        médios negócios através de sistemas intuitivos e acessíveis. Acreditamos
-        que a tecnologia deve ser um facilitador, não um obstáculo.
-      </p>
-
+      <p>A WebCash nasceu com a missão de transformar a gestão de pequenos e médios negócios através de sistemas intuitivos e acessíveis.</p>
       <h4 className="text-lg font-semibold text-[#04d900]">Nossa História</h4>
-      <p>
-        {formatTextWithBold(
-          "Fundada em **2025**, a WebCash rapidamente se estabeleceu como um **parceiro tecnológico confiável**, capacitando centenas de empresas a otimizarem seus processos, desde a gestão **financeira** até o **relacionamento com clientes (CRM)**."
-        )}
-      </p>
+      <p>{formatTextWithBold("Fundada em **2025**, a WebCash rapidamente se estabeleceu como um **parceiro tecnológico confiável**.")}</p>
       <h4 className="text-lg font-semibold text-[#04d900]">Valores</h4>
       <ul className="list-disc list-inside ml-4 space-y-2">
-        {/* APLICANDO A FUNÇÃO DE FORMATAÇÃO */}
-        <li>
-          {formatTextWithBold(
-            "**Inovação:** Buscamos sempre a melhor solução tecnológica."
-          )}
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Transparência:** Clareza em nossos termos e comunicação."
-          )}
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Foco no Cliente:** Sucesso do nosso cliente é a nossa prioridade."
-          )}
-        </li>
+        <li>{formatTextWithBold("**Inovação:** Buscamos sempre a melhor solução tecnológica.")}</li>
+        <li>{formatTextWithBold("**Transparência:** Clareza em nossos termos e comunicação.")}</li>
+        <li>{formatTextWithBold("**Foco no Cliente:** Sucesso do nosso cliente é a nossa prioridade.")}</li>
       </ul>
     </div>
   );
@@ -186,36 +159,13 @@ const Footer: React.FC = () => {
   const CentralDeAjudaContent = (
     <div className="space-y-4">
       <h4 className="text-lg font-semibold text-[#04d900]">Suporte Rápido</h4>
-      <p>
-        Nossa Central de Ajuda é o seu primeiro ponto de contato para resolver
-        dúvidas e problemas. Encontre guias, tutoriais e FAQs sobre todas as
-        funcionalidades do nosso sistema.
-      </p>
-
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        Opções de Contato
-      </h4>
+      <p>Nossa Central de Ajuda é o seu primeiro ponto de contato para resolver dúvidas e problemas.</p>
+      <h4 className="text-lg font-semibold text-[#04d900]">Opções de Contato</h4>
       <ul className="list-disc list-inside ml-4 space-y-2">
-        {/* APLICANDO A FUNÇÃO DE FORMATAÇÃO */}
-        <li>
-          {formatTextWithBold(
-            "**Chat Online:** Disponível 24/7 para questões urgentes."
-          )}
-        </li>
+        <li>{formatTextWithBold("**Chat Online:** Disponível 24/7 para questões urgentes.")}</li>
         <li>
           {formatTextWithBold("**E-mail:** ")}
-          <a
-            href="mailto:suporte@webcashcompany.com"
-            className="text-gray-200 underline hover:text-[#04d900]"
-          >
-            suporte@webcashcompany.com
-          </a>{" "}
-          para solicitações detalhadas.
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Base de Conhecimento:** Busque artigos e vídeos sobre funcionalidades específicas."
-          )}
+          <a href="mailto:suporte@webcashcompany.com" className="text-gray-200 underline hover:text-[#04d900]">suporte@webcashcompany.com</a>
         </li>
       </ul>
     </div>
@@ -223,105 +173,32 @@ const Footer: React.FC = () => {
 
   const TermosDeUsoContent = (
     <div className="space-y-4">
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        1. Aceitação dos Termos
-      </h4>
-      <p>
-        Ao acessar ou utilizar qualquer um dos sistemas da WebCash, você
-        concorda integralmente com estes Termos. Se não concordar, não utilize o
-        software.
-      </p>
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        2. Licença de Uso
-      </h4>
-      <p>
-        A WebCash concede a você uma licença limitada, não exclusiva e
-        intransferível para acessar e utilizar o Sistema, conforme o plano de
-        assinatura adquirido. A licença não implica em posse do código-fonte ou
-        propriedade intelectual.
-      </p>
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        3. Modificações e Interrupção
-      </h4>
-      <p>
-        Reservamo-nos o direito de modificar as funcionalidades do sistema ou
-        interromper o serviço (após aviso prévio) para manutenção ou
-        atualização. O usuário será notificado sobre mudanças que afetem o
-        serviço principal.
-      </p>
-      <h4 className="text-lg font-semibold text-[#04d900]">4. Rescisão</h4>
-      <p>
-        A WebCash pode rescindir sua licença de uso imediatamente em caso de
-        violação destes Termos, sem prejuízo de outras ações legais.
-      </p>
+      <h4 className="text-lg font-semibold text-[#04d900]">1. Aceitação dos Termos</h4>
+      <p>Ao acessar ou utilizar qualquer um dos sistemas da WebCash, você concorda integralmente com estes Termos.</p>
+      <h4 className="text-lg font-semibold text-[#04d900]">2. Licença de Uso</h4>
+      <p>A WebCash concede a você uma licença limitada, não exclusiva e intransferível.</p>
     </div>
   );
 
   const PoliticaDePrivacidadeContent = (
     <div className="space-y-4">
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        1. Coleta de Dados Pessoais
-      </h4>
-      <p>
-        Coletamos dados de identificação (nome, e-mail, telefone) e dados de uso
-        do sistema para operar, fornecer e aprimorar nossos serviços.
-      </p>
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        2. Segurança e Tratamento
-      </h4>
-      <p>
-        Seus dados são armazenados em servidores seguros com criptografia e
-        medidas de segurança rigorosas. Não vendemos ou alugamos suas
-        informações para terceiros. O tratamento é feito apenas para a prestação
-        do serviço e cumprimento legal.
-      </p>
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        3. Dados da Sua Empresa (Conteúdo do Usuário)
-      </h4>
-      <p>
-        O conteúdo que você insere no sistema (ex: dados de clientes,
-        financeiro) é de sua propriedade. A WebCash não acessa ou utiliza esses
-        dados para nenhum outro fim que não seja o suporte técnico ou a operação
-        da ferramenta.
-      </p>
+      <h4 className="text-lg font-semibold text-[#04d900]">1. Coleta de Dados Pessoais</h4>
+      <p>Coletamos dados de identificação para operar e aprimorar nossos serviços.</p>
+      <h4 className="text-lg font-semibold text-[#04d900]">2. Segurança</h4>
+      <p>Seus dados são armazenados em servidores seguros com criptografia.</p>
     </div>
   );
 
   const LGPDContent = (
     <div className="space-y-4">
-      <h4 className="text-lg font-semibold text-[#04d900]">
-        Direitos do Titular
-      </h4>
-      <p>
-        Conforme a Lei Geral de Proteção de Dados (LGPD), você, como titular dos
-        dados, tem o direito de:
-      </p>
+      <h4 className="text-lg font-semibold text-[#04d900]">Direitos do Titular</h4>
       <ul className="list-disc list-inside ml-4 space-y-2">
-        {/* APLICANDO A FUNÇÃO DE FORMATAÇÃO */}
-        <li>
-          {formatTextWithBold(
-            "**Acesso e Confirmação:** Solicitar a confirmação da existência de tratamento e o acesso aos dados que possuímos."
-          )}
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Retificação:** Solicitar a correção de dados incompletos, inexatos ou desatualizados."
-          )}
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Anonimização e Bloqueio:** Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a lei."
-          )}
-        </li>
-        <li>
-          {formatTextWithBold(
-            "**Revogação:** Retirar o consentimento a qualquer momento."
-          )}
-        </li>
+        <li>{formatTextWithBold("**Acesso e Confirmação:** Solicitar acesso aos dados.")}</li>
+        <li>{formatTextWithBold("**Retificação:** Corrigir dados incorretos.")}</li>
+        <li>{formatTextWithBold("**Anonimização:** Solicitar anonimização de dados desnecessários.")}</li>
       </ul>
     </div>
   );
-  // --- Fim Conteúdo Modals ---
 
   const footerSections = [
     {
@@ -346,8 +223,7 @@ const Footer: React.FC = () => {
       links: [
         {
           name: "Central de Ajuda",
-          action: () =>
-            openModal("Central de Ajuda e Suporte", CentralDeAjudaContent),
+          action: () => openModal("Central de Ajuda e Suporte", CentralDeAjudaContent),
         },
         { name: "Contato", href: "#contato" },
       ],
@@ -357,16 +233,11 @@ const Footer: React.FC = () => {
       links: [
         {
           name: "Termos de Uso",
-          action: () =>
-            openModal(
-              "Termos de Uso e Licença de Software",
-              TermosDeUsoContent
-            ),
+          action: () => openModal("Termos de Uso e Licença de Software", TermosDeUsoContent),
         },
         {
           name: "Privacidade",
-          action: () =>
-            openModal("Política de Privacidade", PoliticaDePrivacidadeContent),
+          action: () => openModal("Política de Privacidade", PoliticaDePrivacidadeContent),
         },
         {
           name: "LGPD",
@@ -377,16 +248,8 @@ const Footer: React.FC = () => {
   ];
 
   const socialLinks = [
-    {
-      icon: Instagram,
-      href: "https://instagram.com/webcashcompany",
-      label: "Instagram",
-    },
-    {
-      icon: Youtube,
-      href: "https://www.youtube.com/@WebCashLabs",
-      label: "Youtube",
-    },
+    { icon: Instagram, href: "https://instagram.com/webcashcompany", label: "Instagram" },
+    { icon: Youtube, href: "https://www.youtube.com/@WebCashLabs", label: "Youtube" },
     { icon: Github, href: "https://github.com/WebCash-inc", label: "GitHub" },
   ];
 
@@ -403,10 +266,10 @@ const Footer: React.FC = () => {
       </AnimatePresence>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
         <div className="py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
-            {/* Brand Section */}
+            
+            {/* BRAND SECTION */}
             <div className="lg:col-span-2">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -415,11 +278,8 @@ const Footer: React.FC = () => {
                 className="space-y-4"
               >
                 <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
+                  href="#inicio"
+                  onClick={(e) => handleFooterScroll(e, '#inicio')}
                   className="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition-opacity"
                 >
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden">
@@ -429,12 +289,10 @@ const Footer: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-
                   <span
                     className="text-xl font-bold"
                     style={{
-                      background:
-                        "linear-gradient(90deg, #04d900 0%, #03af00 100%)",
+                      background: "linear-gradient(90deg, #04d900 0%, #03af00 100%)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       textShadow: "0 0 5px rgba(4, 217, 0, 0.4)",
@@ -463,7 +321,6 @@ const Footer: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Social Links */}
                 <div className="flex space-x-4 pt-4">
                   {socialLinks.map((social) => (
                     <motion.a
@@ -483,7 +340,7 @@ const Footer: React.FC = () => {
               </motion.div>
             </div>
 
-            {/* Footer Links (com lógica de Smooth Scroll) */}
+            {/* LINKS SECTION */}
             {footerSections.map((section, index) => (
               <motion.div
                 key={section.title}
@@ -493,31 +350,17 @@ const Footer: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
               >
                 <h3 className="text-lg font-semibold mb-4">{section.title}</h3>
-
                 <ul className="space-y-2">
                   {section.links.map((link) => (
                     <li key={link.name}>
                       <motion.a
-                        // Se for ação (Modal), usa #. Caso contrário, usa o href
-                        href={link.action ? "#" : link.href}
+                        href={link.href || '#'}
                         onClick={(e) => {
                           if (link.action) {
                             e.preventDefault();
-                            link.action(); // Abre o modal
-                          } else if (link.href.startsWith("#")) {
-                            // Lógica de Smooth Scroll para links de âncora
-                            e.preventDefault();
-                            const targetElement = document.querySelector(
-                              link.href
-                            );
-                            if (targetElement) {
-                              // Adicionado offset de 60px para cabeçalhos fixos (pode ser ajustado)
-                              const offset = 60;
-                              window.scrollTo({
-                                top: targetElement.offsetTop - offset,
-                                behavior: "smooth",
-                              });
-                            }
+                            link.action();
+                          } else if (link.href) {
+                            handleFooterScroll(e, link.href);
                           }
                         }}
                         whileHover={{ x: 4 }}
@@ -533,7 +376,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Footer (Links de Modal Adicionados) */}
+        {/* BOTTOM FOOTER */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -545,31 +388,16 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-6 text-sm text-gray-400">
-            {/* Política de Privacidade (agora abre o Modal) */}
             <a
               href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                openModal(
-                  "Política de Privacidade",
-                  PoliticaDePrivacidadeContent
-                );
-              }}
+              onClick={(e) => { e.preventDefault(); openModal("Política de Privacidade", PoliticaDePrivacidadeContent); }}
               className="hover:text-[#02d900] transition-colors cursor-pointer"
             >
               Política de Privacidade
             </a>
-
-            {/* Termos de Serviço (agora abre o Modal) */}
             <a
               href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                openModal(
-                  "Termos de Uso e Licença de Software",
-                  TermosDeUsoContent
-                );
-              }}
+              onClick={(e) => { e.preventDefault(); openModal("Termos de Uso e Licença de Software", TermosDeUsoContent); }}
               className="hover:text-[#02d900] transition-colors cursor-pointer"
             >
               Termos de Serviço
