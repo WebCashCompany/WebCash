@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const WhatsAppButton = () => {
   const phoneNumber = '5511999999999'; // Substitua pelo seu número com DDI + DDD
-  const message = 'Olá! Gostaria de saber mais sobre os templates de sites.';
+  const message = 'Olá! Gostaria de saber mais sobre os sistemas.';
   
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
