@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
-import { ArrowRight, Play, Star, Users, Zap, Sparkles, TrendingUp, Award, Code } from 'lucide-react';
+import { ArrowRight, Play, Star, Users, Zap, Cpu, TrendingUp, Award, Code } from 'lucide-react';
 // Certifique-se de que o caminho esteja correto
-import TemplatePreview from './TemplatePreview'; 
+import TemplatePreview from './TemplatePreview';
 
 // =======================================================
 // TIPAGEM (Para evitar ts-ignore e erros)
@@ -25,111 +25,63 @@ export interface TemplateProps {
 }
 
 // =======================================================
-// DADOS (Idealmente, mova isso para um arquivo data.ts)
+// DADOS ATUALIZADOS (Apenas os 3 principais)
 // =======================================================
 const templatesData: TemplateProps[] = [
     {
-      id: 'ecommerce-minimal',
-      name: 'WebSystem (Landing Page)',
-      description: 'Template minimalista para e-commerce com foco na experiência do usuário',
-      category: 'Loja Online',
-      style: 'Minimal',
-      audience: 'Pequenos Negócios',
-      function: 'eCommerce',
-      image: 'https://i.postimg.cc/TYjPjp9P/20251124-2332-Sistema-de-Agendamentos-Moderno-simple-compose-01kawdk35cf9pbfk364wc0wt80.png',
-      demoUrl: 'https://davidbarber.netlify.app',
-      techStack: ['React', 'Tailwind CSS', 'Stripe'],
-      responsiveLevel: 5,
-      pages: ['Home', 'Produtos', 'Carrinho', 'Checkout', 'Conta'],
-      features: ['Carrinho integrado', 'Pagamento Stripe', 'Gestão de estoque', 'SEO otimizado'],
-      featured: true
-    },
-    {
-      id: 'portfolio-creative',
-      name: 'WebSystem (Dashboard)',
-      description: 'Análise e gestão financeira para empresas',
-      category: 'Portfólio',
-      style: 'Vibrante',
-      audience: 'Freelancers',
-      function: 'Portfólio',
-      image: 'https://i.postimg.cc/sXSzVNHM/task-01kawdk29xemnra3f43kqb4znx-1764037960-img-0.webp',
-      demoUrl: 'https://davidbarbersystem.netlify.app/',
-      techStack: ['React', 'Framer Motion', 'CSS Grid'],
-      responsiveLevel: 5,
-      pages: ['Home', 'Portfólio', 'Sobre', 'Contato'],
-      features: ['Galeria interativa', 'Animações suaves', 'Modo escuro', 'Formulário de contato'],
-      featured: true
-    },
-    {
-      id: 'restaurant-modern',
-      name: 'Promoforia',
-      description: 'Automação para vendas afiliadas',
-      category: 'Restaurante',
-      style: 'Clean',
-      audience: 'Pequenos Negócios',
-      function: 'Agendamento',
-      image: 'https://i.postimg.cc/QC3BQPFv/task-01kawexndfeeqvmznwg5eb9azc-1764039348-img-1.webp',
-      demoUrl: '',
-      techStack: ['React', 'Calendar API', 'Maps'],
-      responsiveLevel: 5,
-      pages: ['Home', 'Menu', 'Reservas', 'Sobre', 'Contato'],
-      features: ['Sistema de reservas', 'Menu digital', 'Integração com mapas', 'Reviews'],
-      featured: true
-    },
-    {
-      id: 'agency-corporate',
+      id: 'webgym-ai',
       name: 'WebGym',
-      description: 'Personal trainer online',
-      category: 'Agência',
-      style: 'Corporativo',
-      audience: 'Agências',
-      function: 'Portfólio',
-      image: 'https://i.postimg.cc/pT1jHy7H/task-01kawebgzafbtbw0tr2mef2bn4-1764038779-img-1.webp',
+      description: 'Seu Treinador de Fitness Digital Pessoal powered by AI e Google Gemini',
+      category: 'Saúde & Fitness',
+      style: 'Moderno',
+      audience: 'Pessoal',
+      function: 'Personal AI',
+      image: 'https://i.ibb.co/ccHpcVxz/carrossel-webgym.png',
       demoUrl: 'https://webgymbeta.netlify.app/login',
-      techStack: ['React', 'TypeScript', 'Analytics'],
+      techStack: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'Gemini AI'],
       responsiveLevel: 5,
-      pages: ['Home', 'Serviços', 'Cases', 'Equipe', 'Contato'],
-      features: ['Cases de sucesso', 'Equipe dinâmica', 'Analytics integrado', 'CRM'],
-      featured: false
+      pages: ['Login', 'Dashboard', 'Treinos', 'Dieta', 'Perfil'],
+      features: ['IA Gemini Personalizada', 'Tracking de Progresso', 'Modo Escuro', 'Auth Seguro'],
+      featured: true
     },
     {
-      id: 'blog-personal',
-      name: 'WebNote',
-      description: 'Comunicação entre setores',
-      category: 'Blog',
-      style: 'Clean',
-      audience: 'Freelancers',
-      function: 'Blog',
-      image: 'https://i.postimg.cc/HxHzxSTt/task-01kawgfrerfcxtrjwmrj4h4xe9-1764041011-img-0.webp',
-      demoUrl: 'https://preview.themeforest.net/item/rogan-personal-blog-template/full_screen_preview/25944118',
-      techStack: ['React', 'Markdown', 'Comments API'],
+      id: 'david-barber',
+      name: 'David Barber (WebSystem)',
+      description: 'Sistema administrativo completo para gestão de barbearias',
+      category: 'Gestão SaaS',
+      style: 'Profissional',
+      audience: 'Barbearias',
+      function: 'Administrativo',
+      image: 'https://i.ibb.co/sJDzxJ6x/carrossel-david-barber.png',
+      demoUrl: 'https://davidbarbersystem.netlify.app/login',
+      techStack: ['React', 'Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
       responsiveLevel: 5,
-      pages: ['Home', 'Posts', 'Categorias', 'Sobre', 'Contato'],
-      features: ['Editor markdown', 'Sistema de comentários', 'Categorização', 'Newsletter'],
-      featured: false
+      pages: ['Dashboard', 'Agenda', 'Gestão Financeira', 'Serviços'],
+      features: ['Agendamento Real-time', 'Painel Administrativo', 'Gestão de Clientes', 'Dashboard Financeiro'],
+      featured: true
     },
     {
-      id: 'services-consultancy',
-      name: "D'pazz Imports",
-      description: 'E-comerce completo',
-      category: 'Consultoria',
-      style: 'Corporativo',
-      audience: 'Freelancers',
-      function: 'Agendamento',
-      image: 'https://i.postimg.cc/nLfthtgm/task-01kawf4g21fdmb3ktkewb9vybe-1764039593-img-1.webp',
-      demoUrl: 'https://preview.themeforest.net/item/consoel-business-consulting-html-template/full_screen_preview/49147260',
-      techStack: ['React', 'Calendar', 'Payment'],
+      id: 'promoforia',
+      name: 'Promoforia',
+      description: 'Divulgação das melhores ofertas de grandes empresas, responsivo e seguro',
+      category: 'Marketing',
+      style: 'Elegante',
+      audience: 'Consumidores',
+      function: 'Ofertas',
+      image: 'https://i.ibb.co/qFRsF4qT/carrossel-promoforia.png',
+      demoUrl: 'https://promoforia.netlify.app/',
+      techStack: ['React', 'TypeScript', 'Node.js', 'Python', 'MongoDB'],
       responsiveLevel: 5,
-      pages: ['Home', 'Serviços', 'Agenda', 'Sobre', 'Contato'],
-      features: ['Agendamento online', 'Pagamento integrado', 'Videoconferência', 'CRM'],
-      featured: false
+      pages: ['Home', 'Ofertas', 'Categorias', 'Detalhes'],
+      features: ['Busca Inteligente', 'Segurança Avançada', 'Integração Multi-lojas', 'Alta Performance'],
+      featured: true
     }
 ];
 
 const Hero: React.FC = () => {
-  // Filtra apenas templates marcados como featured: true
+  // Filtra apenas templates marcados como featured: true (Neste caso, todos os 3 são featured)
   const featuredTemplates = useMemo(() => templatesData.filter(t => t.featured), []);
-
+  
   const [currentTemplate, setCurrentTemplate] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
@@ -139,7 +91,6 @@ const Hero: React.FC = () => {
    
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-   
   const rotateX = useTransform(mouseY, [-300, 300], [5, -5]);
   const rotateY = useTransform(mouseX, [-300, 300], [-5, 5]);
 
@@ -149,7 +100,7 @@ const Hero: React.FC = () => {
       const timer = setInterval(() => {
         setDirection(1);
         setCurrentTemplate((prev) => (prev + 1) % featuredTemplates.length);
-      }, 5000);
+      }, 8000);
       return () => clearInterval(timer);
     }
   }, [featuredTemplates.length, isHovering, selectedTemplate]);
@@ -211,7 +162,7 @@ const Hero: React.FC = () => {
       }
     })
   };
-   
+
   if (featuredTemplates.length === 0) {
       return (
           <section id="inicio" className="min-h-screen flex items-center justify-center dark:bg-gray-900">
@@ -299,7 +250,7 @@ const Hero: React.FC = () => {
                 }}
               >
                 <Code size={16} className="mr-2" />
-                Personalizado para você!
+                 Personalizado para você!
               </motion.div>
 
               <motion.h1
@@ -308,14 +259,14 @@ const Hero: React.FC = () => {
                 transition={{ delay: 0.3 }}
                 className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.1]"
               >
-                O Sistema que Você 
+                Sistemas que geram
                 <motion.span
                   animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
                   transition={{ duration: 5, repeat: Infinity }}
                   className="bg-clip-text text-transparent bg-[length:200%_auto]"
                   style={{ backgroundImage: 'linear-gradient(to right, #03af00, #02d900, #03af00)' }}
                 >
-                  &nbsp;Deseja!
+                  &nbsp;Resultados!
                 </motion.span>
               </motion.h1>
 
@@ -325,8 +276,8 @@ const Hero: React.FC = () => {
                 transition={{ delay: 0.4 }}
                 className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed"
               >
-                Sistemas profissionais, customização intuitiva e hospedagem gratuita. 
-                <span className="font-semibold" style={{ color: '#03af00' }}> Tudo que você precisa</span> para ter presença digital em minutos.
+                Da ideia ao lançamento com a agilidade que seu negócio merece.
+                <span className="font-semibold" style={{ color: '#03af00' }}> Tecnologia de ponta</span>, design profissional e a segurança de quem entrega excelência.
               </motion.p>
             </div>
 
@@ -336,9 +287,6 @@ const Hero: React.FC = () => {
               transition={{ delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              {/* ======================================================= */}
-              {/* BOTÃO CORRIGIDO: Agora é um 'motion.a' completo         */}
-              {/* ======================================================= */}
               <motion.a
                 href="https://wa.me/5511999999999"
                 target="_blank"
@@ -481,7 +429,7 @@ const Hero: React.FC = () => {
                       animate={{ opacity: 1 }}
                       className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                     />
-                    
+                     
                     <motion.div 
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
@@ -489,41 +437,41 @@ const Hero: React.FC = () => {
                       className="absolute bottom-0 left-0 right-0 p-8 text-white"
                     >
                         <div className="p-3 -m-3 rounded-lg backdrop-blur-sm bg-black/30 transition-all duration-300"> 
-                        <motion.div
-                          initial={{ x: -20, opacity: 0 }}
-                          animate={{ x: 0, opacity: 1 }}
-                          transition={{ delay: 0.4 }}
-                        >
-                          <h3 className="text-2xl font-black mb-2 flex items-center">
-                            {currentItem.name}
-                            <Award className="ml-2 w-5 h-5 text-yellow-400" />
-                          </h3>
-                          <p className="text-base opacity-90 mb-4 font-medium">
-                            {currentItem.description}
-                          </p>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <motion.span 
-                              whileHover={{ scale: 1.1 }}
-                              className="px-4 py-1.5 text-xs font-bold rounded-full shadow-lg"
-                              style={{ backgroundImage: 'linear-gradient(to right, #03af00, #02d900)' }}
-                            >
-                              {currentItem.category}
-                            </motion.span>
-                            <motion.span 
-                              whileHover={{ scale: 1.1 }}
-                              className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30"
-                            >
-                              {currentItem.style}
-                            </motion.span>
-                            <motion.span 
-                              whileHover={{ scale: 1.1 }}
-                              className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30 flex items-center"
-                            >
-                              <TrendingUp className="w-3 h-3 mr-1" />
-                              Popular
-                            </motion.span>
-                          </div>
-                        </motion.div>
+                          <motion.div
+                            initial={{ x: -20, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            transition={{ delay: 0.4 }}
+                          >
+                            <h3 className="text-2xl font-black mb-2 flex items-center">
+                              {currentItem.name}
+                              <Award className="ml-2 w-5 h-5 text-yellow-400" />
+                            </h3>
+                            <p className="text-base opacity-90 mb-4 font-medium">
+                              {currentItem.description}
+                            </p>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <motion.span 
+                                whileHover={{ scale: 1.1 }}
+                                className="px-4 py-1.5 text-xs font-bold rounded-full shadow-lg"
+                                style={{ backgroundImage: 'linear-gradient(to right, #03af00, #02d900)' }}
+                              >
+                                {currentItem.category}
+                              </motion.span>
+                              <motion.span 
+                                whileHover={{ scale: 1.1 }}
+                                className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30"
+                              >
+                                {currentItem.style}
+                              </motion.span>
+                              <motion.span 
+                                whileHover={{ scale: 1.1 }}
+                                className="px-4 py-1.5 bg-white/20 backdrop-blur-md text-xs font-bold rounded-full border border-white/30 flex items-center"
+                              >
+                                <TrendingUp className="w-3 h-3 mr-1" />
+                                Inovador
+                              </motion.span>
+                            </div>
+                          </motion.div>
                         </div>
                     </motion.div>
                   </motion.div>
@@ -568,7 +516,8 @@ const Hero: React.FC = () => {
                 className="absolute top-1/2 -right-8 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl shadow-yellow-500/40 flex items-center justify-center backdrop-blur-sm border-4 border-white dark:border-gray-800 pointer-events-none"
                 style={{ zIndex: 50 }}
               >
-                <Sparkles className="w-6 h-6 text-white" />
+                {/* SUBSTITUÍDO: Sparkles por Cpu para remeter a sistemas */}
+                <Cpu className="w-6 h-6 text-white" />
               </motion.div>
 
               {/* Template Indicators */}
@@ -604,7 +553,6 @@ const Hero: React.FC = () => {
           </motion.div>
         </div>
       </div>
-
 
       <TemplatePreview
         template={selectedTemplate}
