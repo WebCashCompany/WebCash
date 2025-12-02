@@ -60,8 +60,8 @@ const templates = [
     featured: true,
     youtubeVideo: 'https://youtu.be/I5HKCaMNmT8',
     credentials: {
-      login: 'demo@dashboard.com',
-      password: 'user2025'
+      login: 'teste@websystem.com',
+      password: '12345678'
     }
   },
   {
@@ -102,7 +102,7 @@ const templates = [
     featured: false,
     youtubeVideo: 'https://youtu.be/vrvd4c6wmXo',
     credentials: {
-      login: 'teste@gmail.com',
+      login: 'teste@webgym.com',
       password: '12345678'
     }
   },
@@ -752,7 +752,7 @@ const TemplateGrid = ({ onTemplateSelect }) => {
 
                     <button className="w-full px-4 py-2.5 
                     text-white rounded-lg font-medium transition-all flex items-center justify-center gap-2 group/btn shadow-lg mt-auto" style={{ backgroundColor: '#03af00', boxShadow: '0 10px 15px -3px rgba(3, 175, 0, 0.25)' }}>
-                      Ver Template
+                      Testar Sistema
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
                   </div>

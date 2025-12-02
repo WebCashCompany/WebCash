@@ -5,7 +5,7 @@ import { ArrowRight, Play, Star, Users, Zap, Cpu, TrendingUp, Award, Code } from
 import TemplatePreview from './TemplatePreview';
 
 // =======================================================
-// TIPAGEM (Para evitar ts-ignore e erros)
+// TIPAGEM (Atualizada com credentials)
 // =======================================================
 export interface TemplateProps {
   id: string;
@@ -22,10 +22,15 @@ export interface TemplateProps {
   pages: string[];
   features: string[];
   featured: boolean;
+  // ADICIONADO: Campo opcional para credenciais
+  credentials?: {
+    login: string;
+    password: string;
+  };
 }
 
 // =======================================================
-// DADOS ATUALIZADOS (Apenas os 3 principais)
+// DADOS ATUALIZADOS (Com Login e Senha adicionados)
 // =======================================================
 const templatesData: TemplateProps[] = [
     {
@@ -42,7 +47,12 @@ const templatesData: TemplateProps[] = [
       responsiveLevel: 5,
       pages: ['Login', 'Dashboard', 'Treinos', 'Dieta', 'Perfil'],
       features: ['IA Gemini Personalizada', 'Tracking de Progresso', 'Modo Escuro', 'Auth Seguro'],
-      featured: true
+      featured: true,
+      // CREDENCIAIS ADICIONADAS
+      credentials: {
+        login: 'admin@webgym.com',
+        password: '123'
+      }
     },
     {
       id: 'david-barber',
@@ -58,7 +68,12 @@ const templatesData: TemplateProps[] = [
       responsiveLevel: 5,
       pages: ['Dashboard', 'Agenda', 'Gestão Financeira', 'Serviços'],
       features: ['Agendamento Real-time', 'Painel Administrativo', 'Gestão de Clientes', 'Dashboard Financeiro'],
-      featured: true
+      featured: true,
+      // CREDENCIAIS ADICIONADAS
+      credentials: {
+        login: 'barber@david.com',
+        password: '123'
+      }
     },
     {
       id: 'promoforia',
@@ -74,12 +89,17 @@ const templatesData: TemplateProps[] = [
       responsiveLevel: 5,
       pages: ['Home', 'Ofertas', 'Categorias', 'Detalhes'],
       features: ['Busca Inteligente', 'Segurança Avançada', 'Integração Multi-lojas', 'Alta Performance'],
-      featured: true
+      featured: true,
+      // CREDENCIAIS ADICIONADAS (Se não houver login, pode remover ou deixar vazio)
+      credentials: {
+        login: 'user@teste.com',
+        password: '123'
+      }
     }
 ];
 
 const Hero: React.FC = () => {
-  // Filtra apenas templates marcados como featured: true (Neste caso, todos os 3 são featured)
+  // Filtra apenas templates marcados como featured: true
   const featuredTemplates = useMemo(() => templatesData.filter(t => t.featured), []);
   
   const [currentTemplate, setCurrentTemplate] = useState(0);
@@ -429,7 +449,7 @@ const Hero: React.FC = () => {
                       animate={{ opacity: 1 }}
                       className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                     />
-                     
+                      
                     <motion.div 
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
