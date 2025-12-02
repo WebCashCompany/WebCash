@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 // =========================================================================
-// COMPONENTE: Modal (Versão Otimizada)
+// COMPONENTE: Modal (Mantido Igual)
 // =========================================================================
 const GalleryViewerModal = ({ banner, onClose }) => {
     if (!banner) return null;
@@ -36,11 +36,9 @@ const GalleryViewerModal = ({ banner, onClose }) => {
     const [isDragging, setIsDragging] = useState(false);
     const modalImageRef = useRef(null);
 
-    // Resetar rotação ao abrir
     useEffect(() => { setRotation({ x: -15, y: 0 }); }, [banner]);
 
     const handleMouseMove = (e) => {
-        // Se não estiver arrastando, faz o efeito suave de "olhar"
         if (!isDragging) {
             const { clientX, clientY, currentTarget } = e;
             const { width, height, left, top } = currentTarget.getBoundingClientRect();
@@ -69,7 +67,7 @@ const GalleryViewerModal = ({ banner, onClose }) => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-80 backdrop-blur-md transition-opacity duration-300 animate-fadeIn">
             <div className="absolute inset-0" onClick={onClose} aria-label="Fechar Galeria Ampliada"></div>
             
-            <div className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-8 max-w-4xl w-full mx-auto animate-zoomIn transform transition-all duration-300">
+            <div className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-6 md:p-8 max-w-4xl w-full mx-auto animate-zoomIn transform transition-all duration-300 flex flex-col max-h-[90vh] overflow-y-auto scrollbar-hide">
                 <button
                     onClick={onClose}
                     className="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white flex items-center justify-center transition-colors hover:bg-gray-300 dark:hover:bg-gray-600 z-10 focus:outline-none"
@@ -78,13 +76,13 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                 </button>
 
                 <div className="text-center mb-6">
-                    <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{banner.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mt-2">{banner.description}</p>
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{banner.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-400 mt-2 text-sm md:text-base">{banner.description}</p>
                 </div>
 
                 <div 
                     ref={modalImageRef}
-                    className="relative w-full h-96 bg-gray-200 dark:bg-gray-700 rounded-2xl overflow-hidden cursor-grab group perspective-1000"
+                    className="relative w-full h-64 md:h-96 bg-gray-200 dark:bg-gray-700 rounded-2xl overflow-hidden cursor-grab group perspective-1000 flex-shrink-0"
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseLeave}
                     style={{
@@ -108,17 +106,17 @@ const GalleryViewerModal = ({ banner, onClose }) => {
                     </div>
                 </div>
 
-                <div className="mt-8 flex justify-center space-x-4">
+                <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
                     <a
                         href="#contato" 
                         onClick={handleModalContactClick}
-                        className={`inline-flex items-center px-6 py-3 bg-gradient-to-r ${banner.color} text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-md text-lg`}
+                        className={`inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r ${banner.color} text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-md text-lg`}
                     >
                         <Sparkles className="w-5 h-5 mr-2" /> Criar o meu Banner
                     </a>
                     <button
                         onClick={onClose}
-                        className="inline-flex items-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors shadow-md text-lg"
+                        className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors shadow-md text-lg"
                     >
                         <MoveRight className="w-5 h-5 mr-2 transform rotate-180" /> Voltar à Galeria
                     </button>
@@ -132,13 +130,11 @@ const GalleryViewerModal = ({ banner, onClose }) => {
 // COMPONENTE PRINCIPAL
 // =========================================================================
 const Features = () => {
-    // Estados originais restaurados
     const [hoveredFeature, setHoveredFeature] = useState(null);
     const [selectedBanner, setSelectedBanner] = useState(null); 
     const [hoveredGalleryItem, setHoveredGalleryItem] = useState(null);
     const [hoveredTech, setHoveredTech] = useState(null);
     
-    // Função para scroll suave até o contato
     const handleScrollToContact = (e) => {
         e.preventDefault();
         const contactSection = document.getElementById('contato');
@@ -147,21 +143,35 @@ const Features = () => {
         }
     };
 
-    // Dados originais restaurados
     const features = [
-        { icon: Zap, title: 'Rápida Implementação', description: 'Utilize seu sistema personalizado em até 1 dia ! ', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: 'Agilidade' },
+        { icon: Zap, title: 'Rápida Implementação', description: 'Utilize seu sistema personalizado em até 1 dia!', color: 'from-[#03af00] to-[#028f00]', bgGradient: 'from-[#03af00]/10 to-[#028f00]/5', stats: 'Agilidade' },
         { icon: Palette, title: 'Personalização Total', description: 'Cores, fontes, layouts e conteúdo totalmente personalizáveis', color: 'from-blue-400 to-blue-600', bgGradient: 'from-blue-500/10 to-blue-600/5', stats: 'Ilimitado' },
         { icon: Smartphone, title: '100% Responsivo', description: 'Todos os templates funcionam perfeitamente em qualquer dispositivo', color: 'from-purple-400 to-purple-600', bgGradient: 'from-purple-500/10 to-purple-600/5', stats: 'Mobile-first' },
         { icon: Search, title: 'SEO Otimizado', description: 'Estrutura otimizada para mecanismos de busca desde o primeiro dia', color: 'from-amber-400 to-yellow-500', bgGradient: 'from-amber-500/10 to-yellow-500/5', stats: 'Top rankings' },
         { icon: Shield, title: 'Segurança Garantida', description: 'Código limpo e seguro seguindo as melhores práticas do mercado', color: 'from-red-400 to-red-600', bgGradient: 'from-red-500/10 to-red-600/5', stats: 'SSL incluso' },
         { icon: Headphones, title: 'Suporte Premium', description: 'Suporte técnico especializado para todos os nossos clientes', color: 'from-teal-400 to-teal-600', bgGradient: 'from-teal-500/10 to-teal-600/5', stats: '24/7 disponível' }
     ];
+
+    // =========================================================================
+    // STATS ATUALIZADOS: PRIMEIRO ITEM AZUL
+    // =========================================================================
     const stats = [
-        { icon: Rocket, value: '1200+', label: 'Projetos Entregues', description: 'Soluções de alto impacto', color: { bg: 'from-blue-500 to-cyan-600' } },
+        // 1. ALTERADO PARA AZUL
+        { 
+            icon: Globe, 
+            value: '100%', 
+            label: 'Web & Mobile', 
+            description: 'Soluções Multiplataforma', 
+            color: { bg: 'from-blue-500 to-blue-700' } 
+        },
+        // 2. Original (Roxo)
         { icon: Globe, value: '7', label: 'Continentes Atendidos', description: 'Presença global', color: { bg: 'from-purple-500 to-pink-600' } },
+        // 3. Original (Amarelo)
         { icon: Award, value: '100%', label: 'Taxa de Satisfação', description: 'Avaliações positivas', color: { bg: 'from-amber-400 to-yellow-500' } },
+        // 4. Original (Verde)
         { icon: Clock, value: '24/7', label: 'Suporte Disponível', description: 'Sempre que precisar', color: { bg: 'from-[#03af00] to-[#028f00]' } }
     ];
+
     const technologies = [
         { name: 'React', description: 'Framework moderno para interfaces dinâmicas', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '⚛️' },
         { name: 'TypeScript', description: 'Código mais seguro e manutenível', color: 'from-blue-400 to-blue-600', gradient: 'from-blue-500/10 to-blue-600/10', icon: '📘' },
@@ -179,50 +189,31 @@ const Features = () => {
         { id: 5, icon: TrendingUp, title: "Dashboards e Dados", description: "Visualização de dados clara e objetiva.", image: "url('https://i.ibb.co/9j8XDBC/logo-webnote.png')", modalImage: "url('https://i.ibb.co/qwGFHqq/webnote-banner.png')", color: 'from-[#03af00] to-[#02d900]', tag: 'Utilidade' },
     ];
 
-    // Array infinito para o CSS (Duplicado para loop perfeito)
     const infiniteGallery = [...galleryItems, ...galleryItems];
 
     return (
-        <section id="recursos" className="py-20 bg-white dark:bg-gray-900 relative overflow-hidden">
+        <section id="recursos" className="py-12 md:py-20 bg-white dark:bg-gray-900 relative overflow-hidden">
             <style>{`
-                /* RESTAURANDO SUAS ANIMAÇÕES ORIGINAIS */
-                @keyframes fadeInUp {
-                    from { opacity: 0; transform: translateY(20px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                @keyframes float {
-                    0%, 100% { transform: translateY(0); }
-                    50% { transform: translateY(-8px); }
-                }
-                @keyframes pulse {
-                    0%, 100% { transform: scale(1); }
-                    50% { transform: scale(1.05); }
-                }
-                @keyframes rotate {
-                    from { transform: rotate(0deg); }
-                    to { transform: rotate(360deg); }
-                }
-                @keyframes slideRight {
-                    0%, 100% { transform: translateX(0); }
-                    50% { transform: translateX(5px); }
-                }
+                @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+                @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+                @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+                @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+                @keyframes slideRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
                 
-                /* NOVA ANIMAÇÃO DE SCROLL INFINITO (CSS PURO = SEM TRAVAR) */
                 @keyframes scroll {
                     0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); } /* Move apenas metade (o set duplicado) */
+                    100% { transform: translateX(-50%); } 
                 }
                 
                 .animate-scroll-infinite {
                     display: flex;
                     width: max-content;
-                    animation: scroll 80s linear infinite; /* VELOCIDADE AJUSTADA PARA 80s (Mais Lento) */
+                    animation: scroll 80s linear infinite; 
                 }
                 .animate-scroll-infinite:hover {
                     animation-play-state: paused;
                 }
 
-                /* Classes Utilitárias Originais */
                 .animate-fadeInUp { animation: fadeInUp 0.6s ease-out; }
                 .animate-float { animation: float 2s ease-in-out infinite; }
                 .animate-pulse-custom { animation: pulse 2s ease-in-out infinite; }
@@ -257,7 +248,6 @@ const Features = () => {
 
             <GalleryViewerModal banner={selectedBanner} onClose={() => setSelectedBanner(null)} />
 
-            {/* Background decorations - Restaurados */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#03af00] opacity-5 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl"></div>
@@ -265,25 +255,25 @@ const Features = () => {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 
-                {/* Header da Seção de Recursos - Restaurado */}
-                <div className="text-center mb-16 animate-fadeInUp">
+                {/* Header */}
+                <div className="text-center mb-12 md:mb-16 animate-fadeInUp">
                     <div className="inline-flex items-center px-4 py-2 bg-[#03af00] bg-opacity-10 rounded-full mb-6">
                         <Sparkles className="w-5 h-5 text-[#03af00] mr-2" />
                         <span className="text-[#03af00] dark:text-[#02d900] font-semibold">Recursos Premium</span>
                     </div>
 
-                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
                         Recursos que Fazem a{' '}
                         <span className="bg-gradient-to-r from-[#03af00] to-[#02d900] bg-clip-text text-transparent">
                             Diferença
                         </span>
                     </h2>
-                    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                    <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                         Descubra por que milhares de empresas escolhem nossos templates para criar sua presença digital
                     </p>
                 </div>
 
-                {/* Features Grid - Restaurado (com todos os hovers e gradients) */}
+                {/* Features Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
                     {features.map((feature, index) => (
                         <div key={index} onMouseEnter={() => setHoveredFeature(index)} onMouseLeave={() => setHoveredFeature(null)} className="group relative feature-card transition-all" style={{ animationDelay: `${index * 0.1}s` }}>
@@ -304,7 +294,7 @@ const Features = () => {
                     ))}
                 </div>
 
-                {/* Stats Section - Restaurado (com animação float e gradients) */}
+                {/* Stats Section */}
                 <div className="mb-24">
                     <div className="text-center mb-12">
                         <div className="inline-flex items-center px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full mb-6">
@@ -318,12 +308,12 @@ const Features = () => {
                                 Impressionam
                             </span>
                         </h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                             Nossa trajetória de sucesso em números
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {stats.map((stat, index) => (
                             <div key={index} className="group relative stat-card transition-all" style={{ animationDelay: `${index * 0.1}s` }}>
                                 <div className={`absolute inset-0 bg-gradient-to-br ${stat.color.bg} opacity-0 group-hover:opacity-20 rounded-2xl transition-opacity duration-300 blur-xl`}></div>
@@ -343,7 +333,7 @@ const Features = () => {
                     </div>
                 </div>
 
-                {/* Technology Stack - Restaurado (com hovers específicos e emojis) */}
+                {/* Technology Stack */}
                 <div className="mb-24">
                     <div className="text-center mb-12">
                         <div className="inline-flex items-center px-5 py-2.5 glass-effect rounded-full mb-6 shadow-lg">
@@ -351,13 +341,13 @@ const Features = () => {
                             <span className="text-gray-700 dark:text-gray-200 font-semibold tracking-wide">Stack Tecnológico</span>
                         </div>
 
-                        <h3 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                        <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
                             Tecnologias de{' '}
                             <span className="bg-gradient-to-r from-[#03af00] via-[#02d900] to-cyan-500 bg-clip-text text-transparent">
                                 Ponta
                             </span>
                         </h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
                             Utilizamos as melhores tecnologias do mercado para garantir performance e qualidade excepcional
                         </p>
                     </div>
@@ -390,7 +380,7 @@ const Features = () => {
                     </div>
                 </div>
 
-                {/* GALERIA DIGITAL - ÚNICA SEÇÃO ALTERADA (PARA O NOVO MÉTODO CSS) */}
+                {/* GALERIA DIGITAL */}
                 <div id="galeria-digital" className="mb-24 relative">
                     <div className="text-center mb-12">
                         <div className="inline-flex items-center px-4 py-2 bg-[#03af00] bg-opacity-10 rounded-full mb-6">
@@ -398,34 +388,30 @@ const Features = () => {
                             <span className="text-[#03af00] dark:text-[#02d900] font-semibold">Banners para Marketing Digital</span>
                         </div>
 
-                        <h3 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight max-w-4xl mx-auto">
+                        <h3 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight max-w-4xl mx-auto">
                             Explore a <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#03af00] to-[#02d900]">Galeria Digital</span>
                         </h3>
-                        <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
+                        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
                             Coleção de banners.
                             Clique para uma visualização <strong>3D interativa</strong> e profissional.
                         </p>
                     </div>
 
-                    {/* WRAPPER DO CARROSSEL COM MÁSCARAS E PADDING EXTRA (PARA NÃO CORTAR) */}
-                    <div className="relative w-full overflow-hidden py-12">
-                        {/* Máscaras laterais para efeito de fade suave */}
+                    <div className="relative w-full overflow-hidden py-8 md:py-12">
                         <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white dark:from-gray-900 to-transparent z-10 pointer-events-none"></div>
                         <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white dark:from-gray-900 to-transparent z-10 pointer-events-none"></div>
 
-                        {/* FAIXA ANIMADA INFINITA (CSS) */}
-                        <div className="animate-scroll-infinite gap-8 px-4">
+                        <div className="animate-scroll-infinite gap-4 md:gap-8 px-4">
                             {infiniteGallery.map((item, index) => (
                                 <div
                                     key={`${item.id}-${index}`}
                                     onMouseEnter={() => setHoveredGalleryItem(`${item.id}-${index}`)}
                                     onMouseLeave={() => setHoveredGalleryItem(null)}
                                     onClick={() => setSelectedBanner(item)}
-                                    className={`relative flex-shrink-0 w-72 h-[420px] bg-white dark:bg-gray-800 rounded-3xl 
+                                    className={`relative flex-shrink-0 w-64 md:w-72 h-[360px] md:h-[420px] bg-white dark:bg-gray-800 rounded-3xl 
                                     border-2 border-gray-200 dark:border-gray-700 cursor-pointer shadow-xl transition-all duration-300 ease-in-out perspective-1000 group
                                     ${hoveredGalleryItem === `${item.id}-${index}` ? 'scale-105 shadow-2xl border-[#03af00] dark:border-[#03af00] z-20' : 'hover:scale-105'}`}
                                 >
-                                    {/* Imagem com efeito Parallax/Zoom */}
                                     <div className="absolute inset-0 rounded-3xl overflow-hidden">
                                         <div 
                                             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
@@ -434,7 +420,6 @@ const Features = () => {
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
                                     </div>
 
-                                    {/* Conteúdo do Card */}
                                     <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                                         <div className="flex justify-between items-start mb-2">
                                             <span className={`text-xs font-semibold px-3 py-1 rounded-full text-white bg-gradient-to-r ${item.color} shadow-md`}>
@@ -462,7 +447,6 @@ const Features = () => {
                         </a>
                     </div>
                 </div>
-                {/* Fim da Seção Galeria Digital */}
             </div>
         </section>
     );

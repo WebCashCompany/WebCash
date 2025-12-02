@@ -25,7 +25,7 @@ const templates = [
   {
     id: 'ecommerce-minimal',
     name: 'David Barber (Landing Page)',
-    description: 'Template minimalista para e-commerce com foco na experiência do usuário',
+    description: 'Site para o cliente agendar um horário com o profissional.',
     category: 'Loja Online',
     style: 'Minimal',
     audience: 'Pequenos Negócios',
