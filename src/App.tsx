@@ -11,6 +11,26 @@ import Footer from './components/Footer';
 import { Template } from './types/template';
 import { templates } from './data/templates';
 
+// Componente Wrapper para animação ao rolar (Scroll Reveal)
+const RevealSection = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }} // Começa invisível e 50px para baixo
+      whileInView={{ opacity: 1, y: 0 }} // Quando visível, fica opaco e sobe para posição original
+      viewport={{ once: true, margin: "-100px" }} // Acontece apenas uma vez, com margem para não ativar muito cedo
+      transition={{ 
+        duration: 0.8, 
+        delay: delay, 
+        type: "spring", 
+        bounce: 0.3 
+      }}
+      className="w-full"
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
@@ -39,18 +59,39 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300 overflow-x-hidden">
       <Header 
         onMenuToggle={() => setIsMenuOpen(!isMenuOpen)}
         isMenuOpen={isMenuOpen}
       />
       
-      <main>
-        <Hero />
-        <TemplateGrid onTemplateSelect={handleTemplateSelect} />
-        <Features />
-        <Pricing />
-        <Contact />
+      <main className="flex flex-col gap-12 md:gap-20"> {/* Adicionado gap para espaçamento consistente */}
+        
+        {/* Hero não usa o RevealSection padrão para carregar imediatamente, mas tem sua própria animação */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <Hero />
+        </motion.div>
+
+        {/* As seções abaixo entram conforme o scroll */}
+        <RevealSection>
+          <TemplateGrid onTemplateSelect={handleTemplateSelect} />
+        </RevealSection>
+
+        <RevealSection delay={0.2}>
+          <Features />
+        </RevealSection>
+
+        <RevealSection>
+          <Pricing />
+        </RevealSection>
+
+        <RevealSection>
+          <Contact />
+        </RevealSection>
       </main>
 
       <Footer />
@@ -61,8 +102,9 @@ function App() {
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg transition-colors duration-300"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
+        initial={{ scale: 0, rotate: -180 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1.5 }} // Entra depois de um tempo
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         aria-label="Contato via WhatsApp"
