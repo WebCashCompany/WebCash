@@ -745,12 +745,8 @@ const TemplateGrid = ({ onTemplateSelect }) => {
                       </div>
 
                       <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
-                        <span>{template.pages.length} páginas</span>
-                        <div className="flex items-center gap-1">
-                          {[...Array(template.responsiveLevel)].map((_, i) => (
-                            <div key={i} className="w-1 h-3 rounded-full shadow-sm" style={{ backgroundColor: '#03af00', boxShadow: '0 1px 2px 0 rgba(3, 175, 0, 0.5)' }} />
-                          ))}
-                        </div>
+                       
+                       
                       </div>
                     </div>
 
