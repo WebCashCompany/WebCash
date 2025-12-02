@@ -65,6 +65,33 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
     }
   };
 
+  // =======================================================
+  // FUNÇÃO CORRIGIDA PARA SMOOTH SCROLL
+  // =======================================================
+  const handleSelectTemplateAndScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    e.preventDefault(); // Impede o "pulo" brusco padrão do link <a>
+
+    // 1. Executa a lógica de seleção
+    onSelectTemplate(template);
+    
+    // 2. Fecha o modal (Gatilho da animação de saída)
+    onClose();
+
+    // 3. Rola suavemente para a seção de contato
+    // Um pequeno timeout garante que a transição de fechamento do modal termine antes de rolar
+    setTimeout(() => {
+      const targetElement = document.querySelector('#contato');
+      if (targetElement) {
+        targetElement.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }
+    }, 150); 
+  };
+  // =======================================================
+
+
   return (
     <AnimatePresence>
       <motion.div
@@ -340,16 +367,18 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                   </ul>
                 </div>
 
+                {/* Bloco de Ação Corrigido: Substituído <motion.button> por <motion.a> com smooth scroll */}
                 <div className="space-y-3 pt-6 border-t border-gray-200 dark:border-gray-700 mt-auto">
-                  <motion.button
+                  <motion.a
+                    href="#contato" // Mantém o href para acessibilidade
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => onSelectTemplate(template)}
+                    onClick={handleSelectTemplateAndScroll} // MUDANÇA: Novo handler de smooth scroll
                     className="w-full flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[#03af00] to-[#028f00] text-white rounded-lg font-semibold hover:from-[#028f00] hover:to-[#028f00] transition-all duration-200 shadow-lg hover:shadow-[#03af00]/25" 
                   >
                     <MessageSquare size={20} className="mr-2" />
                     Solicitar Este Template
-                  </motion.button>
+                  </motion.a>
 
                   {template.demoUrl && (
                     <motion.a
