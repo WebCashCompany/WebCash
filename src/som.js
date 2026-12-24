@@ -1,6 +1,6 @@
 // Trilha da abertura sintetizada no navegador (nenhum arquivo de áudio). Só liga por clique.
-window.WC_SOM=(()=>{let c,m,ligado=false,zum;
-const abrir=()=>{if(c)return;c=new (window.AudioContext||webkitAudioContext)();m=c.createGain();m.gain.value=0;const k=c.createDynamicsCompressor();m.connect(k).connect(c.destination);
+export const WC_SOM=(()=>{let c,m,ligado=false,zum;
+const abrir=()=>{if(c)return;c=new (window.AudioContext||window.webkitAudioContext)();m=c.createGain();m.gain.value=0;const k=c.createDynamicsCompressor();m.connect(k).connect(c.destination);
   zum=c.createGain();zum.gain.value=.16;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=190;for(const h of [41.2,41.6,61.8,82.6]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=h;o.connect(f);o.start()}f.connect(zum).connect(m)};
 const env=(g,t,a,p,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
 const tom=(f0,f1,d,p,tp='sine',at=0)=>{const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);env(g,t,.01,p,d);o.connect(g).connect(m);o.start(t);o.stop(t+d+.1)};

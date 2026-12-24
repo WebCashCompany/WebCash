@@ -1,8 +1,8 @@
 // Shader único: estrela-letreiro, planetas, luas, órbitas e fundo num só passe.
-window.WC_VERT = `#version 300 es
+export const WC_VERT = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); gl_Position = vec4(p*2.-1., 0., 1.); }`;
 
-window.WC_FRAG = `#version 300 es
+export const WC_FRAG = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 uR; uniform float uT; uniform mat3 uM; uniform float uF; uniform vec2 uSh;

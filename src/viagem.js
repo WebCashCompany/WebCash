@@ -1,4 +1,13 @@
-{
+import { WC_VERT, WC_FRAG } from './planetas.glsl.js';
+import { WC_ATORES } from './atores.glsl.js';
+import { WC_SOM as Som } from './som.js';
+import { WC_WORD } from './marca.js';
+
+window.WC_OK=true;
+// links do site antigo continuam valendo
+const antigos={'webgym-ai':'webgym','david-barber':'david-barber',promoforia:'promoforia','ecommerce-minimal':'david-barber-site','blog-personal':'webnote','services-consultancy':'dpazz'};
+const pedido=antigos[new URLSearchParams(location.search).get('template')]||{'#sistemas':'projetos','#recursos':'planos','#precos':'planos'}[location.hash];
+if(pedido){document.documentElement.classList.remove('em-cena');history.replaceState(null,'','/#'+pedido);document.getElementById(pedido).scrollIntoView({behavior:'instant'})}
 const $=s=>document.querySelector(s), root=document.documentElement;
 const calmo=matchMedia('(prefers-reduced-motion: reduce)');
 const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t;
@@ -6,7 +15,6 @@ const suave=t=>{t=lim(t);return t*t*t*(t*(t*6-15)+10)}, entre=(x,a,b)=>suave((x-
 const V={add:(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
   uni:a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mix:(a,b,t)=>a.map((x,i)=>mix(x,b[i],t))};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-const Som=window.WC_SOM;
 
 /* ---------- planeta do visitante ---------- */
 const form=$('#form'), nome=$('#nome'), enviar=$('#enviar'), erro=$('#erro');
@@ -92,7 +100,7 @@ function montar(){
   paradas[CRIA]=paradaDe(MEU,1,ret?1.62:1.62);
   paradas[FIM]={c:[30,64,150],f:V.uni([60,-6,150]),s:[0,0],w:ret?.3:.12};
 }
-const secI=$('#inicio'),secP=$('#projetos'),secC=$('#seu-planeta'),solo=$('#solo'),arts=[...document.querySelectorAll('article')],rail=[...document.querySelectorAll('.rota a')];
+const secP=$('#projetos'),secC=$('#seu-planeta'),solo=$('#solo'),arts=[...document.querySelectorAll('article')],rail=[...document.querySelectorAll('.rota a')];
 let anc=[];
 function medir(){
   W=innerWidth;H=cv.clientHeight||innerHeight;asp=W/H;ret=W<=820;montar();
@@ -110,7 +118,7 @@ function progresso(){
 function irPara(i){scrollTo({top:anc[i]+1,behavior:calmo.matches?'auto':'smooth'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||root.classList.contains('nogl'))return;const i=P.findIndex(p=>'#'+p.id===a.hash);if(i>=0){e.preventDefault();irPara(i+1);history.replaceState(null,'',a.hash)}});
 
-const rot=P.map((p,i)=>{const a=document.createElement('a');a.href='#'+p.id;a.tabIndex=-1;a.textContent=p.n;$('#rotulos').append(a);return a});
+const rot=P.map(p=>{const a=document.createElement('a');a.href='#'+p.id;a.tabIndex=-1;a.textContent=p.n;$('#rotulos').append(a);return a});
 const S=new Float32Array(64),cA=new Float32Array(30),cB=new Float32Array(30),cC=new Float32Array(30);
 cA.set(hex('#02060a'));cB.set(hex('#0a121b'));cC.set([1,.6,.25]);
 P.forEach(p=>{cA.set(p.A,3*p.k);cB.set(p.B,3*p.k);cC.set(p.C,3*p.k)});
@@ -122,7 +130,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/in
 /* ---------- abertura ---------- */
 const IMP=9.7, FIMC=12.2, falas=[[.9,2.7,'Mais um setor vazio…'],[3.3,4.5,'Espera. O que é aquilo?'],[4.6,5.9,'Achei. É a WebCash!'],[6,7.1,'É pra lá que a gente vai.'],[7.35,9.4,'Torpedo ligado. Segura!']];
 const sons=[[2.9,'sinal'],[3.3,'fala'],[4.6,'fala'],[6,'fala'],[7.32,'botao'],[7.6,'dobra'],[IMP,'impacto']];
-let cena=-1, somN=0, falaI=-2, cenaT0=0;
+let cena=-1, somN=0, falaI=-2;
 const elC=$('#cena'),elF=$('#fala'),elM=$('.mira'),elCasco=$('.casco'),elPainel=$('.painel'),cmd=$('#cmd'),btSom=$('#som');
 const GLIFOS='ΔΨΞΛΩΣΦЖЧШѦҖ⌖⍜⍝⎔⏃⏚⌰⟟⋔';
 function comecar(foco){
@@ -185,7 +193,7 @@ function palcoAtores(dt){
       if(a.tp==='ovni'){const k=u<.38?.27*(1-Math.pow(1-u/.38,3)):u<.72?.27+(u-.38)*.06:.29+Math.pow((u-.72)/.28,3)*1.0, x=a.s>0?k:1-k, w=a.z*1.5,h=a.z*1.5, vx=u<.38?1-u/.38:u>.72?(u-.72)/.28*1.6:0;
         L.push({md:2,x:x*(W+w)-w*1.0+w*0,y:H*a.y+Math.sin(a.t*1.7)*9-(u>.72?Math.pow((u-.72)/.28,3)*H*.3:0),w,h,q:[0,-.75,2.1],gi:[0,a.s*vx*.42+Math.sin(a.t*2)*.05,entre(u,.4,.46)*(1-entre(u,.66,.72))]})}
       if(a.tp==='nave'){const w=a.z*2.1,h=a.z*.8,x=(a.s>0?u:1-u);L.push({md:3,x:x*(W+w)-w,y:H*mix(a.y,a.y+a.y2,suave(u)),w,h,q:[0,.02,1.05],gi:[a.s>0?.42:Math.PI-.42,.34+.12*Math.sin(a.t*.9),0]})}
-      if(a.tp==='esp'){const t=a.t,ent=entre(t,.25,.95)*(1-entre(t,a.d-.55,a.d-.15)),z=a.z, fora=a.s>0?W:-z, x=a.s>0?mix(W-z*.12,W-z*.74,ent):mix(-z*.88,-z*.26,ent), y=ret?H*.13:H*.36;
+      if(a.tp==='esp'){const t=a.t,ent=entre(t,.25,.95)*(1-entre(t,a.d-.55,a.d-.15)),z=a.z, x=a.s>0?mix(W-z*.12,W-z*.74,ent):mix(-z*.88,-z*.26,ent), y=ret?H*.13:H*.36;
         const cx=x+z/2,gx=lim(((mx*.5+.5)*W-cx)/(W*.5),-1,1),gy=lim((H*(.5-my*.5)-(y+z*.45))/(H*-.5),-1,1), g=Math.max(1-entre(t,.0,.75),entre(t,a.d-.7,a.d-.3),Math.abs(((t*.61+a.sd)%1.9)-.1)<.09?.75:0), pc=Math.max(0,1-Math.abs(((t+.2)%1.9)-.1)/.09);
         L.push({md:1,x,y,w:z,h:z,q:[0,-.32,1.72],cab:[a.s*.06-gx*.13,-gy*.16-.05,a.s*(.34+.06*Math.sin(t*1.3))],ol:[gx*.4,gy*.4+.08,pc,.55+.45*entre(t,1.1,1.3)*(1-entre(t,2.1,2.5))],ex:[0,0,0,.45+.55*entre(t,2,2.4)],gl:[g,a.sd]})}
     }}
@@ -212,7 +220,7 @@ function quadro(agora){
   ax+=(mx-ax)*.05;ay+=(my-ay)*.05;
   // órbitas: giram na tela principal e se alinham quando a viagem começa
   const solta=1-suave(p/.92);
-  P.forEach((q,i)=>{if(p<.04&&!parado)q.fi=volta(q.fi+dt*.085*Math.pow(P[0].r/q.r,1.5));const a=q.a0+q.fi*solta;q.p=[Math.cos(a)*q.r,0,Math.sin(a)*q.r]});
+  P.forEach(q=>{if(p<.04&&!parado)q.fi=volta(q.fi+dt*.085*Math.pow(P[0].r/q.r,1.5));const a=q.a0+q.fi*solta;q.p=[Math.cos(a)*q.r,0,Math.sin(a)*q.r]});
   P.forEach((q,i)=>{if(Math.abs(p-i-1)<1.3)paradas[i+1]=paradaDe(q,i%2?-1:1)});
   const i=Math.min(Math.floor(p),FIM-1), t=p-i, a=paradas[i], b=paradas[i+1], arco=Math.sin(Math.PI*t)*(i>=1?4.5:0);
   let c=V.add(V.mix(a.c,b.c,t),[0,arco,0]), f=V.uni(V.add(V.mix(a.f,b.f,t),[0,-arco*.05,0])), s=V.mix(a.s,b.s,t), lw=Math.exp(mix(Math.log(a.w),Math.log(b.w),t)), chama=1, warp=0, imp=[0,0], tp=[0,-3,0,0], hor=1;
@@ -273,5 +281,8 @@ if(gl&&preparar()){
   const ini=P.findIndex(q=>'#'+q.id===location.hash);if(ini>=0){const ir=()=>{medir();scrollTo({top:anc[ini+1]+1,behavior:'instant'})};ir();if(document.readyState!=='complete')addEventListener('load',()=>setTimeout(ir,60))}
   p=progresso();if(root.classList.contains('em-cena'))comecar();else{acabar();pedir()}
 }else{gl=null;semGL()}
-window.__wc={set cena(v){teste=v;if(v!==null)elC.hidden=false;pedir()},get p(){return p},get anc(){return anc},ator(x){proxEsp=proxOvni=proxNave=proxCom=1e9;atores.length=0;if(x)atores.push(x)},get atores(){return atores},get esc(){return esc},set esc(v){esc=v;dimensionar()}};
-}
+// diálogos de textos legais
+document.addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(b)document.getElementById(b.dataset.abre).showModal();else if(e.target.tagName==='DIALOG')e.target.close()});
+
+// ferramentas de teste, só no servidor local
+if(import.meta.env.DEV)window.__wc={set cena(v){teste=v;if(v!==null)elC.hidden=false;pedir()},get p(){return p},get anc(){return anc},ator(x){proxEsp=proxOvni=proxNave=proxCom=1e9;atores.length=0;if(x)atores.push(x)},get atores(){return atores},get esc(){return esc},set esc(v){esc=v;dimensionar()}};

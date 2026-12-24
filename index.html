@@ -1,16 +1,178 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/226414119?s=400&u=6645453081113cec86496aecde95a841251986a0e&v=4" />
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="WebCash - Crie sites profissionais com 1 clique. Templates modernos para todos os tipos de negócio." />
-    <meta name="keywords" content="templates, websites, criar site, design profissional, WebCash" />
-    <title>WebCash - Aplicações Web Profissionais</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>WebCash | Sistemas sob medida para o seu negócio</title>
+<link rel="canonical" href="https://webcash.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://webcash.vercel.app/">
+<meta property="og:title" content="WebCash | Sistemas sob medida para o seu negócio">
+<meta property="og:description" content="Sistemas sob medida para o seu negócio: gestão, agenda, loja virtual e automação. Veja os projetos da WebCash e monte o seu.">
+<meta property="og:image" content="https://webcash.vercel.app/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "WebCash Company", "url": "https://webcash.vercel.app/", "logo": "https://webcash.vercel.app/assets/logo.webp", "email": "webcashcompany@gmail.com", "telephone": "+55 11 95843-1653", "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"}, "sameAs": ["https://instagram.com/webcashcompany", "https://www.youtube.com/@WebCashLabs"]}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04080d">
+<meta name="description" content="Sistemas sob medida para o seu negócio: gestão, agenda, loja virtual e automação. Veja os projetos da WebCash e monte o seu.">
+<link rel="icon" href="/assets/logo.webp" type="image/webp">
+<link rel="preload" href="/assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/estilo.css">
+<script>{const r=document.documentElement;r.classList.add('js');let v;try{v=sessionStorage.getItem('wc-abertura')}catch{}
+if(!v&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('em-cena');setTimeout(()=>window.WC_OK||r.classList.remove('em-cena'),5000)}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3bea35"/><stop offset="1" stop-color="#0d9d10"/></linearGradient>
+<linearGradient id="ga"><stop stop-color="#49b8a4"/><stop offset=".45" stop-color="#d9a25a"/><stop offset="1" stop-color="#ffb14f"/></linearGradient>
+<linearGradient id="gb"><stop stop-color="#0c3346"/><stop offset="1" stop-color="#4d2508"/></linearGradient>
+<g id="globo"><path d="M-126-12A128 34 12 0 1 122 40" fill="none" stroke="url(#ga)" stroke-width="7" opacity=".55"/><circle r="90" fill="url(#gb)"/><g fill="none" stroke="#d8c3a2" stroke-width="3.2"><ellipse cy="-60" rx="67.1" ry="11.4"/><ellipse cy="-30" rx="84.9" ry="14.4"/><ellipse cy="0" rx="90.0" ry="15.3"/><ellipse cy="30" rx="84.9" ry="14.4"/><ellipse cy="60" rx="67.1" ry="11.4"/><path d="M0-90V90"/><ellipse rx="25.2" ry="90"/><ellipse rx="49.5" ry="90"/><ellipse rx="72.0" ry="90"/><circle r="90"/></g>
+<path d="M-126-12C-120 22 60 66 122 40" fill="none" stroke="url(#ga)" stroke-width="8"/><path d="M112-104q4 22 22 26-18 4-22 26-4-22-22-26 18-4 22-26z" fill="#ffc069"/></g></defs></svg>
+<a class="pular" href="#planos">Pular a viagem e ir para os planos</a>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<canvas id="atores" aria-hidden="true"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+<div id="cena" hidden>
+  <svg class="casco" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="cm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c131b"/><stop offset=".5" stop-color="#070b10"/><stop offset="1" stop-color="#040609"/></linearGradient>
+    <linearGradient id="cr"><stop stop-color="#5fc3f0"/><stop offset=".3" stop-color="#1c4a63"/><stop offset=".6" stop-color="#4a2c12"/><stop offset="1" stop-color="#ffab4a"/></linearGradient>
+    <linearGradient id="cp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16202a"/><stop offset=".16" stop-color="#0a1017"/><stop offset="1" stop-color="#030507"/></linearGradient>
+    <linearGradient id="vd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fd8ff" stop-opacity=".1"/><stop offset=".3" stop-color="#9fd8ff" stop-opacity="0"/><stop offset=".72" stop-color="#ffb464" stop-opacity="0"/><stop offset="1" stop-color="#ffb464" stop-opacity=".09"/></linearGradient></defs>
+    <path d="M150 90Q800 22 1450 90L1552 610Q800 742 48 610Z" fill="url(#vd)"/>
+    <path fill-rule="evenodd" fill="url(#cm)" d="M-80-80H1680V980H-80ZM150 90L48 610Q800 742 1552 610L1450 90Q800 22 150 90Z"/>
+    <path d="M150 90Q800 22 1450 90L1552 610Q800 742 48 610Z" fill="none" stroke="#020406" stroke-width="26"/>
+    <path d="M150 90Q800 22 1450 90L1552 610Q800 742 48 610Z" fill="none" stroke="url(#cr)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <path d="M128 74Q800 2 1472 74L1578 622Q800 760 22 622Z" fill="none" stroke="url(#cr)" stroke-width="1" opacity=".45" vector-effect="non-scaling-stroke"/>
+    <path d="M478 52L372 672H404L500 50ZM1122 52L1228 672H1196L1100 50Z" fill="url(#cm)"/>
+    <path d="M500 50L404 672M1100 50L1196 672" stroke="url(#cr)" stroke-width="2" opacity=".8" vector-effect="non-scaling-stroke"/>
+    <path d="M-80 748Q800 640 1680 748V980H-80Z" fill="url(#cp)"/><path d="M-80 748Q800 640 1680 748" fill="none" stroke="url(#cr)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="painel" aria-hidden="true">
+    <svg class="radar" viewBox="-100 -100 200 200"><circle r="96" fill="#04121a" stroke="#2c7796"/><circle r="64" fill="none" stroke="#1c4a63"/><circle r="32" fill="none" stroke="#1c4a63"/><path d="M-96 0H96M0-96V96" stroke="#1c4a63"/><path class="varre" d="M0 0L0-96A96 96 0 0 1 68-68Z" fill="#5fc3f0" opacity=".35"/><g class="eco"><circle cx="-38" cy="-44" r="6" fill="#2be321"/><circle cx="-38" cy="-44" r="14" fill="none" stroke="#2be321"/></g></svg>
+    <div class="telas"><p><b id="dist">420</b><span>distância</span></p><p><b id="vel">0,2</b><span>velocidade</span></p><div class="onda"></div></div>
+  </div>
+  <div class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Sinal encontrado</span></div>
+  <p id="fala"><b>Piloto</b><span aria-hidden="true"></span><span class="sr" role="status"></span></p>
+</div>
+<div id="tarja" aria-hidden="true"></div>
+<div id="cmd" hidden><button type="button" id="som" aria-pressed="false">Ligar som</button><button type="button" id="pula">Pular abertura</button></div>
+<header>
+  <a href="#inicio" class="logo" aria-label="WebCash, início"><svg class="marca" viewBox="-1750 -1720 11827 1940" aria-hidden="true"><use href="#globo" transform="translate(-820,-750) scale(8.6)"/><path d="M1723 0H1396L1115 -923L834 0H507L19 -1500H389L670 -570L951 -1500H1279L1559 -573L1839 -1500H2209ZM2244 0V-1500H3228V-1193H2596V-906H3188V-599H2596V-307H3238V0ZM3355 0V-1500H3918Q4168 -1500 4306 -1396Q4443 -1292 4443 -1104Q4443 -994 4393 -909Q4342 -824 4256 -778Q4381 -739 4450 -648Q4520 -557 4520 -424Q4520 -295 4457 -200Q4394 -105 4279 -52Q4165 0 4009 0ZM3707 -884H3896Q3990 -884 4043 -925Q4096 -967 4096 -1041Q4096 -1111 4043 -1152Q3989 -1193 3894 -1193H3707ZM3707 -307H3919Q3994 -307 4048 -327Q4102 -346 4131 -382Q4160 -419 4160 -469Q4160 -519 4134 -554Q4108 -588 4059 -607Q4010 -625 3940 -625H3707ZM5903 -187Q5798 -85 5654 -27Q5510 30 5340 30Q5169 30 5024 -28Q4879 -87 4772 -192Q4665 -298 4606 -440Q4547 -582 4547 -750Q4547 -918 4606 -1060Q4665 -1202 4772 -1308Q4879 -1413 5024 -1472Q5169 -1530 5340 -1530Q5509 -1530 5652 -1472Q5795 -1415 5901 -1312L5655 -1065Q5598 -1139 5515 -1181Q5432 -1223 5334 -1223Q5243 -1223 5165 -1187Q5087 -1151 5029 -1087Q4971 -1023 4939 -937Q4907 -851 4907 -751Q4907 -649 4939 -563Q4971 -478 5029 -413Q5087 -349 5165 -313Q5243 -277 5334 -277Q5432 -277 5515 -319Q5597 -361 5655 -435ZM6263 0H5894L6486 -1500H6856L7447 0H7078L6968 -295H6373ZM6486 -602H6856L6671 -1094ZM7410 -167 7576 -435Q7647 -379 7711 -343Q7775 -308 7837 -291Q7899 -274 7963 -274Q8033 -274 8084 -293Q8134 -311 8161 -345Q8189 -379 8189 -426Q8189 -481 8152 -520Q8115 -558 8054 -588Q7994 -617 7923 -646Q7851 -676 7776 -711Q7702 -746 7640 -797Q7578 -847 7539 -919Q7501 -991 7501 -1094Q7501 -1230 7570 -1328Q7638 -1425 7757 -1478Q7877 -1530 8028 -1530Q8138 -1530 8257 -1501Q8377 -1472 8498 -1411L8361 -1128Q8289 -1172 8205 -1197Q8122 -1223 8050 -1223Q7993 -1223 7951 -1207Q7908 -1190 7885 -1160Q7861 -1130 7861 -1090Q7861 -1039 7897 -1001Q7934 -964 7993 -934Q8052 -904 8121 -873Q8194 -842 8270 -804Q8345 -766 8408 -714Q8472 -663 8510 -591Q8549 -519 8549 -418Q8549 -285 8477 -183Q8406 -82 8277 -26Q8149 30 7979 30Q7822 30 7677 -20Q7533 -71 7410 -167ZM8978 0H8626V-1500H8978V-892H9564V-1500H9916V0H9564V-584H8978Z" fill="url(#gv)"/></svg></a>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#seu-planeta">Crie o seu</a><a href="#planos">Planos</a></nav>
+  <a class="btn mini" href="https://wa.me/5511958431653?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20sistemas%20da%20WebCash." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+<main>
+<section id="inicio" class="abre">
+  <div class="fallback"><svg class="lockup" viewBox="-100 -5750 10227 5850" aria-hidden="true"><use href="#globo" transform="translate(5013.5,-3700) scale(21)"/><path d="M1723 0H1396L1115 -923L834 0H507L19 -1500H389L670 -570L951 -1500H1279L1559 -573L1839 -1500H2209ZM2244 0V-1500H3228V-1193H2596V-906H3188V-599H2596V-307H3238V0ZM3355 0V-1500H3918Q4168 -1500 4306 -1396Q4443 -1292 4443 -1104Q4443 -994 4393 -909Q4342 -824 4256 -778Q4381 -739 4450 -648Q4520 -557 4520 -424Q4520 -295 4457 -200Q4394 -105 4279 -52Q4165 0 4009 0ZM3707 -884H3896Q3990 -884 4043 -925Q4096 -967 4096 -1041Q4096 -1111 4043 -1152Q3989 -1193 3894 -1193H3707ZM3707 -307H3919Q3994 -307 4048 -327Q4102 -346 4131 -382Q4160 -419 4160 -469Q4160 -519 4134 -554Q4108 -588 4059 -607Q4010 -625 3940 -625H3707ZM5903 -187Q5798 -85 5654 -27Q5510 30 5340 30Q5169 30 5024 -28Q4879 -87 4772 -192Q4665 -298 4606 -440Q4547 -582 4547 -750Q4547 -918 4606 -1060Q4665 -1202 4772 -1308Q4879 -1413 5024 -1472Q5169 -1530 5340 -1530Q5509 -1530 5652 -1472Q5795 -1415 5901 -1312L5655 -1065Q5598 -1139 5515 -1181Q5432 -1223 5334 -1223Q5243 -1223 5165 -1187Q5087 -1151 5029 -1087Q4971 -1023 4939 -937Q4907 -851 4907 -751Q4907 -649 4939 -563Q4971 -478 5029 -413Q5087 -349 5165 -313Q5243 -277 5334 -277Q5432 -277 5515 -319Q5597 -361 5655 -435ZM6263 0H5894L6486 -1500H6856L7447 0H7078L6968 -295H6373ZM6486 -602H6856L6671 -1094ZM7410 -167 7576 -435Q7647 -379 7711 -343Q7775 -308 7837 -291Q7899 -274 7963 -274Q8033 -274 8084 -293Q8134 -311 8161 -345Q8189 -379 8189 -426Q8189 -481 8152 -520Q8115 -558 8054 -588Q7994 -617 7923 -646Q7851 -676 7776 -711Q7702 -746 7640 -797Q7578 -847 7539 -919Q7501 -991 7501 -1094Q7501 -1230 7570 -1328Q7638 -1425 7757 -1478Q7877 -1530 8028 -1530Q8138 -1530 8257 -1501Q8377 -1472 8498 -1411L8361 -1128Q8289 -1172 8205 -1197Q8122 -1223 8050 -1223Q7993 -1223 7951 -1207Q7908 -1190 7885 -1160Q7861 -1130 7861 -1090Q7861 -1039 7897 -1001Q7934 -964 7993 -934Q8052 -904 8121 -873Q8194 -842 8270 -804Q8345 -766 8408 -714Q8472 -663 8510 -591Q8549 -519 8549 -418Q8549 -285 8477 -183Q8406 -82 8277 -26Q8149 30 7979 30Q7822 30 7677 -20Q7533 -71 7410 -167ZM8978 0H8626V-1500H8978V-892H9564V-1500H9916V0H9564V-584H8978Z" fill="url(#gv)"/></svg></div>
+  <div class="txtabre">
+    <h1><span>Todo negócio é um mundo.</span> <span>A gente constrói o sistema dele.</span></h1>
+    <p>Gestão, agenda, loja e automação feitos sob medida para quem empreende.</p>
+    <p class="acts"><a class="btn" href="#seu-planeta">Criar meu planeta</a><a class="txt" href="#projetos">Explorar os projetos</a></p>
+  </div>
+</section>
+<section id="projetos" aria-labelledby="tp">
+  <div class="palco">
+    <nav class="rota" aria-label="Projetos"><h2 id="tp">Escolha o destino</h2><ul><li><a href="#bookweb" style="--a:#fbc9a4;--b:#a5281c"><i></i><span>BookWeb</span></a></li><li><a href="#nossa-casa" style="--a:#9fb595;--b:#3f5342"><i></i><span>Nossa Casa</span></a></li><li><a href="#webgym" style="--a:#35c4ff;--b:#0a2a48"><i></i><span>WebGym</span></a></li><li><a href="#david-barber" style="--a:#e8ecf2;--b:#b3202c"><i></i><span>David Barber, gestão</span></a></li><li><a href="#promoforia" style="--a:#ff8a2a;--b:#3a1004"><i></i><span>Promoforia</span></a></li><li><a href="#david-barber-site" style="--a:#ffcf70;--b:#7a4310"><i></i><span>David Barber, site</span></a></li><li><a href="#webnote" style="--a:#f3e6cc;--b:#5b6d80"><i></i><span>WebNote</span></a></li><li><a href="#dpazz" style="--a:#4f9fc4;--b:#0a2c42"><i></i><span>D’pazz Imports</span></a></li></ul></nav>
+    <article id="bookweb" class="esq">
+      <h3>BookWeb</h3>
+      <p class="lead">Agenda, clientes e financeiro em um só lugar.</p>
+      <figure><img src="/assets/bookweb.webp" alt="Tela de entrada do BookWeb, com um calendário de mesa" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Para quem vive de hora marcada: beleza, estética, pet, tatuagem, fotografia, odontologia. Do agendamento ao dinheiro no caixa.</p>
+      <p class="acts"><a class="btn cobre" href="https://www.bookweb.tech/" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> BookWeb (nova aba)</span></a></p>
+    </article>
+    <article id="nossa-casa" class="dir">
+      <h3>Nossa Casa</h3>
+      <p class="lead">O lar novo, planejado a dois.</p>
+      <figure><img src="/assets/nossacasa.webp" alt="Tela de entrada do Nossa Casa, com duas chaves formando um telhado" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Ajuda casais a planejar, comprar e financiar a casa nova juntos, em um só lugar.</p>
+      <p class="acts"><a class="btn cobre" href="https://nossacasa27.vercel.app/" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> Nossa Casa (nova aba)</span></a></p>
+    </article>
+    <article id="webgym" class="esq">
+      <h3>WebGym</h3>
+      <p class="lead">Treino e dieta com um personal que nunca dorme.</p>
+      <figure><img src="/assets/webgym.webp" alt="Tela de entrada do WebGym" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Treinador digital com inteligência artificial (Google Gemini). Monta treinos, acompanha a dieta e registra o progresso.</p>
+      <p class="acts"><a class="btn cobre" href="https://webgymbeta.netlify.app/login" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> WebGym (nova aba)</span></a><a class="txt" href="https://youtu.be/vrvd4c6wmXo" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> WebGym (nova aba)</span></a></p>
+    </article>
+    <article id="david-barber" class="dir">
+      <h3>David Barber, gestão</h3>
+      <p class="lead">A barbearia inteira em um painel.</p>
+      <figure><img src="/assets/barber.webp" alt="Tela de entrada do sistema David Barber" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Sistema administrativo para barbearias: agenda em tempo real, clientes, serviços e financeiro no mesmo lugar.</p>
+      <p class="acts"><a class="btn cobre" href="https://davidbarbersystem.netlify.app/login" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> David Barber, gestão (nova aba)</span></a><a class="txt" href="https://youtu.be/I5HKCaMNmT8" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> David Barber, gestão (nova aba)</span></a></p>
+    </article>
+    <article id="promoforia" class="esq">
+      <h3>Promoforia</h3>
+      <p class="lead">As ofertas quentes, reunidas em um só lugar.</p>
+      <figure><img src="/assets/promoforia.webp" alt="Página inicial da Promoforia" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Vitrine que junta promoções de grandes lojas, com busca, categorias e página de detalhes.</p>
+      <p class="acts"><a class="btn cobre" href="https://promoforia.netlify.app/" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> Promoforia (nova aba)</span></a><a class="txt" href="https://youtu.be/ZXOcyJeiE9E" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> Promoforia (nova aba)</span></a></p>
+    </article>
+    <article id="david-barber-site" class="dir">
+      <h3>David Barber, site</h3>
+      <p class="lead">O cliente agenda o corte sozinho.</p>
+      <figure><img src="/assets/barberlp.webp" alt="Página inicial do site David Barber" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>A porta de entrada da barbearia: serviços, equipe e reserva de horário direto pelo site.</p>
+      <p class="acts"><a class="btn cobre" href="https://davidbarber.netlify.app" target="_blank" rel="noopener">Abrir o projeto<span class="sr"> David Barber, site (nova aba)</span></a><a class="txt" href="https://youtu.be/X_dg80QovFA" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> David Barber, site (nova aba)</span></a></p>
+    </article>
+    <article id="webnote" class="esq">
+      <h3>WebNote</h3>
+      <p class="lead">Os setores conversando na mesma página.</p>
+      <figure><img src="/assets/webnote.webp" alt="Arte do projeto WebNote" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>Comunicação entre setores: lembretes de tarefas, recados entre funcionários e relatórios mais ágeis.</p>
+      <p class="acts"><a class="btn cobre" href="https://youtu.be/XQDl3hjicGA" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> WebNote (nova aba)</span></a></p>
+    </article>
+    <article id="dpazz" class="dir">
+      <h3>D’pazz Imports</h3>
+      <p class="lead">Loja de importados, do clique à entrega.</p>
+      <figure><img src="/assets/dpazz.webp" alt="Arte do projeto D’pazz Imports" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p>E-commerce completo: compra online, pagamento integrado, controle de estoque e integração com Correios e WhatsApp.</p>
+      <p class="acts"><a class="btn cobre" href="https://youtu.be/r3u2SRcnpmU" target="_blank" rel="noopener">Ver em vídeo<span class="sr"> D’pazz Imports (nova aba)</span></a></p>
+    </article>
+  </div>
+</section>
+<section id="seu-planeta" class="cria">
+  <form id="form" novalidate>
+    <h2>Agora, o seu</h2>
+    <p class="lead">Digite o nome do negócio e um planeta nasce dele. Mudou o nome, mudou o planeta.</p>
+    <label class="campo" for="nome">Nome do negócio</label>
+    <input id="nome" name="nome" type="text" maxlength="24" autocomplete="organization" placeholder="Ex.: Estúdio Aurora" aria-describedby="erro">
+    <p id="erro" role="alert"></p>
+    <fieldset class="cores"><legend>Cor da marca</legend><label><input type="radio" name="cor" id="cor-0" value="Verde" data-hex="#22e01a"><i style="--c:#22e01a"></i><span>Verde</span></label><label><input type="radio" name="cor" id="cor-1" value="Ciano" data-hex="#22c9e6"><i style="--c:#22c9e6"></i><span>Ciano</span></label><label><input type="radio" name="cor" id="cor-2" value="Âmbar" data-hex="#ffb020" checked><i style="--c:#ffb020"></i><span>Âmbar</span></label><label><input type="radio" name="cor" id="cor-3" value="Coral" data-hex="#ff5a45"><i style="--c:#ff5a45"></i><span>Coral</span></label><label><input type="radio" name="cor" id="cor-4" value="Rosa" data-hex="#ff5fa8"><i style="--c:#ff5fa8"></i><span>Rosa</span></label><label><input type="radio" name="cor" id="cor-5" value="Gelo" data-hex="#cfe6ee"><i style="--c:#cfe6ee"></i><span>Gelo</span></label></fieldset>
+    <fieldset class="mods"><legend>O que o sistema precisa ter? Cada item vira uma lua.</legend><label><input type="checkbox" name="mod" id="mod-0" value="Agenda" checked><span>Agenda</span></label><label><input type="checkbox" name="mod" id="mod-1" value="Clientes"><span>Clientes</span></label><label><input type="checkbox" name="mod" id="mod-2" value="Financeiro" checked><span>Financeiro</span></label><label><input type="checkbox" name="mod" id="mod-3" value="Loja virtual"><span>Loja virtual</span></label><label><input type="checkbox" name="mod" id="mod-4" value="Relatórios"><span>Relatórios</span></label><label><input type="checkbox" name="mod" id="mod-5" value="IA e automação"><span>IA e automação</span></label></fieldset>
+    <a class="btn" id="enviar" href="https://wa.me/5511958431653?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20sistemas%20da%20WebCash." target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <p class="nota" id="resumo" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<div id="solo">
+<section id="planos">
+  <h2>Três pontos de partida</h2>
+  <p class="lead">O plano é a base. O sistema é ajustado ao seu negócio.</p>
+  <ul class="planos"><li style="--a:#7fc4e8;--b:#0d3148"><i class="astro" aria-hidden="true"></i><h3>Gerenciamentos</h3><p>Para organizar a operação</p><p class="preco">R$ 97<small> por mês</small></p><ul><li>Dashboard administrativo</li><li>Gestão de clientes</li><li>Controle de pedidos</li><li>Relatórios personalizados</li><li>Backup automático</li><li>Multiusuários</li></ul><a class="btn vazado" href="https://wa.me/5511958431653?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20plano%20Gerenciamentos." target="_blank" rel="noopener">Falar sobre este plano<span class="sr">: Gerenciamentos</span></a></li><li style="--a:#ffbe6b;--b:#6b3409"><i class="astro" aria-hidden="true"></i><h3>E-commerce</h3><p>Para vender online</p><p class="preco">R$ 197<small> por mês</small></p><ul><li>Loja virtual completa</li><li>Carrinho e pagamento</li><li>Gestão de estoque</li><li>Cupons e promoções</li><li>Painel do vendedor</li><li>Integração com marketplace</li></ul><a class="btn vazado" href="https://wa.me/5511958431653?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20plano%20E-commerce." target="_blank" rel="noopener">Falar sobre este plano<span class="sr">: E-commerce</span></a></li><li style="--a:#f4e9d8;--b:#4b4f57"><i class="astro" aria-hidden="true"></i><h3>Automações e IA</h3><p>Para tirar trabalho da sua mão</p><p class="preco">R$ 497<small> por mês</small></p><ul><li>Chatbot com IA</li><li>Automação de marketing</li><li>Análise preditiva</li><li>Integração com APIs</li><li>Fluxos automatizados</li><li>Consultoria especializada</li></ul><a class="btn vazado" href="https://wa.me/5511958431653?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20plano%20Automa%C3%A7%C3%B5es%20e%20IA." target="_blank" rel="noopener">Falar sobre este plano<span class="sr">: Automações e IA</span></a></li></ul>
+  <p class="nota">Prefere comprar o sistema em vez de assinar? <a href="https://wa.me/5511958431653?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20sistemas%20da%20WebCash." target="_blank" rel="noopener">Peça um orçamento</a>.</p>
+</section>
+<section id="duvidas">
+  <h2>Antes de decolar</h2>
+  <div><details><summary>Qual a diferença entre mensalidade e compra?</summary><p>Na mensalidade, você usa o sistema em nuvem com atualizações automáticas. Na compra, o sistema é seu e fica hospedado onde você preferir.</p></details><details><summary>Dá para personalizar tudo?</summary><p>Sim. Os sistemas são adaptados às necessidades específicas do seu negócio.</p></details><details><summary>Como funciona o suporte?</summary><p>Há suporte técnico em todos os planos, com níveis de prioridade e canais diferentes em cada um.</p></details><details><summary>Vou aprender a usar?</summary><p>Sim. Você recebe documentação e tutoriais em vídeo. Planos superiores incluem treinamento para a equipe.</p></details></div>
+</section>
+<footer id="contato">
+  <img src="/assets/logo.webp" alt="WebCash Company 2025" width="342" height="350" loading="lazy">
+  <div>
+    <h2>Bora construir o seu?</h2>
+    <p><a href="https://wa.me/5511958431653?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20sistemas%20da%20WebCash." target="_blank" rel="noopener">(11) 95843-1653</a><a href="mailto:webcashcompany@gmail.com">webcashcompany@gmail.com</a></p>
+    <p><a href="https://instagram.com/webcashcompany" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@WebCashLabs" target="_blank" rel="noopener">YouTube</a><button type="button" id="rever">Rever a abertura</button></p>
+    <p class="legal"><button type="button" data-abre="d-sobre">Sobre nós</button><button type="button" data-abre="d-termos">Termos de uso</button><button type="button" data-abre="d-priv">Privacidade</button><button type="button" data-abre="d-lgpd">LGPD</button></p>
+    <p>São Paulo, SP</p>
+  </div>
+</footer>
+</div>
+<dialog id="d-sobre" aria-labelledby="d-sobre-t"><h2 id="d-sobre-t">Sobre a WebCash Company</h2><h3>Nossa missão</h3><p>A WebCash nasceu com a missão de transformar a gestão de pequenos e médios negócios através de sistemas intuitivos e acessíveis.</p><h3>Nossa história</h3><p>Fundada em <strong>2025</strong>, em São Paulo.</p><h3>Valores</h3><ul><li><strong>Inovação:</strong> buscamos sempre a melhor solução tecnológica.</li><li><strong>Transparência:</strong> clareza em nossos termos e comunicação.</li><li><strong>Foco no cliente:</strong> o sucesso do nosso cliente é a nossa prioridade.</li></ul><form method="dialog"><button class="btn cobre">Fechar</button></form></dialog>
+<dialog id="d-termos" aria-labelledby="d-termos-t"><h2 id="d-termos-t">Termos de uso e licença de software</h2><h3>1. Aceitação dos termos</h3><p>Ao acessar ou utilizar qualquer um dos sistemas da WebCash, você concorda integralmente com estes Termos.</p><h3>2. Licença de uso</h3><p>A WebCash concede a você uma licença limitada, não exclusiva e intransferível.</p><form method="dialog"><button class="btn cobre">Fechar</button></form></dialog>
+<dialog id="d-priv" aria-labelledby="d-priv-t"><h2 id="d-priv-t">Política de privacidade</h2><h3>1. Coleta de dados pessoais</h3><p>Coletamos dados de identificação para operar e aprimorar nossos serviços.</p><h3>2. Segurança</h3><p>Seus dados são armazenados em servidores seguros com criptografia.</p><form method="dialog"><button class="btn cobre">Fechar</button></form></dialog>
+<dialog id="d-lgpd" aria-labelledby="d-lgpd-t"><h2 id="d-lgpd-t">Direitos do titular (LGPD)</h2><ul><li><strong>Acesso e confirmação:</strong> solicitar acesso aos dados.</li><li><strong>Retificação:</strong> corrigir dados incorretos.</li><li><strong>Anonimização:</strong> solicitar anonimização de dados desnecessários.</li></ul><form method="dialog"><button class="btn cobre">Fechar</button></form></dialog>
+<script type="module" src="/src/viagem.js"></script>
+</body>
 </html>

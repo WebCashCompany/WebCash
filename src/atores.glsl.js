@@ -1,5 +1,5 @@
 // Personagens em 3D por raymarching: piloto, alien que espia, OVNI e nave.
-window.WC_ATORES = `#version 300 es
+export const WC_ATORES = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec4 uV;            // retângulo em px: x, y, largura, altura
