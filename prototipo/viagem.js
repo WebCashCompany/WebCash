@@ -23,13 +23,13 @@ function lerForm(){
   const msg=`Olá! Montei meu planeta no site da WebCash.\nNegócio: ${n||'(a definir)'}\nCor: ${cor.value}\nO sistema precisa ter: ${mods.join(', ')||'quero ajuda para decidir'}`;
   enviar.href='https://wa.me/5511958431653?text='+encodeURIComponent(msg);
   $('#resumo').textContent=n?`Planeta ${n}, ${mods.length?mods.length+(mods.length>1?' luas':' lua'):'sem luas'}. A mensagem já vai pronta, é só enviar.`:'A mensagem já vai pronta com as suas escolhas.';
-  if(n)erro.textContent='';
+  if(n){erro.textContent='';nome.removeAttribute('aria-invalid')}
   try{localStorage.setItem('wc-planeta',JSON.stringify({n:nome.value,c:cor.id,m:[...form.querySelectorAll('[name=mod]:checked')].map(e=>e.id)}))}catch{}
 }
 try{const g=JSON.parse(localStorage.getItem('wc-planeta'));if(g){nome.value=g.n||'';const c=document.getElementById(g.c);if(c)c.checked=true;form.querySelectorAll('[name=mod]').forEach(e=>e.checked=g.m.includes(e.id))}}catch{}
 form.addEventListener('input',lerForm);
 form.addEventListener('submit',e=>{e.preventDefault();enviar.click()});
-enviar.addEventListener('click',e=>{if(!nome.value.trim()){e.preventDefault();erro.textContent='Digite o nome do negócio para batizar o planeta.';nome.focus()}});
+enviar.addEventListener('click',e=>{if(!nome.value.trim()){e.preventDefault();erro.textContent='Digite o nome do negócio para batizar o planeta.';nome.setAttribute('aria-invalid','true');nome.focus()}});
 
 /* ---------- WebGL ---------- */
 const cv=$('#ceu'); let gl=null, U={}, prog=null;
