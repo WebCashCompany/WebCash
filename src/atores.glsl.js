@@ -38,15 +38,17 @@ const partes = [
   float t=cap(p,vec3(0,-.85,-.08),vec3(0,-1.7,-.1),.2,.25); r.x=r.y<1.5?smin(r.x,t,.14):min(r.x,t);
   r=mi(r,vec2(tor(p-vec3(0,-1.62,-.08),.42,.12),5.));
   float s=smin(el(p-vec3(0,-2.75,-.1),vec3(.98,1.15,.62)),cap(p,vec3(-.72,-2.08,-.08),vec3(.72,-2.08,-.08),.33,.33),.3);
+  const vec3 C2=vec3(1.38,-2.78,.42), M2=vec3(1.02,-2.86,1.12);           // braço esquerdo: segura o manche
   s=smin(s,cap(p,vec3(-.88,-2.1,-.05),uCo,.27,.21),.12); s=smin(s,cap(p,uCo,uMao,.2,.15),.06);
-  s=smin(s,cap(p,vec3(.88,-2.1,-.05),vec3(1.25,-3.1,.3),.27,.21),.12);
-  r=mi(r,vec2(s,3.)); vec3 dir=normalize(uMao-uCo); r=mi(r,vec2(length(vec2(length(p-uMao+dir*.03-dir*dot(p-uMao,dir))-.17,dot(p-uMao,dir)+.02))-.05,5.));
-  vec3 up=normalize(cross(dir,vec3(.3,.1,1.))), si=cross(dir,up); vec3 m=uMao+dir*.18;
-  float g=el(p-m,vec3(.18)); float pt=uEx.x;
-  g=smin(g,cap(p,m+up*.09,m+up*.1+dir*mix(.22,.62,pt),.07,.052),.05);
-  for(int i=0;i<2;i++){ vec3 b=m+up*(-.01-.1*float(i))+si*.03; g=smin(g,cap(p,b,b+dir*mix(.24,.14,pt)+si*.12*pt,.068,.06),.04); }
-  g=smin(g,cap(p,m+si*.1,m+si*.2+dir*.14+up*.05,.06,.05),.05);
-  r=mi(r,vec2(g,4.));
+  s=smin(s,cap(p,vec3(.88,-2.1,-.05),C2,.27,.21),.12); s=smin(s,cap(p,C2,M2,.2,.15),.06);
+  r=mi(r,vec2(s,3.)); vec3 d1=normalize(uMao-uCo), d2=normalize(M2-C2), e1=p-uMao, e2=p-M2; bool esq=length(e2)<length(e1); // uma só mão no código, espelhada
+  vec3 dir=esq?d2:d1, m0=esq?e2:e1; float pt=esq?0.:uEx.x, fc=esq?1.:uEx.y*0.;
+  r=mi(r,vec2(length(vec2(length(m0+dir*.03-dir*dot(m0,dir))-.17,dot(m0,dir)+.02))-.05,5.));
+  vec3 up=normalize(cross(dir,vec3(.3,.1,1.))), si=cross(dir,up)*(esq?-1.:1.), m=m0-dir*.18; if(esq) up=-up; if(up.y<0.) up=-up;
+  float g=el(m,vec3(.185)); g=smin(g,cap(m,up*.09,up*.1+dir*mix(.22,.62,pt)-up*fc*.05,.07,.052),.05);
+  for(int i=0;i<2;i++){ vec3 b=up*(-.01-.1*float(i))+si*.03; g=smin(g,cap(m,b,b+dir*mix(.24,.14,pt)+si*.12*pt,.068,.06),.04); }
+  g=smin(g,cap(m,si*.1,si*.2+dir*.14+up*.05,.06,.05),.05); r=mi(r,vec2(g,4.));
+  r=mi(r,vec2(cap(p,vec3(.86,-3.7,1.36),vec3(.93,-2.72,1.34),.085,.075),7.)); r=mi(r,vec2(length(p-vec3(.935,-2.64,1.34))-.115,6.));
   vec3 q=p-vec3(-1.95,-3.28,.75); float ba=max(length(q.xz)-.56,abs(q.y)-.2)-.05; r=mi(r,vec2(ba,7.)); r=mi(r,vec2(tor(q-vec3(0,.25,0),.44,.05),5.));
   r=mi(r,vec2(max(el(q-vec3(0,.2-.16*uEx.y,0),vec3(.37,.3,.37)),-q.y),6.));
   return r;

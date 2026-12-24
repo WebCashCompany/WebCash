@@ -39,7 +39,7 @@ export function criarMotor(canvas, alpha, aoPerder) {
     gl.useProgram(e.pr); atual = nome;
     for (let i = 0, n = gl.getProgramParameter(e.pr, gl.ACTIVE_UNIFORMS); i < n; i++) {
       const a = gl.getActiveUniform(e.pr, i), k = a.name.replace('[0]', ''), l = gl.getUniformLocation(e.pr, a.name);
-      if (a.type === gl.SAMPLER_2D || a.type === gl.SAMPLER_3D) gl.uniform1i(l, { uTx: 0, uNm: 1, uRd: 2 }[k]);
+      if (a.type === gl.SAMPLER_2D || a.type === gl.SAMPLER_3D) gl.uniform1i(l, { uTx: 0, uNm: 1, uRd: 2, uAr: 3 }[k]);
       else e.u[k] = a.type === gl.FLOAT_MAT3 ? v => gl.uniformMatrix3fv(l, false, v) : v => gl['uniform' + T[a.type]](l, typeof v === 'number' ? [v] : v);
     }
     return e.ok = true;
