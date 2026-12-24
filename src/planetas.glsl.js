@@ -42,7 +42,7 @@ void main(){
   float to=uO.y/(abs(rd.y)>1e-4?rd.y:1e-4); vec3 p=rd*to-uO; float r=length(p.xz), w=max(fwidth(r),1e-4), ln=0.;
   for(int i=0;i<9;i++) ln+=smoothstep(1.5,.4,abs(r-uOr[i])/w)*(i==8?.4:1.);
   if(to>0.) col+=mix(vec3(.2,.5,.68),vec3(.85,.5,.2),smoothstep(-20.,20.,dot(p,uM[0])))*ln*uOrb*smoothstep(210.,40.,to)*smoothstep(6.,.6,w);
-  if(uW.w>.5) col+=mix(duo((uv.x-uW.x)*.8)*.55,vec3(.02,.5,.08),.45)*exp(-length((uv-uW.xy)*vec2(.55,1.))/uW.z*3.4)*.6*uFl;
+  if(uW.w>.5) col+=mix(duo((uv.x-uW.x)*.8)*.55,vec3(.02,.5,.08),.45)*exp(-length((uv-uW.xy)*vec2(.55,1.))/uW.z*mix(4.6,3.4,step(uR.x,uR.y)))*mix(.42,.6,step(uR.x,uR.y))*uFl;
   o=vec4(tom(col,uv),1.);
 }`;
 
@@ -72,9 +72,10 @@ void main(){ vec2 uv=UV(), st=(uL-uv)/24.*.94, q=uv+st*h2(gl_FragCoord.xy); floa
 export const NOME = BASE + `
 uniform float uTA; uniform sampler2D uTx;
 float word(vec2 q,float l){ vec2 t=(q-uW.xy)/uW.z; return textureLod(uTx,vec2(t.x*.5+.5,.5-t.y*.5/uTA),l).r; }
-void main(){ vec2 uv=UV(), lq=(uv-uW.xy)/uW.z, d=vec2(.004,-.005)*uW.z*2.; float t=word(uv,0.), e1=t-word(uv+d,1.), e2=t-word(uv-d,1.);
-  vec3 c=mix(vec3(.0,.42,.02),vec3(.05,.95,.07),smoothstep(-.17,.16,lq.y)); c+=max(e1,0.)*vec3(-.02,-.2,-.02)+max(e2,0.)*mix(vec3(.25,.9,.5),vec3(1.2,1.1,.3),smoothstep(-.8,.8,lq.x));
-  o=vec4(tom(c*min(uFl,1.8)*1.25,uv)*t,t); }`;
+void main(){ vec2 uv=UV(), lq=(uv-uW.xy)/uW.z, d=vec2(.0016,-.002)*uW.z*2.; float t=word(uv,0.), e1=t-word(uv+d,1.), e2=t-word(uv-d,1.);
+  float y=smoothstep(-.16,.16,lq.y), x=smoothstep(-.9,.9,lq.x);                 // verde profundo na base, vivo no topo, fio de luz nas bordas
+  vec3 c=mix(vec3(.0,.13,.02),vec3(.02,.62,.05),y*y)*(1.+.5*exp(-lq.x*lq.x*5.)); c+=max(e2,0.)*mix(vec3(.25,.85,.75),vec3(1.1,.95,.3),x)*(.35+.65*y)*.8-max(e1,0.)*vec3(0.,.1,0.);
+  t*=mix(.62,1.,smoothstep(-.17,-.03,lq.y)); o=vec4(tom(c*min(uFl,1.8)*1.25,uv)*t,t); }`;
 
 // logo oficial como medalhão 3D: disco, globo de arame, anel e letras em relevo
 export const MEDALHA = BASE + `

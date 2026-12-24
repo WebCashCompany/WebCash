@@ -83,15 +83,20 @@ function paradaDe(pl,lado,extra=1){
   const u=V.uni(pl.p), v=[-u[2],0,u[0]], d=pl.R*(ret?F/(.7*Math.min(asp,.62)+.02):F/Math.min(.64,asp*.42))*extra, dir=V.uni([v[0]*.86-u[0]*.42,.2,v[2]*.86-u[2]*.42]);
   return{c:V.add(pl.p,dir,d),f:dir.map(x=>-x),s:ret?[0,.36]:[lado*asp*.45,.06],w:.12,g:.5};
 }
-// onde cada planeta fica na tela principal: x em fração da meia largura, y de -1 a 1.
-// a órbita é calculada para passar exatamente por esse ponto.
-const LUGAR={largo:[[.50,.47],[-.44,.44],[-.60,.66],[.38,.76],[.80,.26],[-.79,.34],[-.36,.84],[.68,.68]],alto:[[.80,.62],[-.84,.50],[-.74,.76],[.86,.42],[.56,.80],[-.88,.31],[-.40,.93],[.10,.95]]};
+// Composição da tela principal. O nome ocupa a largura toda, ao fundo; o medalhão fica logo acima
+// e os planetas nos espaços livres. Cada um: x (fração da meia largura), altura e raio na tela.
+// Em tela deitada, alturas de 0 a 1 vão do topo do letreiro ao menu; negativas ficam abaixo dele.
+// A órbita é calculada para passar exatamente por esse ponto.
+const LUGAR={deitada:[[.37,.38,.066],[-.37,.38,.066],[-.60,.66,.050],[.60,.70,.046],[.87,-.36,.088],[-.87,-.36,.082],[-.83,.42,.046],[.83,.42,.054]],
+  empe:[[.80,.55,.042],[-.84,.43,.042],[-.74,.69,.034],[.86,.35,.044],[.56,.74,.034],[-.88,.25,.046],[-.46,.90,.026],[-.06,.95,.026]]};
+let linha=-.2;
 function montar(){
-  const e=ret?.52:.27, sy=ret?.5:.53, larg=ret?Math.min(.88,.6/asp):Math.min(.6,1/asp);DH=ret?74:66;
-  const c=[0,Math.sin(e)*DH,Math.cos(e)*DH], f=[0,-Math.sin(e),-Math.cos(e)], up=[0,Math.cos(e),-Math.sin(e)], xa=ret?Math.min(asp,.62):Math.min(asp,1.9);
-  P.forEach((p,i)=>{const [x,y]=LUGAR[ret?'alto':'largo'][i], d=[x*xa/F,(y-sy)/F*up[1]+f[1],(y-sy)/F*up[2]+f[2]], k=-c[1]/d[1], q=V.add(c,d,k);p.r=Math.hypot(q[0],q[2]);p.ah=Math.atan2(q[2],q[0]);p.k0=k});
+  const deit=asp>1.05, e=deit?.27:.52, meia=Math.min(asp,2.6)*.965, alto=2*meia*CAPH;linha=deit?-.2:-.06;DH=deit?66:74;
+  const topo=linha+(deit?.035:.1)+alto, raio=deit?Math.min(.30,(.91-topo)/1.8):Math.min(.29,asp*.64), sy=topo+raio-Math.min(raio,alto)*.2;
+  const c=[0,Math.sin(e)*DH,Math.cos(e)*DH], f=[0,-Math.sin(e),-Math.cos(e)], up=[0,Math.cos(e),-Math.sin(e)], xa=deit?Math.min(asp,2.6):Math.min(asp,.8);
+  P.forEach((p,i)=>{const [x,h,t]=LUGAR[deit?'deitada':'empe'][i], y=deit?(h>0?topo+h*(.88-topo):h):Math.max(h,topo+t+.03), d=[x*xa/F,(y-sy)/F*up[1]+f[1],(y-sy)/F*up[2]+f[2]], k=-c[1]/d[1], q=V.add(c,d,k);p.r=Math.hypot(q[0],q[2]);p.ah=Math.atan2(q[2],q[0]);p.rh=t*k/F});
   const rm=Math.max(...P.map(p=>p.r))+9, am=.5+N*.785;MEU.r=rm;MEU.p=[Math.cos(am)*rm,0,Math.sin(am)*rm];
-  paradas[0]={c,f,s:[0,sy],w:larg,g:(ret?.29:.31)/(larg*asp)};
+  paradas[0]={c,f,s:[0,sy],w:meia/asp,g:raio/meia};
   paradas[CRIA]=paradaDe(MEU,1,ret?1.9:1.62);if(ret)paradas[CRIA].s=[0,.5];
   paradas[FIM]={c:[30,64,150],f:V.uni([60,-6,150]),s:[0,0],w:ret?.3:.12,g:.5};
 }
@@ -253,7 +258,7 @@ function quadro(agora){
   const i=Math.min(Math.floor(p),FIM-1), t=p-i, a=paradas[i], b=paradas[i+1], arco=Math.sin(Math.PI*t)*(i>=1?4.5:0);
   let c=V.add(V.mix(a.c,b.c,t),[0,arco,0]), f=V.uni(V.add(V.mix(a.f,b.f,t),[0,-arco*.05,0])), s=V.mix(a.s,b.s,t), lw=Math.exp(mix(Math.log(a.w),Math.log(b.w),t)), gk=mix(a.g,b.g,t), chama=1, warp=0, imp=[0,0], tp=[0,-3,0,0], hor=1;
   if(cena>=0){const q=cena-AVALIA, v=lim((q-7.6)/(IQ-7.6)), D=q<IQ?mix(560-q*2,DH*.8,Math.pow(v,3.2)):mix(DH*.8,DH,1-Math.pow(1-lim((q-IQ)/2.3),3)), k=entre(q,7.5,IQ), fs=ret?[0,.44]:[-asp*.3,.2];
-    c=V.uni(a.c).map(x=>x*D);s=V.mix(fs,a.s,k);const kw=ret?1.25:1.5;lw*=DH/D*(q<IQ?kw:mix(kw,1,entre(q,IQ,IQ+1.3)));
+    c=V.uni(a.c).map(x=>x*D);s=V.mix(fs,a.s,k);const kw=ret?1.1:.95;lw*=DH/D*(q<IQ?kw:mix(kw,1,entre(q,IQ,IQ+1.3)));
     chama=mix(.3,1,entre(q,2.5,3.1))+.35*Math.exp(-Math.pow((q-3.1)*3,2))+(q>=IQ?1.4*Math.exp(-(q-IQ)*1.6):0);warp=entre(q,7.6,8.6)*(1-entre(q,IQ-.05,IQ+.25));hor=q<IQ?0:entre(q,IQ+.1,IQ+2.2);
     if(q>=IQ-.12)imp=[Math.min(1,(q-IQ+.12)*9)*Math.exp(-Math.max(0,q-IQ)*1.75),Math.max(0,q-IQ)*1.5];
     const u=lim((q-7.42)/1.75);if(q>7.42&&q<IQ)tp=[mix(ret?0:-.1,s[0],1-Math.pow(1-u,2.6)),mix(-1.05,s[1],1-Math.pow(1-u,2.6)),mix(.13,.012,1-Math.pow(1-u,2)),1];
@@ -264,9 +269,9 @@ function quadro(agora){
 
   // lista do que será desenhado, com posição relativa à câmera
   const corpos=[]; let horiz=[0,0,0,0];
-  if(p<.75&&hor>.001){const lin=ret?-.06:-.1, el=-59.1*Math.PI/180+Math.atan((lin-s[1])/F)-((1-hor)*26+p*58)*Math.PI/180;horiz=[...V.add(f.map(x=>x*Math.cos(el)*14),up,Math.sin(el)*14),12.05]}
-  const vis=lim(1-p*1.25), tam=1+vis*(ret?0:.75), some=1-lim((p-N-.15)*1.8);
-  P.forEach((q,k)=>{if((Math.abs(p-(k+1))<2.2||p<1.3)&&some>0)corpos.push({n:'CORPO'+q.k,k:q.k,e:[...rel(q.p),q.R*some*tam],c:q})});
+  if(p<.75&&hor>.001){const lin=linha, el=-59.1*Math.PI/180+Math.atan((lin-s[1])/F)-((1-hor)*26+p*58)*Math.PI/180;horiz=[...V.add(f.map(x=>x*Math.cos(el)*14),up,Math.sin(el)*14),12.05]}
+  const vis=lim(1-p*1.25), some=1-lim((p-N-.15)*1.8);
+  P.forEach((q,k)=>{if((Math.abs(p-(k+1))<2.2||p<1.3)&&some>0)corpos.push({n:'CORPO'+q.k,k:q.k,e:[...rel(q.p),mix(q.R,q.rh,suave(vis))*some],c:q})});
   seu.pulso*=parado?0:Math.exp(-dt*3.2);
   const ch=lim((p-CRIA+1.15)*1.5); let meu=null;
   if(p>CRIA-1.1&&p<FIM-.02){const R=MEU.R*(1-.55*seu.pulso)*ch;meu=[...rel(MEU.p),R];corpos.push({n:'CORPO7',k:7,e:meu,c:seu});
@@ -278,16 +283,22 @@ function quadro(agora){
   cometasPasso(dt);
 
   // a marca: globo em cima, nome embaixo, centrados na estrela do sistema
-  const e=proj([0,0,0]), hw=lw*asp, gr=hw*gk, alto=hw*2*CAPH, wy=e[1]-gr*.93-alto*.5, gy=e[1];
+  const e=proj([0,0,0]), hw=lw*asp, gr=hw*gk, alto=hw*2*CAPH, wy=e[1]-gr+Math.min(gr,alto)*.2-alto*.5, gy=e[1];
   const L=[e[0]+(ax*.55+(parado?0:Math.sin(T*.35)*.3))*asp*.5, wy+ay*.12+.02];
   // medalhão: balança de leve e, de tempos em tempos, dá uma volta completa
-  const fy=parado?-.28:.27*Math.sin(T*.55)+ax*.16+2*Math.PI*suave(((T+6)%17-13)/2.6), fx=(parado?0:.07*Math.sin(T*.37))-ay*.16-.03, [cy,sy_,cx,sx_]=[Math.cos(fy),Math.sin(fy),Math.cos(fx),Math.sin(fx)];
+  const fy=parado?-.28:.27*Math.sin(T*.55)+ax*.16+2*Math.PI*suave((T%17-13)/2.6), fx=(parado?0:.07*Math.sin(T*.37))-ay*.16-.03, [cy,sy_,cx,sx_]=[Math.cos(fy),Math.sin(fy),Math.cos(fx),Math.sin(fx)];
   const girado=[cy,sx_*sy_,-cx*sy_, 0,cx,sx_, sy_,-sx_*cy,cx*cy];
   const cw=cv.width,chh=cv.height,px=(a,b,c,d)=>[(a/asp*.5+.5)*cw,(b*.5+.5)*chh,(c-a)/asp*.5*cw,(d-b)*.5*chh]; // uv -> px
   const com={uR:[cw,chh],uT:T,uM:[...dx,...up,...f],uF:Fk,uSh:s,uO:rel([0,0,0]),uW:[e[0],wy,hw*MARG,e[2]>0?1:0],uG:[e[0],gy,gr],uL:L,uFl:chama,uFill:vis,uWarp:Math.max(warp,Math.min(.35,Math.max(0,vel-1.1)*.16)*(p>.8?1:0)),uTA:TA};
-  const raio=e[2]>0&&(cena<0||cena>8.8+AVALIA)?lim(.95-p*1.2):0;
+  const raio=(asp>1.05?.62:1)*(e[2]>0&&(cena<0||cena>8.8+AVALIA)?lim(.95-p*1.2):0);
   const area=(E,folga)=>{const c=[E[0],E[1],E[2]],z=V.dot(c,f),R=E[3]*folga;if(z<=R*1.05)return z<-R?0:null;const q=z*z-R*R,ex=(v,o)=>{const m=R*Math.sqrt(Math.max(v*v+q,0));return[(v*z-m)/q*Fk+o,(v*z+m)/q*Fk+o]},X=ex(V.dot(c,dx),s[0]),Y=ex(V.dot(c,up),s[1]);return px(X[0],Y[0],X[1],Y[1])};
-  const corpo=(n,k,E,c,folga,sem)=>{if(E[3]<=0)return;const a=area(E,folga);if(a===0)return;mt.desenhar(n,'alfa',a,com,{uE:E,uA:c.A,uB:c.B,uC:c.C,uU:k===7?c.s:[sem||0,0,0,0],uTi:k===0?.2:k===5?.18:.32,uGi:(giro*(k===0?.004:k===2?.16:.05)+k*1.7)%(2*Math.PI)})};
+  const corpo=(n,k,E,c,folga,sem)=>{if(E[3]<=0)return;let a,extra={};
+    const z=E[0]*f[0]+E[1]*f[1]+E[2]*f[2];
+    if(k===0&&n!=='LUA'||c===seu||n==='LUA'||z<E[3]*2.2){a=area(E,folga);if(a===0)return}
+    else{ // corrige a distorção da perspectiva: mesma posição e tamanho, sem esticar perto das bordas
+      const C=[E[0],E[1],E[2]],u=V.dot(C,dx)/z*Fk+s[0],v=V.dot(C,up)/z*Fk+s[1],m=E[3]*folga/z*Fk*1.12;if(Math.abs(u)-m>asp||Math.abs(v)-m>1)return;
+      const D=f.map(q=>q*z);extra={uSh:[u,v],uO:V.add(com.uO,V.add(D,C,-1))};E=[...D,E[3]];a=px(u-m,v-m,u+m,v+m)}
+    mt.desenhar(n,'alfa',a,com,extra,{uE:E,uA:c.A,uB:c.B,uC:c.C,uU:k===7?c.s:[sem||0,0,0,0],uTi:k===0?.2:k===5?.18:.32,uGi:(giro*(k===0?.004:k===2?.16:.05)+k*1.7)%(2*Math.PI)})};
   const marca=()=>{if(e[2]>0)mt.desenhar('MEDALHA','alfa',px(e[0]-gr*1.18,gy-gr*1.18,e[0]+gr*1.18,gy+gr*1.18),com,{uMb:girado,uTg:parado?.4:T*.38})};
   mt.quadro();
   if(!mt.desenhar('CEU','opaco',null,com,{uOrb:(cena>=0&&cena<IMP?.12:ret?.42:.62)*mix(1,.75,lim(p)),uOr:[...P.map(q=>q.r),MEU.r]}))mt.limpar();
@@ -306,9 +317,9 @@ function quadro(agora){
   root.classList.toggle('viajando',p>.4);
   const at=p>.55&&p<N+.6?Math.round(lim(p,1,N))-1:-1;
   if(at!==ativo){ativo=at;arts.forEach((x,k)=>x.classList.toggle('on',k===at));rail.forEach((x,k)=>k===at?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}
-  const vr=cena>=0||ret?0:lim(1-p*4), pos=vr>.05?P.map(q=>{const o=proj(q.p);return[(o[0]/asp*.5+.5)*W,(.5-o[1]*.5)*H,q.R*1.75/o[2]*Fk*H/2,o[2]]}):[];
-  rot.forEach((r,k)=>{let v=0;if(vr>.05){const q=proj(P[k].p),R=P[k].R*1.95/q[2]*Fk,x=(q[0]/asp*.5+.5)*W,y=(.5-(q[1]-R)*.5)*H;
-      const h=V.uni(V.add(V.add(f.map(z=>z*Fk),dx,q[0]-s[0]),up,q[1]-R*1.6-s[1])), hc=[horiz[0],horiz[1],horiz[2]], bb=V.dot(hc,h), li=Math.hypot(...V.add(hc,h,-bb))>12.35, naM=Math.hypot(q[0]-e[0],q[1]-R-e[1])<gr*1.1||Math.abs(q[0]-e[0])<hw*1.02&&q[1]-R<wy+alto*.62;
+  const vr=cena>=0||ret?0:lim(1-p*4), pos=vr>.05?P.map(q=>{const o=proj(q.p);return[(o[0]/asp*.5+.5)*W,(.5-o[1]*.5)*H,q.rh/o[2]*Fk*H/2,o[2]]}):[];
+  rot.forEach((r,k)=>{let v=0;if(vr>.05){const q=proj(P[k].p),R=P[k].rh/q[2]*Fk,x=(q[0]/asp*.5+.5)*W,y=(.5-(q[1]-R)*.5)*H;
+      const h=V.uni(V.add(V.add(f.map(z=>z*Fk),dx,q[0]-s[0]),up,q[1]-R*1.6-s[1])), hc=[horiz[0],horiz[1],horiz[2]], bb=V.dot(hc,h), li=Math.hypot(...V.add(hc,h,-bb))>12.35, naM=Math.hypot(q[0]-e[0],q[1]-R-e[1])<gr*1.1;
       const cob=pos.some((o,j)=>j!==k&&Math.abs(o[0]-x)<o[2]+50&&Math.abs(o[1]-y-18)<o[2]+12);if(li&&!naM&&!cob&&x>70&&x<W-80&&y<H-20&&y>70){v=vr;r.style.transform=`translate(${x}px,${y}px) translate(-50%,0)`}}
     r.style.opacity=v;r.style.visibility=v>.05?'visible':'hidden'});
   if(!parado||Math.abs(alvo-p)>.6||faltam())pedir();
