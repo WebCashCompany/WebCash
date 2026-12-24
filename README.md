@@ -16,6 +16,7 @@ npm run dev
 - `index.html`: textos, projetos, planos e contato
 - `src/estilo.css`: visual
 - `src/viagem.js`: abertura, câmera, rolagem, formulário (falas do alien em `falas`; planetas em `P`)
+- `src/motor.js`: WebGL, compilação em segundo plano e proteção contra queda da placa
 - `src/planetas.glsl.js`: planetas, letreiro, cometas
 - `src/atores.glsl.js`: alien, OVNI e nave
 - `src/som.js`: trilha, desligada por padrão

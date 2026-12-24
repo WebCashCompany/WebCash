@@ -30,6 +30,7 @@ main,#solo,header{transition:opacity .9s}
 .mira span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:var(--ouro)}
 #fala{position:absolute;left:4vw;top:58%;width:min(46vw,620px);font:800 clamp(24px,3.3vw,50px)/1.08 Anybody,sans-serif;text-shadow:0 2px 24px #000,0 0 4px #000c;opacity:0}
 #fala b{display:block;font:600 15px/1.4 Mona,sans-serif;color:var(--ouro);margin-bottom:6px}
+#carga{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(260px,70vw);display:grid;gap:14px;text-align:center;font:600 16px Mona,sans-serif;color:var(--mut)}#carga i{height:3px;border-radius:3px;background:var(--ouro);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
 #tarja{position:fixed;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 0 0 #000;transition:box-shadow .8s;display:none}.em-cena #tarja{display:block;box-shadow:inset 0 6vh 0 #000,inset 0 -6vh 0 #000}
 #cmd{position:fixed;z-index:8;top:calc(6vh + 14px);left:4vw;display:flex;gap:10px}
 #cmd button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff5c;background:#04080dbd;font-size:15px;font-weight:600;cursor:pointer}#cmd button:hover{background:var(--ink);color:#04080d}
