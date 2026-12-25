@@ -27,17 +27,24 @@ vec2 UV(){ return (gl_FragCoord.xy*2.-uR)/uR.y; }
 vec3 tom(vec3 c,vec2 uv){ c=1.-exp(-max(c,0.)*1.55); c*=1.-.22*dot(uv*.6,uv*.6); return c+(h2(gl_FragCoord.xy+fract(uT)*61.)-.5)/200.; }
 `;
 
-// céu: estrelas, nebulosa, órbitas e halo da marca
+// céu: nebulosa, o nome WEBCASH ao longe e, por cima dele, estrelas, órbitas e halo
 export const CEU = BASE + `
-uniform float uOrb; uniform float uOr[9];
+uniform float uOrb; uniform float uOr[9]; uniform float uTA; uniform sampler2D uTx; uniform vec2 uNo; // nome: presença e distância
+float word(vec2 q,float l){ vec2 t=(q-uW.xy)/uW.z; return textureLod(uTx,vec2(t.x*.5+.5,.5-t.y*.5/uTA),l).r; }
 vec3 camada(vec3 d,float s,float k){ vec3 g=d*s,id=floor(g); float r=h3(id+k); if(r<.972) return vec3(0.);
   vec3 pt=id+.5+.3*(vec3(h3(id+1.7),h3(id+2.3),h3(id+3.1))-.5); float q=length(cross(d,normalize(pt)))*s, b=(r-.972)/.028;
   return mix(vec3(.72,.88,1.),vec3(1.,.86,.68),h3(id+5.3))*smoothstep(.16,.0,q)*(.25+b*b*.9)*(.8+.2*sin(uT*(1.+r)+r*400.)); }
 void main(){
   vec2 uv=UV(); vec3 rd=normalize(uM*vec3(uv-uSh,uF));
   float n=fb(rd*2.3+3.), n2=fb(rd*3.1+9.+n), l=smoothstep(-.7,.7,dot(rd,uM[0])+.25*(n-.5)), n3=smoothstep(.45,.85,n2);
-  vec3 col=camada(rd,70.,0.)+camada(rd,140.,19.)+camada(rd,215.,43.)*.7;
-  col+=mix(vec3(.012,.075,.12),vec3(.13,.05,.012),l)*smoothstep(.38,.82,n)*1.15+mix(vec3(.02,.05,.09),vec3(.1,.055,.02),1.-l)*n3*n3;
+  vec3 col=mix(vec3(.012,.075,.12),vec3(.13,.05,.012),l)*smoothstep(.38,.82,n)*1.15+mix(vec3(.02,.05,.09),vec3(.1,.055,.02),1.-l)*n3*n3;
+  // de perto (abertura) o nome é nítido e aceso; de longe, escurece, perde foco e a nebulosa passa por ele
+  vec2 lq=(uv-uW.xy)/uW.z, d=vec2(.0016,-.002)*uW.z*2.; float t=word(uv,uNo.y*1.1), e2=max(t-word(uv-d,1.+uNo.y),0.), y=smoothstep(-.16,.16,lq.y), x=smoothstep(-.9,.9,lq.x);
+  vec3 fio=mix(vec3(.25,.85,.75),vec3(1.1,.95,.3),x), perto=mix(vec3(.0,.13,.02),vec3(.02,.75,.05),y*y)+e2*fio*(.35+.65*y)*.8;
+  vec3 longe=mix(vec3(.0,.065,.018),vec3(.004,.33,.035),y)*(.78+.44*n)+col*.35+e2*fio*.22;
+  col=mix(col,mix(perto*min(uFl,1.8)*1.25,longe,uNo.y),t*uNo.x*mix(1.,.94,uNo.y))+vec3(.0,.075,.018)*word(uv,5.5)*uNo.x*uNo.y;
+  float md=length((uv-uG.xy)/uG.z)/1.32; md*=md; col*=1.-.6*uNo.x*uNo.y*exp(-md*md);     // sombra que solta o medalhão do fundo
+  col+=camada(rd,70.,0.)+camada(rd,140.,19.)+camada(rd,215.,43.)*.7;
   col*=1.-.6*uWarp;
   float to=uO.y/(abs(rd.y)>1e-4?rd.y:1e-4); vec3 p=rd*to-uO; float r=length(p.xz), w=max(fwidth(r),1e-4), ln=0.;
   for(int i=0;i<9;i++) ln+=smoothstep(1.5,.4,abs(r-uOr[i])/w)*(i==8?.4:1.);
@@ -66,16 +73,7 @@ uniform float uTA; uniform float uRay; uniform vec4 uE; uniform sampler2D uTx;
 void main(){ vec2 uv=UV(), st=(uL-uv)/24.*.94, q=uv+st*h2(gl_FragCoord.xy); float s=0.,wt=1.;
   for(int i=0;i<24;i++){ vec2 t=(q-uW.xy)/uW.z; float a=textureLod(uTx,vec2(t.x*.5+.5,.5-t.y*.5/uTA),float(i)*.11+1.).r;
     vec3 r=normalize(uM*vec3(q-uSh,uF)); float b=dot(uE.xyz,r), v=uE.w>0.?smoothstep(-.02,.03,(length(uE.xyz-r*b)-uE.w)/uE.w*8.):1.; s+=a*v*wt; wt*=.938; q+=st; }
-  s/=8.9; vec3 d=duo((uv.x-uW.x)*.8); o=vec4(tom(mix(mix(d*.62,vec3(.03,.6,.08),.3),mix(d,vec3(1.),.62),clamp(s*1.05,0.,1.))*s*uRay*uFl,uv),1.); }`;
-
-// WEBCASH ao fundo, atrás de todo o cenário
-export const NOME = BASE + `
-uniform float uTA; uniform sampler2D uTx;
-float word(vec2 q,float l){ vec2 t=(q-uW.xy)/uW.z; return textureLod(uTx,vec2(t.x*.5+.5,.5-t.y*.5/uTA),l).r; }
-void main(){ vec2 uv=UV(), lq=(uv-uW.xy)/uW.z, d=vec2(.0016,-.002)*uW.z*2.; float t=word(uv,0.), e1=t-word(uv+d,1.), e2=t-word(uv-d,1.);
-  float y=smoothstep(-.16,.16,lq.y), x=smoothstep(-.9,.9,lq.x);                 // verde profundo na base, vivo no topo, fio de luz nas bordas
-  vec3 c=mix(vec3(.0,.13,.02),vec3(.02,.62,.05),y*y)*(1.+.5*exp(-lq.x*lq.x*5.)); c+=max(e2,0.)*mix(vec3(.25,.85,.75),vec3(1.1,.95,.3),x)*(.35+.65*y)*.8-max(e1,0.)*vec3(0.,.1,0.);
-  t*=mix(.62,1.,smoothstep(-.17,-.03,lq.y)); o=vec4(tom(c*min(uFl,1.8)*1.25,uv)*t,t); }`;
+  s/=8.9; vec3 d=duo((uv.x-uW.x)*.8); o=vec4(tom(mix(mix(d*.62,vec3(.03,.6,.08),.3),mix(d,vec3(1.),.28),clamp(s*1.05,0.,1.))*s*uRay*uFl,uv),1.); }`;
 
 // logo oficial como medalhão 3D: disco, globo de arame, anel e letras em relevo
 export const MEDALHA = BASE + `
